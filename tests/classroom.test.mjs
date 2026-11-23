@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost } from '../src/model/classroom-lessons.js';
-import { getLessonForRef } from '../src/model/playbooks.js';
+import { getLessonForRef, resolveMeeting } from '../src/model/playbooks.js';
 import { countUnsafeRuntimeLinks } from '../scripts/verify-public.mjs';
 
 test('every classroom visit has a complete 35-minute route and existing local documents',()=>{
@@ -104,6 +104,49 @@ test('Year A flex links keep the chosen path across classroom, teacher guide and
   assert.equal(buffer.lesson.kind,'buffer');
   assert.equal(buffer.option,null);
   assert.equal(classroomPlaybookPath(6,32,false,'on-track'),'classroom.html?playbook=a&meeting=32&grade=6');
+});
+
+test('Playbook B exposes all 36 original contacts per grade with matching student and teacher links',()=>{
+  const expectedMeetings=Array.from({length:36},(_,i)=>i+1);
+  for(const grade of [5,6]) {
+    const start=classroomSelection(`?playbook=b&grade=${grade}`);
+    assert.equal(start.playbook,'b');
+    assert.equal(start.playbookYear,'2027-28');
+    assert.equal(start.explicitMeeting,false);
+    assert.deepEqual(start.lessons.map(lesson=>lesson.meeting),expectedMeetings);
+    for(const meeting of expectedMeetings) {
+      const url=`?playbook=b&meeting=${meeting}&grade=${grade}`;
+      const {lesson,explicitMeeting}=classroomSelection(url);
+      const original=resolveMeeting('b',meeting,{grade}).lesson;
+      assert.ok(explicitMeeting);
+      assert.equal(lesson.ref,original.ref);
+      assert.equal(lesson.title,original.title);
+      assert.deepEqual(lesson.steps,original.steps);
+      assert.equal(lesson.minutes,35);
+      assert.ok(lesson.fallback && lesson.safety && lesson.prep.length);
+      assert.equal(classroomLessonPath(lesson),`classroom.html${url}`);
+      assert.equal(classroomLessonPath(lesson,true),`classroom-guide.html${url}`);
+    }
+  }
+  assert.equal(classroomSelection('?playbook=b&meeting=11&grade=5').lesson.ref,'year:kidwind-lift');
+  assert.equal(classroomSelection('?playbook=b&meeting=11&grade=6').lesson.ref,'year:tank-options');
+});
+
+test('Playbook B preserves flex choices, buffer and its own meeting bounds',()=>{
+  for(const grade of [5,6]) for(const meeting of [10,33]) {
+    const url=`?playbook=b&meeting=${meeting}&grade=${grade}&option=on-track`;
+    const {lesson}=classroomSelection(url);
+    assert.equal(lesson.kind,'flex');
+    assert.equal(lesson.ref,resolveMeeting('b',meeting,{grade,option:'on-track'}).lesson.ref);
+    assert.equal(classroomLessonPath(lesson),`classroom.html${url}`);
+    assert.ok(classroomPost(lesson).includes(`classroom.html${url}`));
+  }
+  const buffer=classroomSelection('?playbook=b&meeting=36&grade=6&option=on-track');
+  assert.equal(buffer.lesson.kind,'buffer');
+  assert.equal(buffer.option,null);
+  assert.equal(classroomLessonPath(buffer.lesson),'classroom.html?playbook=b&meeting=36&grade=6');
+  assert.equal(classroomSelection('?playbook=b&meeting=37&grade=5').explicitMeeting,false);
+  assert.equal(classroomSelection('?playbook=a&meeting=36&grade=5').explicitMeeting,false);
 });
 
 test('invalid Year A meeting links show the neutral chooser and unrelated fields cannot change selection',()=>{

@@ -1,6 +1,6 @@
 // A small classroom entrance over the existing curriculum. No accounts,
 // schedule, student data, browser storage or network requests belong here.
-import { buildStudentLink, getLessonForRef, getMeeting, listMeetings, parseStudentLink, resolveMeeting } from './playbooks.js';
+import { buildStudentLink, getLessonForRef, getMeeting, getPlaybook, listMeetings, parseStudentLink, resolveMeeting } from './playbooks.js';
 import { handoutForRef } from './lesson-finder.js';
 
 export const CLASSROOM_INTRO = 'CIRC HQ is our home for creating, investigating, reading and learning, and solving problems together. Here you will find today’s goal, one step at a time, and the materials you need. Follow the step your teacher is showing.';
@@ -103,14 +103,14 @@ export function classroomPath(grade, visit = grade === 5 ? 1 : basketVisit, teac
 
 const activePlaybook = 'a';
 
-export function classroomPlaybookPath(grade, meeting = 1, teacher = false, option = null) {
-  const flexOption = option === 'on-track' && getMeeting(activePlaybook, meeting)?.kind === 'flex' ? option : null;
-  return buildStudentLink({ playbook: activePlaybook, meeting, grade: grade === 5 ? 5 : 6, option: flexOption }, teacher ? 'classroom-guide.html' : 'classroom.html');
+export function classroomPlaybookPath(grade, meeting = 1, teacher = false, option = null, playbook = activePlaybook) {
+  const flexOption = option === 'on-track' && getMeeting(playbook, meeting)?.kind === 'flex' ? option : null;
+  return buildStudentLink({ playbook, meeting, grade: grade === 5 ? 5 : 6, option: flexOption }, teacher ? 'classroom-guide.html' : 'classroom.html');
 }
 
 export function classroomLessonPath(lesson, teacher = false) {
-  return lesson.playbook === activePlaybook
-    ? classroomPlaybookPath(lesson.grade, lesson.meeting, teacher, lesson.option)
+  return lesson.playbook
+    ? classroomPlaybookPath(lesson.grade, lesson.meeting, teacher, lesson.option, lesson.playbook)
     : classroomPath(lesson.grade, lesson.visit, teacher);
 }
 
@@ -135,31 +135,33 @@ export function classroomLessons(grade) {
   });
 }
 
-function playbookSelection(params, grade) {
+function playbookSelection(params, grade, playbook) {
   const selected = parseStudentLink(new URLSearchParams({
-    playbook: activePlaybook,
+    playbook: playbook.id,
     meeting: params.get('meeting') ?? '',
     option: params.get('option') ?? ''
   }).toString());
   const meeting = selected.meeting ?? 1;
-  const lessons = listMeetings(activePlaybook).map(({ number, kind, unit, note }) => {
+  const lessons = listMeetings(playbook.id).map(({ number, kind, unit, note }) => {
     const option = number === meeting && kind === 'flex' ? selected.option : null;
-    const resolved = resolveMeeting(activePlaybook, number, { grade, option });
-    if (!resolved?.lesson) throw new Error(`Missing Playbook A meeting ${number} for Grade ${grade}`);
-    // Both simple routes use the approved one-sketch, short-pitch kickoff.
-    const source = grade === 6 && resolved.lesson.ref === 'year:tank-notice' ? kickoff : resolved.lesson;
+    const resolved = resolveMeeting(playbook.id, number, { grade, option });
+    if (!resolved?.lesson) throw new Error(`Missing ${playbook.name} meeting ${number} for Grade ${grade}`);
+    // Keep the approved current-year kickoff. The B curriculum keeps its existing lesson data.
+    const source = playbook.id === activePlaybook && grade === 6 && resolved.lesson.ref === 'year:tank-notice' ? kickoff : resolved.lesson;
     const choices = kind === 'flex' ? resolved.choices : [];
-    return { ...toClassroomLesson(source, grade, number), playbook: activePlaybook, meeting: number, option, kind, unit, note, choices };
+    return { ...toClassroomLesson(source, grade, number), playbook: playbook.id, meeting: number, option, kind, unit, note, choices };
   });
   const lesson = lessons.find(item => item.meeting === meeting);
-  return { playbook: activePlaybook, grade, visit: meeting, meeting, explicitMeeting: selected.meeting !== null,
+  return { playbook: playbook.id, playbookName: playbook.name, playbookYear: playbook.year,
+    grade, visit: meeting, meeting, explicitMeeting: selected.meeting !== null,
     option: lesson.option, choices: lesson.choices, lessons, lesson };
 }
 
 export function classroomSelection(search = '') {
   const params = new URLSearchParams(search);
   const grade = params.get('grade') === '5' ? 5 : 6;
-  if (params.get('playbook') === activePlaybook) return playbookSelection(params, grade);
+  const playbook = getPlaybook(params.get('playbook'));
+  if (playbook) return playbookSelection(params, grade, playbook);
   const lessons = classroomLessons(grade);
   const raw = Number(params.get('visit') ?? (grade === 5 ? 1 : basketVisit));
   const visit = Number.isInteger(raw) && raw >= 1 && raw <= lessons.length ? raw : 1;
