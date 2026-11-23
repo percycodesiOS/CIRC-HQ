@@ -425,8 +425,8 @@ const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/guides/CIRC-Station-Week-Teacher-Guide.pdf","6311F6BAD5DD242AC90CF54D1E53A627F534824A260B2B92E8A0E644E8195542"],
   ["assets/guides/CIRC-Classroom-Toolkit.pdf","9AB09B9AE9EA94B71BCCE49C293F6DAA5A614DB7AC17498A41E95C132708ADD3"],
   ["assets/guides/ECTV-Interview-Edit-Handout.pdf","CE852A21CAF3A8C4815247D7A22810665B7DC24F30A4EFC42D57DD5CEA2AB465"],
-  ["assets/guides/CIRC-Teacher-Guide.pdf","EB019E06423DC78DD9BEF89547D4C50CF49C1CA2DB3B56272E047E315BEB2030"],
-  ["assets/guides/CIRC-Classroom-Cards.pdf","DB64AD5458F3D54753C873ED24C0D5B52A54F65D7018B0612ED8D0190839223B"],
+  ["assets/guides/CIRC-Teacher-Guide.pdf","78FAAD04A4B6136FEF2E97E2424CB5E4472EDDAE5CDDE736D1BCFF5606282F4C"],
+  ["assets/guides/CIRC-Classroom-Cards.pdf","4F2C5B9DC9F59FB2FA1CC5960E1966B27775756E9751B98B3E5E10BF214A1A4D"],
   [
     "assets/circ-hq-maker.webp",
     "5F725CE9D91E94BD753435F493892CAC0B3FB63C73E48F5A45608348118204A3"
@@ -922,6 +922,8 @@ export function countUnsafeRuntimeLinks(text) {
     "https://percycodesios.github.io/CIRC-HQ/",
     "https://percycodesios.github.io/CyberGrader.io/game/mynecraft.html",
     "https://learn.chompshop.com/learn-chompsaw",
+    "https://kidwind.org/performance-calculator/",
+    "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker",
     "https://www.youtube.com/watch?v=YoqiYSvwCs0",
     "https://www.youtube-nocookie.com/embed/YoqiYSvwCs0",
     "https://www.youtube.com/watch?v=eJC75rducTo",

@@ -40,12 +40,12 @@ function paperPathSection(path) {
   const head = path.data.columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join("");
   const rows = path.data.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
   return `<section class="box paper" aria-labelledby="paper-path">
-    <h2 id="paper-path">No-fan paper path</h2>
+    <h2 id="paper-path">${escapeHtml(path.title ?? "No-fan paper path")}</h2>
     <p class="note">${escapeHtml(path.note)}</p>
     <p><strong>Goal:</strong> ${escapeHtml(path.goal)}</p>
     ${list(path.directions, { ordered: true })}
     <p><strong>Keep:</strong> ${escapeHtml(path.evidence)}</p>
-    <p class="note">${escapeHtml(path.data.label)} Unit: ${escapeHtml(path.data.unit)}</p>
+    <p class="note">${path.title ? "" : escapeHtml(path.data.label) + " "}Unit: ${escapeHtml(path.data.unit)}</p>
     <table><caption>${escapeHtml(path.data.label)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
   </section>`;
 }
@@ -67,8 +67,12 @@ export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_W
   const gradeTargets = lesson.adapt.grade5 !== undefined
     ? `<section class="box grade" aria-labelledby="grade-targets"><h2 id="grade-targets">Grade targets</h2><p><strong>Grade 5:</strong> ${escapeHtml(lesson.adapt.grade5)}</p><p><strong>Grade 6:</strong> ${escapeHtml(lesson.adapt.grade6)}</p></section>`
     : "";
-  const links = studentLinks.length
-    ? `<section class="box links" aria-labelledby="links"><h2 id="links">Links and examples</h2><ul>${studentLinks.map(resource => `<li><strong>${escapeHtml(resource.label)}</strong> <span class="url">${escapeHtml(resource.url)}</span><br>${escapeHtml(resource.description)}</li>`).join("")}</ul></section>`
+  const linkList = studentLinks.length
+    ? `<ul>${studentLinks.map(resource => `<li><strong>${escapeHtml(resource.label)}</strong> <span class="url">${escapeHtml(resource.url)}</span><br>${escapeHtml(resource.description)}</li>`).join("")}</ul>`
+    : "";
+  const linksWithPaperPath = lesson.paperPath?.title && studentLinks.length === 1;
+  const links = linkList && !linksWithPaperPath
+    ? `<section class="box links" aria-labelledby="links"><h2 id="links">Links and examples</h2>${linkList}</section>`
     : "";
   const fileName = `CIRC-${entry.stem}-Student.pdf`;
   return `<!doctype html>
@@ -134,6 +138,14 @@ ${fontLink}
   .url { color: #124a8c; font-weight: 700; word-break: break-all; }
   .links li + li { margin-top: 4pt; }
   .where { margin-top: 8pt; font-size: 9pt; color: #52618a; }
+${lesson.paperPath?.title ? `
+  @page { margin: 12mm 14mm 14mm; }
+  header { padding-bottom: 6pt; margin-bottom: 8pt; }
+  .top { gap: 6pt; margin-bottom: 7pt; }
+  .box, .step { padding: 6pt 8pt; }
+  .steps, .after { gap: 5pt; }
+  .box h2 { font-size: 12.5pt; }
+` : ""}
 </style>
 </head>
 <body>
@@ -157,7 +169,7 @@ ${fontLink}
   </section>
   <div class="after">
     <section class="box turnin" aria-labelledby="turn-in"><h2 id="turn-in">What to turn in</h2><p>${escapeHtml(lesson.turnIn)}</p></section>
-    <section class="box paper" aria-labelledby="another-way"><h2 id="another-way">No computer? Another way to do it</h2><p>${escapeHtml(lesson.fallback)}</p></section>
+    <section class="box paper" aria-labelledby="another-way"><h2 id="another-way">No computer? Another way to do it</h2><p>${escapeHtml(lesson.fallback)}</p>${linksWithPaperPath ? linkList : ""}</section>
     <section class="box next" aria-labelledby="next-challenge"><h2 id="next-challenge">Finished early? Next challenge</h2><p>${escapeHtml(lesson.extension)}</p></section>
     <section class="box safe" aria-labelledby="stay-safe"><h2 id="stay-safe">Stay safe</h2><p>${escapeHtml(lesson.safety)}</p></section>
     ${gradeTargets}

@@ -3,10 +3,11 @@
 // Class meetings, not calendar dates. No student records.
 function freeze(value) { if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); } return value; }
 
-function lesson({ id, title, objective, materials, safety, teacherContext, fastFinish, steps }) {
+function lesson({ id, title, objective, materials, safety, teacherContext, fastFinish, resources, steps }) {
   return {
     id, title, label: title, objective, summary: objective,
     materials, safety, teacherContext, fastFinish, gradeBand: "5-6", supplies: materials,
+    ...(resources ? { resources } : {}),
     steps: steps.map(([slug, label, kind, minutes, directions, teacherDirections]) => ({
       id: `p02-${id}-${slug}`, label, kind, minutes, directions, teacherDirections
     }))
@@ -48,7 +49,161 @@ const KIDWIND_MATERIALS = [
 const KIDWIND_TEST_RULE = "Test rule: cup starts at the start line with the recorded load. Fan on for 10 seconds. Record centimeters lifted, 0 to 20. Stop early at the 20 cm mark so the cup never winds into the shaft. Fan off before any change or reset. Fan setting, distance, cup, load, shaft and spool never change.";
 const KIDWIND_BASIS = "Adapted from KidWind's MacGyver Windmills activity. The four 35-minute visits are a CIRC adaptation, not an official KidWind lesson. No purchase, owned equipment or competition is implied.";
 
+const KIDWIND_ELECTRICAL_MATERIALS = [
+  "Teacher-assembled and checked wind turbine generator and guarded fan",
+  "Teacher-checked meter, probes, compatible known resistor or load, and marked station positions",
+  "Paper or cardstock blades, approved hub parts, tape, ruler and team recording sheet",
+  "Teacher-selected low-voltage DC practice circuit and a printed meter diagram"
+];
+const KIDWIND_ELECTRICAL_SAFETY = "Use only the verified low-voltage classroom setup. The teacher checks the meter setting, probe ports and connections. Never measure a wall outlet. Stay clear of the blades. The teacher runs the fan and stops it before anyone adjusts the blades or changes the setup.";
+const KIDWIND_MATCHED_TEST = "For the initial and final trials, use the same fan setting, fan and turbine positions, rotor size rule, electrical load and reading interval. Stop the fan before a swap. Check the actual generator and meter mode before comparing results.";
+
+function electricWindLesson({ liftVisit, ...details }) {
+  return lesson({
+    ...details,
+    materials: KIDWIND_ELECTRICAL_MATERIALS,
+    safety: KIDWIND_ELECTRICAL_SAFETY,
+    resources: [
+      {
+        label: "Mechanical lift and paper alternative",
+        url: `classroom.html?grade=5&visit=${liftVisit}`,
+        description: "This activity measures lift in centimeters. Follow it only when your teacher chooses that path."
+      },
+      {
+        label: "KidWind power reference",
+        url: "https://kidwind.org/performance-calculator/",
+        description: "Teacher reference for measuring voltage across a known load and calculating trial power.",
+        teacherOnly: true
+      }
+    ]
+  });
+}
+
+const MAKEY_MATERIALS = [
+  "Teacher-approved Makey Makey, USB data cable and school device with an approved visual feedback activity",
+  "Sturdy cardboard with an adult-prepared opening, foil or conductive tape and clip leads",
+  "Large tokens, a blunt conductive tool with a comfortable insulated grip, pencil and test sheet"
+];
+const MAKEY_SAFETY = "An adult makes the board cuts and checks the foil and tool for sharp edges. Use only the board's approved USB connection. Disconnect USB before changing leads. No person is part of the circuit.";
+
 export const PLAYBOOK_LESSONS = freeze([
+  electricWindLesson({
+    id: "kidwind-electric-baseline",
+    title: "KidWind Lab 1: Make the meter move",
+    objective: "I can explain where the electricity comes from and use a multimeter to read voltage.",
+    liftVisit: 4,
+    teacherContext: [
+      "Preassemble the station. Pilot the exact generator, safe meter mode, load and fan procedure before class. Prepare two rotors for a quick prediction contest so students start with an action rather than an assembly demonstration.",
+      "Switch students through two fast jobs: predict or tally, then read or point to the meter. Only the teacher starts the fan and handles rotor swaps.",
+      "Demonstrate voltage on a teacher-checked low-voltage DC circuit: black probe in COM, red in the voltage jack labeled V, select DC volts for this source, then put the probes across the two test points. Verify the actual labels on the device. Do not use the current jack or a wall outlet. For the turbine at the station, use the meter mode verified for its generator output.",
+      "The two opening readings are a hook and practice only. Save three matched initial trials for the next visit. If the electrical setup is unavailable, use the meter diagram or the separately labeled lift path."
+    ],
+    fastFinish: "Draw a meter in the right place to read voltage across the load. Ask a partner to check it.",
+    steps: [
+      ["predict", "Pick a rotor", "ready", 5, ["Vote for rotor A or B. Tell a partner which feature made you choose it."], ["Show two ready-made rotors and get a prediction from each table."]],
+      ["hook", "Try two fast readings", "work", 5, ["Look for the number on the meter.", "Take a turn predicting, reading or tallying as your teacher switches rotors."], ["Run two short demos at the checked station. Fan off for the swap. Label these as practice readings."]],
+      ["energy", "Follow the energy", "work", 5, ["Point to the fan, blades, generator and load. Draw arrows to show how wind gets the generator turning."], ["Connect moving air, motion, generator and electrical energy. Name voltage as the reading you will measure."]],
+      ["meter-setup", "Find the meter settings", "work", 4, ["Find the sockets marked COM and V on the meter.", "With your teacher, choose DC volts for the practice circuit."], ["Check mode and leads before any reading. Use a printed meter diagram if the checked DC circuit is unavailable."]],
+      ["meter", "Take a voltage reading", "work", 8, ["With your teacher, put one metal tip on each marked point.", "Say the number and unit shown. Swap reader and recorder roles."], ["Rotate student turns. For paper practice, have students point to both marked test points and the volts label."]],
+      ["explain", "Show what you know", "exit", 5, ["On your sketch, circle the generator and mark the two places to read voltage.", "Explain what the meter number tells you."], ["Accept a labeled drawing, pointing, or a spoken explanation. Keep demo and paper practice separate from baseline evidence."]],
+      ["reset", "Pack up the station", "cleanup", 3, ["Put the sketch in your folder. Leave the equipment for the teacher to reset."], ["Switch off and reset the equipment. Save station rules for the next contact."]]
+    ]
+  }),
+  electricWindLesson({
+    id: "kidwind-electric-change",
+    title: "KidWind Lab 2: Test a baseline and change one thing",
+    objective: "I can measure a fair starting point and build one deliberate change to my turbine blades.",
+    liftVisit: 5,
+    teacherContext: [KIDWIND_MATCHED_TEST, "Reserve station turns after timing a pilot. Teams waiting for their turn can draw and predict, but keep the original rotor intact until its baseline is recorded. Track any unfinished readings for a makeup with the original rotor."],
+    fastFinish: "Sketch an alternate blade idea. Save it for a different investigation so today's test changes just one thing.",
+    steps: [
+      ["ready", "Set the test rules", "ready", 4, ["Get your record sheet. Name one thing you will keep the same between tests."], ["Post the fan, station, load and reading rules from the pilot."]],
+      ["original", "Check your rotor", "work", 3, ["Label your original rotor as the first design. Bring it to the station when called."], ["Set the station rotation. Inspect the rotor before any spin."]],
+      ["initial", "Take three readings", "work", 9, ["Record three voltage readings and the known load. Write a missed reading as pending."], ["Use staggered turns and time each reading the same way. Store originals intact if a baseline is incomplete."]],
+      ["plan", "Choose a single change", "work", 4, ["Pick one approved blade feature to change. Draw the before and after and predict what it will do."], ["Look for one isolated change that fits the station's size and material rules."]],
+      ["build", "Build your revised set", "work", 11, ["Build the changed blade set from your drawing. Label both sets so you can tell them apart."], ["Inspect size, mounting and balance before any future spin. Keep the fan off at worktables."]],
+      ["report", "Show your plan", "exit", 2, ["Point to your starting readings or mark what is pending.", "Name your one change and why you tried it."], ["Check the recorded load and make a list of teams needing a makeup."]],
+      ["reset", "Store both designs", "cleanup", 2, ["Put both sets and your record sheet in your team tray."], ["Keep the original sets available for pending readings."]]
+    ]
+  }),
+  electricWindLesson({
+    id: "kidwind-electric-final",
+    title: "KidWind Lab 3: Run the final test",
+    objective: "I can retest my changed blades under the same conditions and compare electrical power.",
+    liftVisit: 6,
+    teacherContext: [KIDWIND_MATCHED_TEST, "Measure voltage across the known load. At the matched station, calculate each trial's power with P = V² / R, where V is measured voltage and R is the resistance in ohms. Average the three power results. Keep the raw readings; do not substitute an average voltage into the formula."],
+    fastFinish: "Find the largest and smallest power reading in a set and explain why both belong in the record.",
+    steps: [
+      ["ready", "Get your starting record", "ready", 2, ["Find your original rotor and your sheet of first readings."], ["Lay out the baseline rules and note any team with missing readings."]],
+      ["rules", "Check what must match", "work", 2, ["Compare today's setup with your starting record. Name what will stay the same."], ["Use the documented baseline settings. Do not pair readings taken under different conditions."]],
+      ["roles", "Give everyone a job", "transition", 5, ["Choose a reader, recorder or checker. Get your changed blades and confirm the one feature you changed."], ["Rotate the roles so students get practice reading as well as recording."]],
+      ["station", "Check the changed rotor", "work", 3, ["Bring the revised set when your team is called. Show your one change before testing."], ["Inspect the changed rotor and verify the fixed test settings before turning the fan on."]],
+      ["trials", "Take final readings", "work", 15, ["Record three voltages across the same load. Note any reading you still owe."], ["Run called turns at the checked station. Finish matched baseline gaps before treating a set as complete."]],
+      ["compare", "Calculate and compare", "exit", 5, ["With your teacher, calculate the power of each voltage reading using the known resistance.", "Average the three power values.", "Say what changed and what still varies."], ["Check both the raw data and calculations. Compare three initial and three final power values when complete."]],
+      ["reset", "Save the evidence", "cleanup", 3, ["Store both blade sets and your sheet. Mark any missing trials for next class."], ["Switch off and prepare a short makeup list without posting student names."]]
+    ]
+  }),
+  electricWindLesson({
+    id: "kidwind-electric-explain",
+    title: "KidWind Lab 4: Explain what the wind taught us",
+    objective: "I can explain how my blade change affected electrical output using my team's measurements.",
+    liftVisit: 7,
+    teacherContext: [KIDWIND_MATCHED_TEST, "Hold round-robin makeup turns while other teams compare. Keep raw readings and trial power values. Give each student a chance to explain the generator, the change, their own testing role, and the evidence. Accept a drawing, pointing, writing or speech."],
+    fastFinish: "Suggest the next single-feature test. Name the reading that would help you decide whether it worked.",
+    steps: [
+      ["review", "Name your question", "ready", 5, ["Get both blade sets and your record sheet.", "Say what you changed and what you were trying to find out."], ["Have teams check their missing readings before station turns begin."]],
+      ["makeup", "Finish missing trials", "work", 10, ["Take a station turn if you owe a reading.", "Otherwise, check your numbers with a partner."], ["Run the round-robin on the same documented station. Leave unavailable readings pending rather than filling them in."]],
+      ["check", "Review the evidence", "work", 4, ["Match the starting and final conditions. Check whether all three readings in each set are ready."], ["Help teams separate observed measurements from paper practice."]],
+      ["compare", "Compare the results", "work", 5, ["Check each trial's power value. Compare the two averages when both sets are complete.", "Point out one result that varied."], ["Keep incomplete comparisons marked pending."]],
+      ["prepare", "Choose evidence to share", "work", 3, ["Pick one reading or diagram to show. Plan your explanation with a partner."], ["Offer speech, pointing, drawing and writing as options."]],
+      ["explain", "Explain your evidence", "exit", 5, ["Explain what made the generator turn and which blade feature you changed.", "Name your job in the test and show one piece of evidence."], ["Check each student's understanding as teams organize their evidence. Keep classroom records private."]],
+      ["reset", "Reset for the next group", "cleanup", 3, ["Return materials and store your team's record. Tell your teacher if anything is still pending."], ["Switch off and take down the station. Retain pending evidence for makeups."]]
+    ]
+  }),
+  lesson({
+    id: "makey-circuit-build",
+    title: "Makey Makey 1: Build a game that notices a touch",
+    objective: "I can make an original retrieval game that shows when the tool touches the rim.",
+    materials: MAKEY_MATERIALS,
+    safety: MAKEY_SAFETY,
+    teacherContext: [
+      "Pilot one actual board, data cable, school device and approved input activity before teaching. Choose a visible cue and an optional quiet sound. Verify the model's input and Earth connections and check three touches and three separated positions.",
+      "On a compatible Classic board, the foil rim and blunt tool form opposite sides of one input circuit, such as Earth and Space. With USB disconnected, clip to exposed conductive material. The teacher checks the connections before reconnecting USB.",
+      "Use one verified shared test station if boards are scarce. Teams design original games without needing a station at every table. The classroom paper simulation uses a partner to mark contact and is labeled separately."
+    ],
+    resources: [{ label: "Makey Makey maker guide", url: "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker", description: "Teacher reference for an original classroom retrieval game.", teacherOnly: true }],
+    fastFinish: "Draw a new large token and write a short challenge that fits your game theme.",
+    steps: [
+      ["ask", "Watch the touch", "ready", 4, ["Watch the tool touch and leave the rim. Point to the visual cue when it changes."], ["Show a working input and a separated position, or clearly identify the paper demo as a simulation."]],
+      ["plan", "Draw your own game", "work", 5, ["Invent a theme. Sketch one opening, the large token, the tool, the rim and the feedback."], ["Have students reuse ideas from the accessibility sprint, such as large pieces or a more comfortable grip."]],
+      ["build", "Build one opening", "work", 9, ["Attach foil to your adult-prepared opening. Set your tool, token and board in place."], ["Check the foil rim, tool and opening for sharp edges."]],
+      ["prepare", "Get ready to test", "work", 4, ["Share builder, tester, recorder and connector jobs. Ask your teacher to check the game setup."], ["Disconnect USB before leads are changed and verify the connectors before reconnecting. A paper team chooses a partner to mark contact."]],
+      ["check", "Check touch and no touch", "work", 9, ["Try three rim touches and three clear positions. Record which show the cue.", "Compare one result with another team."], ["Rotate teams through the verified station, or have partners mark simulated contacts on the paper version."]],
+      ["report", "Explain the cue", "exit", 2, ["Show your sketch and six checks. Finish this sentence: the cue appears when ___."], ["Accept pointing, speech or writing. Help each team name one thing to improve."]],
+      ["save", "Store the game pieces", "cleanup", 2, ["Save your board, sketch and test sheet. Return reusable tool parts."], ["Disconnect USB and return leads to the station tray."]]
+    ]
+  }),
+  lesson({
+    id: "makey-circuit-retest",
+    title: "Makey Makey 2: Improve your game for another player",
+    objective: "I can use a fair before-and-after test to make my game easier to play.",
+    materials: MAKEY_MATERIALS,
+    safety: MAKEY_SAFETY,
+    teacherContext: [
+      "Use the checked setup and original board. Offer adaptations such as a wider opening, a larger easy-to-pick-up token, a broader grip or a cue players can see as well as hear. Use one change for the measured comparison.",
+      "Use the same attempt rules, measured outcome and input setup for the three baseline and three repeat attempts. Keep feedback from a player other than the builder. On paper, use the same marker and clearly label both sets as a simulation."
+    ],
+    fastFinish: "Make a short sign explaining how another player can choose between two grip or token options.",
+    steps: [
+      ["reset", "Check the cue", "ready", 4, ["Check that a touch gives the cue. Pick a player need, like a bigger opening or easier grip."], ["Use the checked setup or the previously labeled paper simulation. Brief teams on a consistent test rule."]],
+      ["before", "Try the original game", "work", 7, ["Try the game three times. Count touches or successful retrievals the same way each time."], ["Keep the test rule and record sheet consistent for each team."]],
+      ["improve", "Make one improvement", "work", 9, ["Change one thing that will help another player. Write what will stay the same."], ["Adults make any new knife cuts. Disconnect USB before changes to leads and recheck the setup afterwards."]],
+      ["test", "Retest three times", "work", 7, ["Repeat the same three attempts. Record the results like you did before."], ["Check that both sets use the same outcome and rules."]],
+      ["feedback", "Ask another player", "work", 2, ["Ask someone who did not build the game how the change felt."], ["Ask for one specific accessibility comment."]],
+      ["explain", "Show both results", "exit", 3, ["Show both sets of results. Explain what you changed and how it helped or did not help."], ["Accept a spoken, drawn or written explanation. A ready team can show the game at Innovation Share."]],
+      ["cleanup", "Save the game", "cleanup", 3, ["Put the two sets of results with your board. Return the tokens and tool."], ["Disconnect the board and store shared leads and devices."]]
+    ]
+  }),
   lesson({
     id: "circ-station-rotation",
     title: "CIRC build stations: explore, make, improve",

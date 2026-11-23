@@ -19,6 +19,7 @@ args=parser.parse_args()
 HQ=Path(__file__).resolve().parents[1]
 WORK=(args.out or HQ/'assets'/'guides').resolve()
 WORK.mkdir(parents=True,exist_ok=True)
+EDITION='November 22, 2026'
 NAVY=colors.HexColor('#123348'); BLUE=colors.HexColor('#1768a2'); LIGHT=colors.HexColor('#eef5f8'); GREEN=colors.HexColor('#26704d')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
@@ -37,7 +38,7 @@ def table(rows,widths):
     return t
 def footer(c,d):
     c.saveState();c.setFont('Helvetica',8);c.setFillColor(NAVY)
-    c.drawString(40,24,'CIRC | Grades 5-6 | October 31, 2026')
+    c.drawString(40,24,'CIRC | Grades 5-6 | '+EDITION)
     c.drawRightString(d.pagesize[0]-40,24,str(d.page));c.restoreState()
 def pdf(path,story):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -52,12 +53,11 @@ js="""import{PLAYBOOKS,listMeetings,getLessonForRef,pathLabel}from'./src/model/p
 const refs=[...new Set(PLAYBOOKS.flatMap(b=>listMeetings(b.id).flatMap(m=>Object.values(m.paths))))];
 console.log(JSON.stringify({books:PLAYBOOKS.map(b=>({...b,meetings:listMeetings(b.id).map(m=>({...m,choices:Object.entries(m.paths).map(([path,ref])=>({path,label:pathLabel(path),ref,title:getLessonForRef(ref).title}))}))})),lessons:refs.map(ref=>getLessonForRef(ref))}));"""
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=HQ,text=True,encoding='utf-8'))
-assert len(data['lessons'])==74
-assert all(l['minutes']==35 for l in data['lessons'])
+assert data['lessons'] and all(l['minutes']==35 and sum(s['minutes'] for s in l['steps'])==35 for l in data['lessons'])
 lesson_number={l['ref']:i+1 for i,l in enumerate(data['lessons'])}
 
 # Teacher guide: route first, followed by one copy of each shared lesson.
-story=[hp('CIRC | The current teaching guide'),p('Playbook A 2026-27 + Playbook B 2027-28'),p('Open the route for your class. Find its lesson number below. Each complete lesson has 35-minute steps, teacher prompts, materials, evidence, adaptations and cleanup. Print only the lesson you need.'),p('A has 31 meetings plus a buffer, including completed NeuroArt. B has 35 meetings plus a buffer. Shared lessons appear once. Grade 5 does KidWind and innovation; Grade 6 does CIRC Tank. This is not 74 extra meetings.'),p('The lesson text comes directly from the same CIRC HQ source as the on-screen student and teacher views. The separate Classroom Toolkit covers Circuit Rescue, the logo-to-jingle companion and the optional NeuroArt finish check.'),p('Dates and actual class progress stay with the teacher. No student names, class lists or private schedule are included.'),PageBreak()]
+story=[hp('CIRC | The current teaching guide'),p('Playbook A 2026-27 + Playbook B 2027-28'),p('Open the route for your class. Find its lesson number below. Each complete lesson has 35-minute steps, teacher prompts, materials, evidence, adaptations and cleanup. Print only the lesson you need.'),p('A has 31 meetings plus a buffer, including completed NeuroArt. B has 35 meetings plus a buffer. Shared lessons appear once. Grade 5 does KidWind and innovation. Grade 6 does CIRC Tank.'),p('The lesson text comes directly from the same CIRC HQ source as the on-screen student and teacher views. Playbook A has the electrical KidWind and Makey Makey lessons. The separate Classroom Toolkit keeps the battery version of Circuit Rescue, the logo-to-jingle companion and the optional NeuroArt finish check.'),p('Dates and actual class progress stay with the teacher. No student names, class lists or private schedule are included.'),PageBreak()]
 for b in data['books']:
     story += [hp(b['name']+' | '+b['year']),p(b['capacity'])]
     rows=[['Visit','Unit / season','Lesson number and path']]
@@ -109,7 +109,7 @@ def card(title,lines,kicker='',tail=''):
         assert y-height>=62,(title,line,y,height)
         cp.drawOn(c,43,y-height);y-=height+17
     c.setFont('Helvetica',11);c.setFillColor(NAVY);c.drawString(35,25,clean(tail)[:115]);c.drawRightString(W-35,25,str(c.getPageNumber()));c.showPage()
-card('One step at a time',['Open the lesson from the PDF bookmarks.','Your teacher starts and advances the timer.','Use the Classroom Toolkit for Circuit Rescue, the logo-to-jingle companion and the NeuroArt finish check.'],'CIRC | Current Playbooks A and B','October 31, 2026 | Same lesson directions as CIRC HQ')
+card('One step at a time',['Open the lesson from the PDF bookmarks.','Your teacher starts and advances the timer.','Playbook A includes electrical KidWind and Makey Makey. The Classroom Toolkit has the battery Circuit Rescue, logo-to-jingle and NeuroArt companions.'],'CIRC | Current Playbooks A and B',EDITION+' | Same lesson directions as CIRC HQ')
 for i,l in enumerate(data['lessons'],1):
     key=f'lesson-{i}';c.bookmarkPage(key);c.addOutlineEntry(f'L{i:02d} '+clean(l['title']),key,level=0)
     card(l['title'],[l['goal']],f'L{i:02d} | Goal | 35 minutes','Teacher guide lesson '+f'L{i:02d}')

@@ -1731,13 +1731,14 @@ test("Year Map route exposes all 36 choices without private schedule content", a
   assert.match(rendered, /Playbooks A and B/);
   assert.match(rendered, /Neuro art and book checkout/);
   assert.match(rendered, /Tank 15: Share and reflect/);
-  assert.match(rendered, /KidWind 1: Make the wind do work/);
+  assert.match(rendered, /KidWind Lab 1: Make the meter move/);
+  assert.match(rendered, /Makey Makey Circuit Rescue/);
   assert.match(rendered, /Tinkercad 6: Build day and pitch/);
   const meetingButtons = findAll(root, (node) => node.tagName === "button" && /\bpb-meeting\b/.test(node.className));
   assert.equal(meetingButtons.length, 32, "Playbook A: 31 meetings plus one buffer");
   const lessonTitle = findAll(root, (node) => node.getAttribute("id") === "pb-lesson-title")[0];
   assert.equal(textOf(lessonTitle), "Logo to jingle: Give your brand a sound", "NeuroArt and Logo 1 are finished, so start with the jingle");
-  assert.match(rendered, /The October 31 guides match the current Playbooks A and B, including Logo to jingle, both grade paths/);
+  assert.match(rendered, /The current guides cover Playbooks A and B, including both grade paths, the KidWind labs and Makey Makey Circuit Rescue/);
   assert.match(rendered, /Circuit Rescue, logo-to-jingle and NeuroArt check/);
   assert.equal(findAll(root, (node) => node.tagName === "a" && node.getAttribute("href") === "assets/guides/CIRC-Classroom-Toolkit.pdf").length, 1);
   assert.match(rendered, /Logo to jingle: Give your brand a sound/);
@@ -1807,8 +1808,8 @@ test("Playbooks features the Grade 6 announcements studio without adding a sixth
     assert.match(textOf(root), /rite of passage/i);
     assert.match(textOf(root), /Live scripts are on Moodle/);
     for (const [label, href] of [
-      ["Full-year teacher guide (October 31)", "assets/guides/CIRC-Teacher-Guide.pdf"],
-      ["Classroom screen cards (October 31)", "assets/guides/CIRC-Classroom-Cards.pdf"],
+      ["Full-year teacher guide", "assets/guides/CIRC-Teacher-Guide.pdf"],
+      ["Classroom screen cards", "assets/guides/CIRC-Classroom-Cards.pdf"],
       ["Circuit Rescue, logo-to-jingle and NeuroArt check", "assets/guides/CIRC-Classroom-Toolkit.pdf"]
     ]) {
       const link = findAll(root, node => node.tagName === "a" && textOf(node) === label);

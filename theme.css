@@ -95,6 +95,19 @@ h1, h2, h3, h4,
   line-height: 1.1;
 }
 .primary-nav .nav-link svg { width: 22px; height: 22px; }
+.primary-nav .lesson-entry {
+  background: #ff4f22;
+  color: #101014;
+  box-shadow: inset 0 0 0 1px #101014;
+}
+.primary-nav .lesson-entry:is(:hover, :focus-visible, :active) {
+  background: #efff26;
+  color: #101014;
+}
+.primary-nav .lesson-entry:focus-visible {
+  outline: 3px solid #101014;
+  outline-offset: 3px;
+}
 
 /* Buttons */
 .primary-action,

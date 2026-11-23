@@ -134,7 +134,7 @@ test("the student page imports no storage, schedule, cloud or teacher record mod
 });
 
 test("a bookmarked student link shows the goal, done-when check, steps, turn-in, help and next challenge without storage", () => {
-  const first = renderStudent("?playbook=a&meeting=10&grade=5");
+  const first = renderStudent("?playbook=b&meeting=11&grade=5");
   const text = textOf(first.root);
   assert.match(text, /KidWind 1: Make the wind do work/);
   assert.equal(findAll(first.root, node => node.getAttribute("id") === "pb-lesson-title")[0].tagName, "h1", "the lesson title is the page heading");
@@ -159,7 +159,7 @@ test("a bookmarked student link shows the goal, done-when check, steps, turn-in,
   for (const teacherOnly of [/Teacher moves/, /Before class/, /Teacher notes/, /Support and stretch/, /Start this lesson/, /Four Cs/, /Preparation required/, /Lesson PDF/, /Cleanup/]) {
     assert.doesNotMatch(text, teacherOnly);
   }
-  const reload = renderStudent("?playbook=a&meeting=10&grade=5");
+  const reload = renderStudent("?playbook=b&meeting=11&grade=5");
   assert.equal(textOf(reload.root), text, "a reload shows the same lesson");
 
   const shared = textOf(renderStudent("?playbook=a&meeting=6&grade=6").root);
@@ -222,11 +222,11 @@ test("the finder searches and filters both playbooks without leaving the page or
   withTrappedStorage(() => button("Grade 5").click());
   assert.equal(button("Grade 5").getAttribute("aria-pressed"), "true");
   assert.match(textOf(root), /Grade 5 path shown/);
-  assert.match(textOf(root), /10 KidWind 1: Make the wind do work Grade 6 does Tank 3/);
+  assert.match(textOf(root), /10 KidWind Lab 1: Make the meter move Grade 6 does Tank 3/);
   const search = findAll(root, node => node.tagName === "input" && node.getAttribute("type") === "search")[0];
   withTrappedStorage(() => search.input("kidwind"));
   assert.match(textOf(root), /\d of 32 meetings/);
-  assert.match(textOf(root), /KidWind 1: Make the wind do work/);
+  assert.match(textOf(root), /KidWind Lab 1: Make the meter move/);
   assert.doesNotMatch(textOf(root), /Paper Bridge/);
   withTrappedStorage(() => search.input("zzzz"));
   assert.match(textOf(root), /No lesson matches that/);

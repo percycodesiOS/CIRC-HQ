@@ -93,8 +93,10 @@ test("the hub lists every lesson handout with its PDF, response sheet and on-scr
     assert.ok(hrefs.includes(entry.files.docx), entry.files.docx);
   }
   assert.ok(hrefs.some(href => href === "student.html?playbook=a&meeting=3"));
+  assert.ok(hrefs.includes("student.html?lesson=accessibility-design-sprint&grade=5"));
+  assert.ok(hrefs.includes("student.html?lesson=moving-picture-machine&grade=5"));
   for (const guide of GUIDES) assert.ok(hrefs.includes(guide.file), guide.file);
-  assert.match(text, /Updated October 31/);
+  assert.match(text, /Updated November 22/);
   assert.doesNotMatch(text, /September 30 wording|older second-logo/);
   assert.match(text, /not on this site/);
   assert.ok(hrefs.every(href => !/PRIVATE|__private__/.test(href)));
@@ -108,7 +110,7 @@ test("filters narrow the list by grade, playbook, format and words without leavi
   assert.doesNotMatch(textOf(root), /Tank 1: Notice a useful problem/);
   withTrappedStorage(() => button("Playbook A, this year").click());
   assert.doesNotMatch(textOf(root), /Welcome to CIRC/);
-  assert.match(textOf(root), /KidWind 1: Make the wind do work/);
+  assert.match(textOf(root), /KidWind Lab 1: Make the meter move/);
   const search = findAll(root, node => node.tagName === "input")[0];
   withTrappedStorage(() => search.input("tinkercad"));
   assert.match(textOf(root), /6 of \d+ lessons, Playbook A, grade 5/);
@@ -117,7 +119,7 @@ test("filters narrow the list by grade, playbook, format and words without leavi
   withTrappedStorage(() => search.input(""));
   const format = findAll(root, node => node.tagName === "select")[0];
   withTrappedStorage(() => format.change("paper"));
-  assert.match(textOf(root), /4 of \d+ lessons/);
+  assert.match(textOf(root), /6 of \d+ lessons/);
 });
 
 test("a teacher deep link preselects the playbook and marks the class's lesson as up next", () => {

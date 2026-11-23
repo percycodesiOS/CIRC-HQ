@@ -5,8 +5,7 @@ import { PLAYBOOKS, buildStudentLink, getPlaybook } from "./model/playbooks.js";
 import { listHandouts, searchHandouts } from "./model/lesson-finder.js";
 import { buildIcon, createBuilder } from "./ui/playbook-view.js";
 
-// Reviewed public guides. Annual PDFs were rebuilt from current lesson data
-// on October 31; page counts were read from the generated files.
+// Reviewed public guides. Annual PDF page counts come from the generated files.
 export const GUIDES = Object.freeze([
   {
     title: "Connect the dots: Ethernet lab",
@@ -29,20 +28,20 @@ export const GUIDES = Object.freeze([
   {
     title: "Full-year teacher guide",
     file: "assets/guides/CIRC-Teacher-Guide.pdf",
-    pages: 159,
+    pages: 173,
     audience: "Teacher",
     status: "current",
-    statusLabel: "Updated October 31",
-    note: "Teacher prompts, materials, safety, evidence and paper paths for all 74 lessons, including Logo to jingle. Matches the current Playbooks A and B. Print only the lesson you need."
+    statusLabel: "Updated November 22",
+    note: "Teacher prompts, materials, safety, evidence and paper paths for scheduled lessons in Playbooks A and B. Includes the electrical KidWind and Makey Makey lessons in Playbook A. Print only the lesson you need."
   },
   {
     title: "Classroom screen cards",
     file: "assets/guides/CIRC-Classroom-Cards.pdf",
-    pages: 732,
+    pages: 765,
     audience: "Projection",
     status: "current",
-    statusLabel: "Updated October 31",
-    note: "Landscape deck, one large step per page, with bookmarks. Includes the current Logo to jingle lesson. Project it from the bookmark you need; it is not meant to be printed."
+    statusLabel: "Updated November 22",
+    note: "Landscape deck with one large step per page and a bookmark for each scheduled lesson. Includes electrical KidWind and Makey Makey. Project the lesson you need."
   },
   {
     title: "Build stations: student packet",
@@ -114,7 +113,7 @@ export function renderResourceHub(root, { location = globalThis.location, docume
   function placeNumber(entry) {
     const preferred = filters.playbook ? entry.places.find(place => place.playbook === filters.playbook) : null;
     const place = preferred ?? entry.places[0];
-    return `${place.playbook.toUpperCase()}${place.meeting}`;
+    return place.supplementalId ? "Extra" : `${place.playbook.toUpperCase()}${place.meeting}`;
   }
 
   function item(entry) {
@@ -123,7 +122,13 @@ export function renderResourceHub(root, { location = globalThis.location, docume
       ? entry.places.some(item => item.playbook === highlight.playbook && item.meeting === highlight.meeting)
       : entry.places.some(item => item.playbook === PLAYBOOKS[0].id && item.meeting === PLAYBOOKS[0].nextMeeting);
     const isDone = entry.places.every(item => item.done);
-    const studentHref = buildStudentLink({ playbook: place.playbook, meeting: place.meeting, grade: place.path === "g5" ? 5 : place.path === "g6" ? 6 : filters.grade, option: place.path === "on-track" ? "on-track" : null });
+    const studentHref = buildStudentLink({
+      playbook: place.playbook,
+      meeting: place.meeting,
+      grade: place.path === "g5" ? 5 : place.path === "g6" ? 6 : filters.grade,
+      option: place.path === "on-track" ? "on-track" : null,
+      lesson: place.supplementalId
+    });
     const showPdf = filters.format !== "docx";
     const showDocx = filters.format !== "pdf" && filters.format !== "paper";
     return h("li", { className: `resource-item${isNow ? " is-now" : ""}${isDone ? " is-done" : ""}` }, [

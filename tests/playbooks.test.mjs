@@ -22,6 +22,8 @@ import { getExperienceTimingPlan, REPLICA_LESSON_CHOICES, validateExperienceTimi
 import { createExperienceRunner, validateExperienceRunner } from "../src/model/experience-runner.js";
 
 const RESET_LESSONS = new Set(["year:catch-up", "year:reflect-reset"]);
+const KIDWIND_LIFT = ["year:kidwind-lift", "year:kidwind-variable", "year:kidwind-best", "year:kidwind-share"];
+const KIDWIND_ELECTRIC = ["year:kidwind-electric-baseline", "year:kidwind-electric-change", "year:kidwind-electric-final", "year:kidwind-electric-explain"];
 
 function allPaths(playbookId) {
   return listMeetings(playbookId).flatMap(meeting => Object.entries(meeting.paths).map(([path, ref]) => ({ meeting, path, ref })));
@@ -75,7 +77,7 @@ test("every meeting path opens a complete, runnable 35-minute lesson", () => {
       assert.equal(validateExperienceRunner(JSON.parse(JSON.stringify(runner)), { teacherKey: "teacher:playbook-test" }).ok, true, where);
     }
   }
-  assert.equal(PLAYBOOK_LESSONS.length, 26);
+  assert.equal(PLAYBOOK_LESSONS.length, 32);
   for (const key of lessonMetaKeys()) assert.ok(key === "year:circ-canva-original" || SUPPLEMENTAL_LESSONS.some(item => item.ref === key) || PLAYBOOKS.some(playbook => allPaths(playbook.id).some(item => item.ref === key)), `unused lesson metadata ${key}`);
 });
 
@@ -103,7 +105,7 @@ test("the grade 5 KidWind block sits around December without fixed calendar date
       assert.match(unit.meetings[0].note, /Not a verified 2027-28 placement/);
       assert.match(unit.meetings[0].note, /Keep the four KidWind visits in order and Tank 1 and 2 before Tank 3/);
     }
-    assert.deepEqual(unit.meetings.map(meeting => meeting.paths.g5), ["year:kidwind-lift", "year:kidwind-variable", "year:kidwind-best", "year:kidwind-share"]);
+    assert.deepEqual(unit.meetings.map(meeting => meeting.paths.g5), playbook.id === "a" ? KIDWIND_ELECTRIC : KIDWIND_LIFT);
     const before = listMeetings(playbook.id).filter(meeting => meeting.number < unit.meetings[0].number);
     assert.ok(before.some(meeting => meeting.kind === "flex"), "FLEX A comes before the KidWind block");
   }
@@ -111,7 +113,7 @@ test("the grade 5 KidWind block sits around December without fixed calendar date
 });
 
 test("flex and buffer time are real catch-up slots that never start a multi-meeting unit", () => {
-  const series = /^year:(?:kidwind|tank|tinker|b-code|studio|innovation)-/;
+  const series = /^year:(?:kidwind|makey|tank|tinker|b-code|studio|innovation)-/;
   for (const playbook of PLAYBOOKS) {
     const meetings = listMeetings(playbook.id);
     const flex = meetings.filter(meeting => meeting.kind === "flex");
@@ -160,8 +162,6 @@ test("the continuum is described as guidance with no formal standards claim", as
   assert.doesNotMatch(model + source, /aligned to (?:PA )?STEELS/i);
 });
 
-const KIDWIND = ["year:kidwind-lift", "year:kidwind-variable", "year:kidwind-best", "year:kidwind-share"];
-
 function studentVisibleText(lesson) {
   return JSON.stringify({
     title: lesson.title, goal: lesson.goal, materials: lesson.materials, safety: lesson.safety,
@@ -171,8 +171,8 @@ function studentVisibleText(lesson) {
   });
 }
 
-test("all four KidWind visits use one bounded measurement, pilot preparation and a labeled paper path", () => {
-  for (const ref of KIDWIND) {
+test("the four original KidWind lift visits keep their bounded measurement and paper path", () => {
+  for (const ref of KIDWIND_LIFT) {
     const lesson = getLessonForRef(ref);
     const everything = JSON.stringify(lesson);
     assert.doesNotMatch(everything, /clip|pinwheel|turns? in ten|count the turns|six identical/i, ref);
@@ -192,6 +192,40 @@ test("all four KidWind visits use one bounded measurement, pilot preparation and
   const variable = getLessonForRef("year:kidwind-variable");
   assert.match(variable.steps.find(step => step.label === "Test A and B").directions.join(" "), /Set A once.*Set B once/, "visit 2 fits one shared station");
   assert.match(variable.turnIn, /first results/);
+});
+
+test("Year A KidWind starts with student meter practice and keeps measured evidence distinct from fallbacks", () => {
+  const labs = Array.from({ length: 4 }, (_, index) => resolveMeeting("a", index + 10, { grade: 5 }).lesson);
+  for (const [index, lab] of labs.entries()) {
+    assert.equal(lab.ref, KIDWIND_ELECTRIC[index]);
+    assert.ok(lab.resources.some(resource => resource.url === `classroom.html?grade=5&visit=${index + 4}`));
+    assert.match(lab.prepRequired, /Pilot the actual generator/);
+    assert.match(lab.paperPath.note, /lift practice only.*never counts as an electrical test/);
+    assert.doesNotMatch(studentVisibleText(lab), /January 29|\b1(?:\.0)?\s*watt|supervisor/i);
+  }
+  const [introduction, baseline, final, explanation] = labs;
+  assert.match(introduction.steps[0].directions.join(" "), /Vote for rotor A or B/);
+  const introductionTasks = introduction.steps.flatMap(step => step.directions).join(" ");
+  assert.match(introductionTasks, /COM and V.*DC volts.*one metal tip on each marked point/);
+  assert.match(introduction.safety, /Never measure a wall outlet/);
+  assert.match(baseline.turnIn, /Three starting voltage readings.*one change/);
+  assert.match(final.turnIn, /Three matched final readings.*power for each/);
+  assert.match(explanation.turnIn, /your own explanation/);
+});
+
+test("Grade 5 builds and retests the Makey Makey game without replacing Grade 6 Tank or the original lessons", () => {
+  const build = resolveMeeting("a", 18, { grade: 5 }).lesson;
+  const retest = resolveMeeting("a", 19, { grade: 5 }).lesson;
+  assert.equal(build.ref, "year:makey-circuit-build");
+  assert.match(build.turnIn, /three touches and three separated checks/);
+  assert.match(build.paperPath.note, /simulated/);
+  assert.equal(retest.ref, "year:makey-circuit-retest");
+  assert.match(retest.turnIn, /three tries before and three after/);
+  assert.equal(resolveMeeting("a", 18, { grade: 6 }).lesson.ref, "year:tank-materials");
+  assert.equal(resolveMeeting("a", 19, { grade: 6 }).lesson.ref, "year:tank-brand-package");
+  assert.equal(resolveSupplementalLesson("accessibility-design-sprint").lesson.ref, "catalog:22");
+  assert.equal(resolveSupplementalLesson("moving-picture-machine").lesson.ref, "catalog:18");
+  assert.match(JSON.stringify(getExperienceTimingPlan(2, { modeId: "circuit-rescue-build" })), /battery/i);
 });
 
 test("no screen or device evidence is required after laptops are put away", () => {

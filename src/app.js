@@ -1303,7 +1303,7 @@ function boardRoute(board, navigate) {
 function playbookGuides() {
   return element("section", { className: "pb-guides", attributes: { "aria-labelledby": "pb-guides-title" } }, [
     element("h2", { text: "Printable guides", attributes: { id: "pb-guides-title" } }),
-    element("p", { text: "Every lesson has its own small student PDF and a Word response sheet on the handouts page, made from the on-screen lesson. The October 31 guides match the current Playbooks A and B, including Logo to jingle, both grade paths, KidWind and Tinkercad. Print only the lesson you need. The screen-card deck uses PDF bookmarks and one step per page for projection." }),
+    element("p", { text: "Every lesson has its own small student PDF and a Word response sheet on the handouts page, made from the on-screen lesson. The current guides cover Playbooks A and B, including both grade paths, the KidWind labs and Makey Makey Circuit Rescue. Print only the lesson you need. The screen-card deck uses PDF bookmarks and one step per page for projection." }),
     element("div", { className: "classroom-year-downloads" }, [
       element("a", {
         className: "primary-action",
@@ -1312,12 +1312,12 @@ function playbookGuides() {
       }),
       element("a", {
         className: "secondary-action",
-        text: "Full-year teacher guide (October 31)",
+        text: "Full-year teacher guide",
         attributes: { href: "assets/guides/CIRC-Teacher-Guide.pdf", target: "_blank", rel: "noopener" }
       }),
       element("a", {
         className: "secondary-action",
-        text: "Classroom screen cards (October 31)",
+        text: "Classroom screen cards",
         attributes: { href: "assets/guides/CIRC-Classroom-Cards.pdf", target: "_blank", rel: "noopener" }
       }),
       element("a", {

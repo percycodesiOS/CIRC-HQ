@@ -7,3 +7,14 @@
 
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border:1px solid var(--border);text-align:left}
 @media(max-width:760px){.chooser .visit-label{flex-basis:100%}}
+
+.year-entry .year-entry-fields { margin-top: 24px; }
+.year-entry-fields select:disabled { opacity: .6; }
+button.lesson-action {
+  background: #ff4f22;
+  border-color: #101014;
+  color: #101014;
+}
+button.lesson-action:enabled:is(:hover, :focus-visible, :active) { background: #efff26; }
+button.lesson-action:focus-visible { outline-color: #101014; }
+@media(max-width:760px){.year-entry-fields .lesson-action{width:100%}}

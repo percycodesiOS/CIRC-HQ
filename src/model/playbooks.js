@@ -79,6 +79,43 @@ function paperPath(directions, evidence) {
 const KIDWIND_FALLBACK = "No-fan paper path: follow the paper steps and the labeled practice data below. It uses the same measurement but does not claim you built or tested a windmill.";
 const KIDWIND_READY = "Build and pilot one working station, choose and record the load, and time one trial before teaching. Nothing here confirms that preparation is done.";
 
+const ELECTRICAL_PREP = [
+  "Identify the actual kit and generator. Verify the guarded fan, meter setting, probes and approved load against the manufacturer instructions.",
+  "Preassemble one station and mark the fan setting, positions, rotor size rule, load and reading interval.",
+  "Pilot three readings and three repeats. Record timing and variation, then plan station turns and makeups."
+];
+const ELECTRICAL_READY = "Pilot the actual generator, fan, meter and load before class. Use the electrical lesson only when the station is verified. The mechanical lift and paper versions provide separate practice.";
+const ELECTRICAL_FALLBACK = "Use the linked mechanical lift lesson if your teacher has checked the lift station, or follow the paper path below. Lift in centimeters and paper practice stay separate from electrical evidence.";
+function electricalPaperPath(goal, directions, evidence) {
+  return {
+    title: "Paper practice",
+    note: "No electrical station today? Use this paper path. The table shows mechanical lift practice only, and never counts as an electrical test.",
+    goal, directions, evidence,
+    data: PRACTICE_DATA
+  };
+}
+
+const MAKEY_PREP = [
+  "Check one actual board, USB data cable and school device with the approved input activity. Pilot touch, no touch and reset, using a visible cue and optional quiet sound.",
+  "Have an adult pre-cut a wide opening for each board and check the foil rim and blunt tool. Set up one shared station if needed.",
+  "Prepare a partner-marked paper simulation as a fallback."
+];
+const MAKEY_READY = "Pilot one actual board and school-approved input activity before class. Verify USB compatibility, contact and no-contact response, and the visible cue.";
+const MAKEY_FALLBACK = "On paper or cardboard, use your sketch and a partner who marks when the tool touches. Keep the same rules and label your result as a paper simulation.";
+function makeyPaperPath(goal, directions, evidence, checks) {
+  return {
+    title: "Paper simulation",
+    note: "Label these checks as simulated. A partner gives the cue instead of a device.",
+    goal, directions, evidence,
+    data: {
+      label: "Blank practice record. Fill in each check during the paper simulation.",
+      unit: "Paper contact checks",
+      columns: ["Check", "What you test", "Trial 1", "Trial 2", "Trial 3"],
+      rows: checks.map(check => [...check, "___", "___", "___"])
+    }
+  };
+}
+
 const LESSON_META = freeze({
   "year:circ-station-rotation": meta("DEC", "TROM", "ask plan build test improve", [CART, "Assign groups of four (the last group may be smaller) and one shared project task per group", "Set up the teacher-supervised ChompSaw station; call one group at a time while other groups keep working", "Prepare the student packet, approved thin cardboard and shared project trays"], "Save your MYnecraft work as directed. Leave your shared project part in its tray and explain one thing you checked or improved.", "Use paper planning, teacher-precut cardboard and a partner explanation if a device or cutting turn is unavailable.", ["Choose one manageable project part and describe one check.", "Explain how your part fits the shared model and revise it after a test."], { prepRequired: "Teacher checks the actual tool, materials, safety setup and group timing before class. The seven short demo windows are a plan, not proof every child has completed a turn; record any turns still owed." }),
   "year:circ-neuro": meta("DL", "RM", "build improve", ["Finished for this year. Reuse only for a class that missed it."], "Artwork in the class tray, or the Paint file saved where the teacher showed.", "Paper and markers with the same line rules.", ["Four to six lines, large spaces, round every sharp corner.", "Vary line widths and explain one color choice."]),
@@ -107,6 +144,30 @@ const LESSON_META = freeze({
   "year:kidwind-variable": meta("E", "TO", "plan test", KIDWIND_PREP, "Set A and Set B results in centimeters, with the one change named. These are first results.", KIDWIND_FALLBACK, one("Choose the change from two cards.", "Explain why everything else must stay the same."), { prepRequired: KIDWIND_READY, paperPath: paperPath(["Compare design A with design B.", "Name the one stated change.", "List what the test must keep the same.", "Read all three trials for each."], "A one-change sentence and a fair-test checklist.") }),
   "year:kidwind-best": meta("E", "TR", "test improve", KIDWIND_PREP, "Your best set's results from two or three 10-second trials, as your teacher directs, in centimeters and compared with your first set.", KIDWIND_FALLBACK, one("Copy one feature from a top result.", "Combine two features from different top results."), { prepRequired: KIDWIND_READY, paperPath: paperPath(["Compare design A with design C.", "Choose a design to test next.", "Use two table numbers to explain your choice.", "Draw the next test."], "A prediction backed by the table. It is not a measured new result.") }),
   "year:kidwind-share": meta("E", "MT", "improve", KIDWIND_PREP, "A 30 to 45 second talk with a centimeter result as proof.", KIDWIND_FALLBACK, one("Use the three picture prompt cards.", "Add a comparison to your first test."), { prepRequired: KIDWIND_READY, paperPath: paperPath(["Plan a 30 to 45 second talk.", "Say the change you propose and the practice evidence.", "Say what a real test must check.", "Call the numbers practice data."], "A talk or written card that calls the numbers practice data.") }),
+  "year:kidwind-electric-baseline": meta("E", "TOM", "ask test", [...ELECTRICAL_PREP, "Prepare two demonstration rotors and a checked low-voltage DC practice circuit. Print a meter diagram for paper practice."], "A labeled energy sketch and one practice meter reading or annotated diagram. Save matched baseline trials for the next visit.", ELECTRICAL_FALLBACK, one("Point to the COM and V labels and take turns as reader or recorder.", "Explain why the probes go across the two marked points."), {
+    prepRequired: ELECTRICAL_READY,
+    paperPath: electricalPaperPath("I can trace how the turbine would make electricity and show where a meter would go.", ["Sketch the blades, generator and load.", "Label COM and V and draw a probe on each side of the load.", "Label the numbers below as sample lift data in centimeters. Tell a partner why these are not meter readings."], "An annotated generator and meter diagram.")
+  }),
+  "year:kidwind-electric-change": meta("E", "TRO", "plan build test", ELECTRICAL_PREP, "Three starting voltage readings with the recorded load and test conditions, plus a drawing and reason for your one change. Note any pending reading.", ELECTRICAL_FALLBACK, one("Choose one feature from a short list and use a one-change drawing frame.", "Explain why a second blade change would make the results harder to interpret."), {
+    prepRequired: ELECTRICAL_READY,
+    paperPath: electricalPaperPath("I can plan a fair starting test and one design change.", ["Use the lift practice table to find a pair of designs that changes one stated feature.", "Draw your own before and after with one change.", "List the things you would hold constant at an electrical station. Leave actual voltage fields blank."], "A before-and-after drawing and a fair-test checklist.")
+  }),
+  "year:kidwind-electric-final": meta("E", "TOM", "test improve", ELECTRICAL_PREP, "Three matched final readings, power for each initial and final trial, the two averages when complete, and a note about variation or pending trials.", ELECTRICAL_FALLBACK, one("Read the meter with a partner and use a trial table with units printed.", "Explain why calculating each trial first gives a different result from squaring average voltage."), {
+    prepRequired: ELECTRICAL_READY,
+    paperPath: electricalPaperPath("I can plan a repeatable test and distinguish practice from measurement.", ["Make a blank table for three initial and three final readings.", "Use the samples below to practice comparing lift results in centimeters.", "Point to where voltage, load and the per-trial power calculation would go in a real test."], "A blank matched test table and a practice comparison labeled in centimeters.")
+  }),
+  "year:kidwind-electric-explain": meta("E", "MT", "test improve", ELECTRICAL_PREP, "Your team's initial and final readings and your own explanation of the generator, blade change, test role and evidence.", ELECTRICAL_FALLBACK, one("Use picture prompts or point to your labeled diagram as you explain.", "Use a pattern or one source of variation to propose a new fair test."), {
+    prepRequired: ELECTRICAL_READY,
+    paperPath: electricalPaperPath("I can describe how I would explain a change and what evidence I would need.", ["Draw the wind-to-generator path and name the feature you changed or would change.", "Use the labeled sample lift table to practice describing one comparison.", "Explain what real readings are still needed to make a claim about electricity."], "A spoken, drawn or written explanation that identifies practice and missing measurements.")
+  }),
+  "year:makey-circuit-build": meta("EC", "TROM", "ask plan build test", MAKEY_PREP, "A labeled game sketch and a record of three touches and three separated checks.", MAKEY_FALLBACK, one("Use one large prepared opening and share the tester or recorder role.", "Explain how two different players might use the same cue."), {
+    prepRequired: MAKEY_READY,
+    paperPath: makeyPaperPath("I can model how a game signals a touch.", ["Draw one opening and label the rim, tool and cue.", "Make three touches and three clear positions. Have a partner mark whether each attempt would show the cue.", "Label all six entries paper simulation."], "A labeled sketch and six simulated checks.", [["Touch", "Tool touches the rim"], ["Clear", "Tool stays away from the rim"]])
+  }),
+  "year:makey-circuit-retest": meta("EC", "TROM", "test improve", MAKEY_PREP, "A table with three tries before and three after, and an explanation of one change that helped or did not help.", MAKEY_FALLBACK, one("Choose one of two accessibility changes and keep the same trial rule.", "Ask another player to describe a tradeoff and suggest the next measured improvement."), {
+    prepRequired: MAKEY_READY,
+    paperPath: makeyPaperPath("I can improve one feature and compare the same game before and after.", ["Run three simulated trials with the original paper or cardboard board.", "Change one feature and run three more trials with the same rule.", "Ask another player for feedback and label both sets paper simulation."], "A before-and-after table and one explanation based on the simulated checks.", [["Before", "Original game"], ["After", "One change"]])
+  }),
   "year:studio-retest": meta("E", "TR", "test improve", [CRATES, "Leftover maker bin and small trays out"], "Before and after results and a keep or undo reason.", "Draw the change, act out the test, then decide keep or undo.", one("Pick one of two change cards.", "Predict the result before retesting and explain any surprise.")),
   "year:innovation-share": meta("E", "MO", "improve", [CRATES, "Four label cards per team"], "A four-label exhibit, then a take-home decision.", "Share by pointing to labels or with a written card.", one("Use the sentence starters on the label cards.", "Add a chart or number to the evidence label.")),
   "year:tinker-move": meta("CD", "TR", "build test", [CART, "Tinkercad class code on the board, nicknames only"], "A name plate with letters sitting on the base, shown on screen.", "Draw the name plate to millimeter size on grid paper and cut it from card.", ["Follow each step as written.", "Make the base a different shape."]),
@@ -185,18 +246,18 @@ const PLAYBOOK_A_UNITS = [
     flex("year:circ-resin-plan", "Catch up first. Classes that are on track do the dry casting plan.")
   ]),
   unit("KidWind and CIRC Tank", "About December", [
-    split("year:kidwind-lift", "year:tank-options"),
-    split("year:kidwind-variable", "year:tank-plan"),
-    split("year:kidwind-best", "year:tank-joins"),
-    split("year:kidwind-share", "year:tank-prototype", "KidWind 4 is a short share that survives a winter break gap.")
+    split("year:kidwind-electric-baseline", "year:tank-options", "Start with electricity and meter practice on a teacher-verified station. The mechanical lift and paper activities are separate alternatives."),
+    split("year:kidwind-electric-change", "year:tank-plan"),
+    split("year:kidwind-electric-final", "year:tank-joins"),
+    split("year:kidwind-electric-explain", "year:tank-prototype", "Hold any matched makeups before the team comparison and individual explanation.")
   ]),
   unit("Grade 5 innovation, grade 6 Tank", "Winter", [
     split("catalog:14", "year:tank-test-plan"),
     split("catalog:19", "year:tank-testing"),
     split("catalog:23", "year:tank-revision"),
     split("catalog:25", "year:tank-user-test"),
-    split("catalog:22", "year:tank-materials"),
-    split("catalog:18", "year:tank-brand-package", "First to cut for grade 5 if a class loses more than two meetings.")
+    split("year:makey-circuit-build", "year:tank-materials", "Grade 5 moves accessibility design into the retrieval game. Grade 6 continues Tank."),
+    split("year:makey-circuit-retest", "year:tank-brand-package", "Grade 5 compares a single accessibility change with the same test rule.")
   ]),
   unit("Studio, pitch and share", "Late winter", [
     split("catalog:34", "year:tank-pitch"),
@@ -453,6 +514,8 @@ export function strandCoverage(playbookId, path = "g5") {
 // places and old student bookmarks keep their original meaning.
 export const SUPPLEMENTAL_LESSONS = freeze([
   { id: "circ-station-rotation", ref: "year:circ-station-rotation", label: "Build stations", note: "Groups work on shared projects. Only the called group visits the teacher's ChompSaw demo." },
+  { id: "accessibility-design-sprint", ref: "catalog:22", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original standalone accessibility sprint remains available. Playbook A now applies this skill in the Makey Makey game." },
+  { id: "moving-picture-machine", ref: "catalog:18", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original animation activity remains an optional Grade 5 choice." },
   { id: "outdoor-microclimate-map", ref: "catalog:6", label: "Retained for next year", note: "Playbook A's late-year flex choice. Keep it available if this class runs out of visits." },
   { id: "reflect-reset", ref: "year:reflect-reset", label: "Retained for next year", note: "A full reflection lesson remains available. Still reflect and clean up in the final visit this year." },
   { id: "catch-up", ref: "year:catch-up", label: "Retained for next year", note: "Reusable catch-up lesson. A buffer is optional capacity, not an extra guaranteed visit." }

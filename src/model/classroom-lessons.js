@@ -1,6 +1,6 @@
 // A small classroom entrance over the existing curriculum. No accounts,
 // schedule, student data, browser storage or network requests belong here.
-import { getLessonForRef } from './playbooks.js';
+import { buildStudentLink, getLessonForRef, getMeeting, listMeetings, parseStudentLink, resolveMeeting } from './playbooks.js';
 import { handoutForRef } from './lesson-finder.js';
 
 export const CLASSROOM_INTRO = 'CIRC HQ is our home for creating, investigating, reading and learning, and solving problems together. Here you will find today’s goal, one step at a time, and the materials you need. Follow the step your teacher is showing.';
@@ -100,30 +100,71 @@ export const basketVisit = refs[6].indexOf(basketBuild.ref) + 1;
 export function classroomPath(grade, visit = grade === 5 ? 1 : basketVisit, teacher = false) {
   return `${teacher ? 'classroom-guide' : 'classroom'}.html?grade=${grade === 5 ? 5 : 6}&visit=${Math.max(1, Math.trunc(Number(visit)) || 1)}`;
 }
+
+const activePlaybook = 'a';
+
+export function classroomPlaybookPath(grade, meeting = 1, teacher = false, option = null) {
+  const flexOption = option === 'on-track' && getMeeting(activePlaybook, meeting)?.kind === 'flex' ? option : null;
+  return buildStudentLink({ playbook: activePlaybook, meeting, grade: grade === 5 ? 5 : 6, option: flexOption }, teacher ? 'classroom-guide.html' : 'classroom.html');
+}
+
+export function classroomLessonPath(lesson, teacher = false) {
+  return lesson.playbook === activePlaybook
+    ? classroomPlaybookPath(lesson.grade, lesson.meeting, teacher, lesson.option)
+    : classroomPath(lesson.grade, lesson.visit, teacher);
+}
+
+function toClassroomLesson(source, grade, visit) {
+  const lesson = structuredClone(source);
+  const handout = handoutForRef(lesson.ref);
+  lesson.resources ??= [];
+  if (handout) lesson.resources.push(
+    { label: 'This lesson: student directions (PDF)', url: handout.files.pdf, description: 'The matching directions from the existing CIRC HQ curriculum.' },
+    { label: 'Editable response sheet (Word)', url: handout.files.docx, description: 'Use only if your teacher asks. Paper or a spoken response may be used as directed.' }
+  );
+  return { ...lesson, grade, visit, minutes: lesson.steps.reduce((sum, item) => sum + item.minutes, 0),
+    intro: lesson.intro ?? `Today our goal is: ${lesson.goal} We will work one step at a time. At the end, be ready to show: ${lesson.turnIn}` };
+}
+
 export function classroomLessons(grade) {
   const chosen = grade === 5 ? 5 : 6;
   return refs[chosen].map((ref, i) => {
     const source = classroomActivities.get(ref) ?? getLessonForRef(ref);
     if (!source) throw new Error(`Missing classroom lesson: ${ref}`);
-    const lesson = structuredClone(source);
-    const handout = handoutForRef(ref);
-    lesson.resources ??= [];
-    if (handout) lesson.resources.push(
-      { label: 'This lesson: student directions (PDF)', url: handout.files.pdf, description: 'The matching directions from the existing CIRC HQ curriculum.' },
-      { label: 'Editable response sheet (Word)', url: handout.files.docx, description: 'Use only if your teacher asks. Paper or a spoken response may be used as directed.' }
-    );
-    return { ...lesson, grade: chosen, visit: i + 1, minutes: lesson.steps.reduce((sum, item) => sum + item.minutes, 0),
-      intro: lesson.intro ?? `Today our goal is: ${lesson.goal} We will work one step at a time. At the end, be ready to show: ${lesson.turnIn}` };
+    return toClassroomLesson(source, chosen, i + 1);
   });
 }
+
+function playbookSelection(params, grade) {
+  const selected = parseStudentLink(new URLSearchParams({
+    playbook: activePlaybook,
+    meeting: params.get('meeting') ?? '',
+    option: params.get('option') ?? ''
+  }).toString());
+  const meeting = selected.meeting ?? 1;
+  const lessons = listMeetings(activePlaybook).map(({ number, kind, unit, note }) => {
+    const option = number === meeting && kind === 'flex' ? selected.option : null;
+    const resolved = resolveMeeting(activePlaybook, number, { grade, option });
+    if (!resolved?.lesson) throw new Error(`Missing Playbook A meeting ${number} for Grade ${grade}`);
+    // Both simple routes use the approved one-sketch, short-pitch kickoff.
+    const source = grade === 6 && resolved.lesson.ref === 'year:tank-notice' ? kickoff : resolved.lesson;
+    const choices = kind === 'flex' ? resolved.choices : [];
+    return { ...toClassroomLesson(source, grade, number), playbook: activePlaybook, meeting: number, option, kind, unit, note, choices };
+  });
+  const lesson = lessons.find(item => item.meeting === meeting);
+  return { playbook: activePlaybook, grade, visit: meeting, meeting, explicitMeeting: selected.meeting !== null,
+    option: lesson.option, choices: lesson.choices, lessons, lesson };
+}
+
 export function classroomSelection(search = '') {
   const params = new URLSearchParams(search);
   const grade = params.get('grade') === '5' ? 5 : 6;
+  if (params.get('playbook') === activePlaybook) return playbookSelection(params, grade);
   const lessons = classroomLessons(grade);
   const raw = Number(params.get('visit') ?? (grade === 5 ? 1 : basketVisit));
   const visit = Number.isInteger(raw) && raw >= 1 && raw <= lessons.length ? raw : 1;
   return { grade, visit, lessons, lesson: lessons[visit - 1] };
 }
 export function classroomPost(lesson, base = 'https://percycodesios.github.io/CIRC-HQ/') {
-  return `${lesson.title}\n\nToday’s goal: ${lesson.goal}\n\nOpen our class lesson: ${new URL(classroomPath(lesson.grade, lesson.visit), base).href}\nFollow the step your teacher is showing.\n\n${lesson.steps.map((item, i) => `Step ${i + 1}: ${item.label}\n${item.directions.join(' ')}`).join('\n\n')}\n\nFinish check: ${lesson.turnIn}\n\nIf the device or website is unavailable: ${lesson.fallback}\n\n${lesson.safety}`;
+  return `${lesson.title}\n\nToday’s goal: ${lesson.goal}\n\nOpen our class lesson: ${new URL(classroomLessonPath(lesson), base).href}\nFollow the step your teacher is showing.\n\n${lesson.steps.map((item, i) => `Step ${i + 1}: ${item.label}\n${item.directions.join(' ')}`).join('\n\n')}\n\nFinish check: ${lesson.turnIn}\n\nIf the device or website is unavailable: ${lesson.fallback}\n\n${lesson.safety}`;
 }

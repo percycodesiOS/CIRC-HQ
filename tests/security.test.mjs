@@ -489,7 +489,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "assets/fonts/nunito-sans-latin.woff2",
     ...HANDOUT_FILES
   ].sort());
-  assert.equal(HANDOUT_FILES.length, 148, "74 lessons, one PDF and one response sheet each");
+  assert.equal(HANDOUT_FILES.length, 160, "80 scheduled or optional lessons, one PDF and one response sheet each");
   assert.ok(HANDOUT_FILES.every(file => /^assets\/handouts\/CIRC-[A-Za-z0-9-]+-(?:Student\.pdf|Response\.docx)$/.test(file)));
 });
 
@@ -1414,16 +1414,20 @@ test("entrypoint identity and locked legacy bytes remain exact", async () => {
   );
 });
 
-test("station resources permit only the exact reviewed game and tool-manual URLs", () => {
+test("classroom resources permit only the exact reviewed game and equipment URLs", () => {
   const game = "https://percycodesios.github.io/CyberGrader.io/game/mynecraft.html";
   const manual = "https://learn.chompshop.com/learn-chompsaw";
-  assert.equal(verifier.countPublicRuntimePolicyViolations(`href="${game}" ${manual}`), 0);
+  const wind = "https://kidwind.org/performance-calculator/";
+  const maker = "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker";
+  assert.equal(verifier.countPublicRuntimePolicyViolations(`href="${game}" ${manual} ${wind} ${maker}`), 0);
   for (const bad of [
     "CyberGrader",
     game.replace("mynecraft.html", "index.html"),
     `${game}?redirect=elsewhere`,
     `${game}/extra`,
     manual + "/unreviewed",
+    `${wind}unreviewed`,
+    `${maker}?redirect=elsewhere`,
     "https://percycodesios.github.io/CyberGrader.io/",
     "https://elsewhere.invalid/game/mynecraft.html"
   ]) assert.ok(verifier.countPublicRuntimePolicyViolations(bad) > 0, bad);

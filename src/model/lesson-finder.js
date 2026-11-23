@@ -1,7 +1,7 @@
 // Lesson finder and handout index shared by the student page, the resource hub
 // and the handout build script. Pure data and functions over the playbooks:
 // this module never reads storage, a schedule, a class list or cloud data.
-import { PLAYBOOKS, STRANDS, getLessonForRef, getPlaybook, lessonTitleForRef, listMeetings, meetingTitle, pathLabel } from "./playbooks.js";
+import { PLAYBOOKS, STRANDS, SUPPLEMENTAL_LESSONS, getLessonForRef, getPlaybook, lessonTitleForRef, listMeetings, meetingTitle, pathLabel } from "./playbooks.js";
 
 export const HANDOUT_FOLDER = "assets/handouts";
 const SMALL_WORDS = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "without"]);
@@ -36,6 +36,7 @@ function gradeLabel(summary) {
 
 function placeLabel(place) {
   const playbook = getPlaybook(place.playbook);
+  if (place.supplementalId) return `${playbook.name}, optional lesson`;
   const base = `${playbook.name} meeting ${place.meeting}`;
   if (place.path === "g5" || place.path === "g6") return `${base}, ${pathLabel(place.path).toLowerCase()} path`;
   if (place.path === "on-track") return `${base}, on-track choice`;
@@ -53,8 +54,8 @@ function searchText(lesson, places) {
 
 let handoutCache = null;
 
-// One entry per unique lesson across both playbooks, in Playbook A order, then
-// lessons that only Playbook B uses. Stems are unique.
+// One entry per lesson across both playbooks, followed by optional library
+// lessons with handouts. Stems are unique.
 export function listHandouts() {
   if (handoutCache) return handoutCache;
   const entries = new Map();
@@ -68,6 +69,15 @@ export function listHandouts() {
         entries.set(ref, { ref, lesson, places: [place] });
       }
     }
+  }
+  for (const item of SUPPLEMENTAL_LESSONS) {
+    if (!item.handout || entries.has(item.ref)) continue;
+    const { playbook, grade } = item.handout;
+    const place = {
+      playbook, meeting: null, path: `g${grade}`, unit: "Optional activities",
+      kind: "optional", done: false, supplementalId: item.id
+    };
+    entries.set(item.ref, { ref: item.ref, lesson: getLessonForRef(item.ref), places: [place] });
   }
   const used = new Map();
   const list = [...entries.values()].map(({ ref, lesson, places }) => {

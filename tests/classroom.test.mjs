@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { classroomLessons, classroomSelection, classroomPath, classroomPost } from '../src/model/classroom-lessons.js';
+import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost } from '../src/model/classroom-lessons.js';
 import { getLessonForRef } from '../src/model/playbooks.js';
 import { countUnsafeRuntimeLinks } from '../scripts/verify-public.mjs';
 
@@ -61,6 +61,62 @@ test('post and guide derive from the same lesson, no independent stale copy',()=
     for(const step of lesson.steps)assert.ok(post.includes(step.directions.join(' ')));
   }
 });
+
+test('simple Playbook A opens all 32 contacts for both grades with complete classroom directions',()=>{
+  for(const grade of [5,6]) {
+    const start=classroomSelection(`?playbook=a&grade=${grade}`);
+    assert.equal(start.explicitMeeting,false,'opening the year should not imply a scheduled meeting');
+    assert.equal(start.lessons.length,32);
+    assert.deepEqual(start.lessons.map(lesson=>lesson.meeting),Array.from({length:32},(_,i)=>i+1));
+    for(const candidate of start.lessons) {
+      const {lesson,explicitMeeting}=classroomSelection(`?playbook=a&meeting=${candidate.meeting}&grade=${grade}`);
+      assert.equal(explicitMeeting,true);
+      assert.equal(lesson.title,candidate.title);
+      assert.equal(lesson.grade,grade);
+      assert.equal(lesson.minutes,35,lesson.title);
+      assert.ok(lesson.unit && lesson.goal && lesson.turnIn && lesson.fallback && lesson.safety);
+      assert.ok(lesson.materials.length && lesson.prep.length && lesson.steps.length);
+      assert.ok(lesson.steps.every(step=>step.directions.length),lesson.title);
+      assert.ok(lesson.steps.some(step=>step.teacherDirections.length),lesson.title);
+    }
+  }
+  const {lesson:kickoff}=classroomSelection('?playbook=a&meeting=7&grade=6');
+  assert.match(kickoff.turnIn,/ONE labeled sketch/);
+  assert.match(kickoff.turnIn,/30-second pitch/);
+});
+
+test('Year A flex links keep the chosen path across classroom, teacher guide and copied post',()=>{
+  for(const grade of [5,6]) for(const meeting of [9,30]) {
+    const option='on-track';
+    const uri=`?playbook=a&meeting=${meeting}&grade=${grade}&option=${option}`;
+    const catchup=classroomSelection(`?playbook=a&meeting=${meeting}&grade=${grade}`);
+    const alternate=classroomSelection(uri);
+    assert.equal(catchup.lesson.ref,'year:catch-up');
+    assert.equal(catchup.option,null);
+    assert.notEqual(alternate.lesson.ref,catchup.lesson.ref);
+    assert.equal(alternate.option,option);
+    assert.deepEqual(alternate.choices.map(choice=>choice.id),['catch-up','on-track']);
+    assert.equal(classroomLessonPath(alternate.lesson),`classroom.html${uri}`);
+    assert.equal(classroomLessonPath(alternate.lesson,true),`classroom-guide.html${uri}`);
+    assert.ok(classroomPost(alternate.lesson).includes(`classroom.html${uri}`));
+  }
+  const buffer=classroomSelection('?playbook=a&meeting=32&grade=6&option=on-track');
+  assert.equal(buffer.lesson.kind,'buffer');
+  assert.equal(buffer.option,null);
+  assert.equal(classroomPlaybookPath(6,32,false,'on-track'),'classroom.html?playbook=a&meeting=32&grade=6');
+});
+
+test('invalid Year A meeting links show the neutral chooser and unrelated fields cannot change selection',()=>{
+  for(const invalid of ['-1','999','1.2','NaN','<script>']) {
+    const selected=classroomSelection(`?playbook=a&grade=5&meeting=${encodeURIComponent(invalid)}`);
+    assert.equal(selected.explicitMeeting,false);
+    assert.equal(selected.meeting,1);
+  }
+  const selected=classroomSelection('?playbook=a&meeting=8&grade=6&lesson=catch-up&visit=2');
+  assert.equal(selected.meeting,8);
+  assert.equal(selected.lesson.ref,'year:tank-listen');
+});
+
 test('classroom entrypoints do not import teacher storage or cloud clients',()=>{
   const model=readFileSync(new URL('../src/model/classroom-lessons.js',import.meta.url),'utf8');
   const ui=readFileSync(new URL('../src/classroom.js',import.meta.url),'utf8');

@@ -1,4 +1,5 @@
-import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath, classroomPost } from './model/classroom-lessons.js';
+import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
+  classroomPlaybookPath, classroomLessonPath, classroomPost } from './model/classroom-lessons.js';
 
 // Insert all lesson content as text nodes, never HTML.
 function h(tag, attrs = {}, ...children) {
@@ -22,6 +23,7 @@ const link = (text, href, attrs = {}) => h('a', {href, ...attrs}, text);
 const button = (text, id, cls) => h('button', {type:'button', id, className:cls}, text);
 const root = document.querySelector('#lesson');
 const teacher = document.body.dataset.view === 'teacher';
+const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 let selection = classroomSelection(location.search), currentStep = 0, timerId = null, remaining = 0, deadline = 0, running = false;
 
 function resources(lesson) {
@@ -30,54 +32,108 @@ function resources(lesson) {
 function outline(lesson, expanded = false) {
   return h('ol', {className:'outline'}, lesson.steps.map(item=>h('li',{},h('strong',{},`${item.label} · ${item.minutes} min`),expanded?list(item.directions):null)));
 }
+function gradeOptions(selected) {
+  return [5,6].map(grade=>h('option',{value:grade,selected:grade===selected},`Grade ${grade} · CIRC`));
+}
+function lessonOptions(lessons, selected = null) {
+  if (!lessons[0]?.playbook) {
+    return lessons.map(item=>h('option',{value:item.visit,selected:selected===item.visit},`${item.visit}. ${item.title}`));
+  }
+  const units = new Map();
+  for (const lesson of lessons) {
+    if (!units.has(lesson.unit)) units.set(lesson.unit, []);
+    units.get(lesson.unit).push(h('option', {value:lesson.meeting,selected:selected===lesson.meeting},
+      `A${lesson.meeting} · ${lesson.title}`));
+  }
+  return [...units.entries()].map(([unit, options])=>h('optgroup',{label:unit},options));
+}
+function yearEntry() {
+  document.title=`CIRC HQ | ${teacher?'Choose a teaching guide':'Choose your lesson'}`;
+  const requested=Number(new URLSearchParams(location.search).get('grade'));
+  const initialGrade=[5,6].includes(requested)?requested:null;
+  const grade=h('select',{id:'grade',required:true},h('option',{value:'',selected:initialGrade===null},'Choose a grade'),gradeOptions(initialGrade));
+  const visit=h('select',{id:'visit',required:true,disabled:true},h('option',{value:''},'Choose your grade first'));
+  const open=h('button',{type:'submit',className:'lesson-action',disabled:true},teacher?'Open guide →':'Open lesson →');
+  const fields=h('form',{className:'chooser year-entry-fields','aria-label':'Choose a Playbook A lesson'},
+    h('label',{},'Grade',grade),h('label',{className:'visit-label'},'Lesson',visit),open);
+  root.replaceChildren(h('section',{className:'intro year-entry'},p('Playbook A · 2026-27','eyebrow'),
+    h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
+    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields));
+  document.querySelector('#guide-link').href=`classroom${teacher?'':'-guide'}.html?playbook=a`;
+  function populateLessons(){
+    const chosen=Number(grade.value);
+    const choices=chosen?classroomSelection(`?playbook=a&grade=${chosen}`).lessons:[];
+    visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
+    visit.disabled=!chosen;
+    open.disabled=true;
+  }
+  populateLessons();
+  grade.addEventListener('change',populateLessons);
+  visit.addEventListener('change',()=>{open.disabled=!visit.value;});
+  fields.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(grade.value&&visit.value)navigate(Number(grade.value),Number(visit.value));
+  });
+}
 function chooser() {
+  const annual=selection.playbook==='a';
+  const flex=annual&&selection.lesson.kind==='flex'&&selection.lesson.choices?.length>1;
   return h('form',{className:'chooser','aria-label':'Choose class lesson'},
-    h('label',{},'GRADE',h('select',{id:'grade'},[6,5].map(grade=>h('option',{value:grade,selected:grade===selection.grade},`Grade ${grade} · CIRC`)))),
-    h('label',{className:'visit-label'},'CLASS VISIT',h('select',{id:'visit'},selection.lessons.map(item=>h('option',{value:item.visit,selected:selection.visit===item.visit},`${item.visit}. ${item.title}`)))),
+    h('label',{},'GRADE',h('select',{id:'grade'},gradeOptions(selection.grade))),
+    h('label',{className:'visit-label'},annual?'PLAYBOOK A LESSON':'CLASS VISIT',h('select',{id:'visit'},lessonOptions(selection.lessons,selection.visit))),
+    flex?h('label',{},'LESSON CHOICE',h('select',{id:'flex-choice'},selection.lesson.choices.map(choice=>
+      h('option',{value:choice.id,selected:choice.id===(selection.option??'catch-up')},`${choice.label}: ${choice.title}`)))):null,
     button(`Print ${teacher?'guide':'directions'}`,'print'),
-    selection.grade===6 && selection.visit!==basketVisit ? link('Open Basket Build',classroomPath(6,basketVisit,teacher)) : null);
+    !annual&&selection.grade===6&&selection.visit!==basketVisit?link('Open Basket Build',classroomPath(6,basketVisit,teacher)):null);
 }
 function route() {
-  const node=details('Next class visits · flexible winter route',
-    p(`${selection.lessons.length} visits for the coming months. Repeat a visit when a class needs more time. These are lesson choices, not dates or proof that a class has completed them. Your teacher chooses the next visit.`,'muted'),
-    h('ol',{className:'route'},selection.lessons.map(item=>h('li',{},link(item.title,classroomPath(selection.grade,item.visit,teacher)),h('span',{},item.goal)))));
+  const annual=selection.playbook==='a';
+  const node=details(annual?'All Playbook A lessons':'Next class visits · flexible winter route',
+    p(annual?'Your teacher chooses which lesson to open. A32 is an extra catch-up lesson.':
+      `${selection.lessons.length} visits for the coming months. Repeat a visit when a class needs more time. Your teacher chooses the next visit.`,'muted'),
+    h('ol',{className:'route'},selection.lessons.map(item=>h('li',{},link(item.title,classroomLessonPath(item,teacher)),h('span',{},item.goal)))));
   node.classList.add('screen-only');return node;
 }
 function render() {
   stopTimer();selection=classroomSelection(location.search);
+  const annual=selection.playbook==='a';
+  document.querySelector('.brand').href=annual?'classroom.html?playbook=a':'classroom.html';
+  const requestedGrade=new URLSearchParams(location.search).get('grade');
+  if(annual&&(!['5','6'].includes(requestedGrade)||!selection.explicitMeeting)){yearEntry();return;}
   const lesson=selection.lesson, requested=Number(new URLSearchParams(location.hash.slice(1)).get('step')??1);
   currentStep=Number.isInteger(requested)&&requested>=1&&requested<=lesson.steps.length?requested-1:0;
   document.title=`CIRC HQ | ${teacher?'Teacher guide: ':''}${lesson.title}`;
-  document.querySelector('#guide-link').href=classroomPath(selection.grade,selection.visit,!teacher);
+  document.querySelector('#guide-link').href=classroomLessonPath(lesson,!teacher);
   root.replaceChildren(chooser(),h('section',{className:'intro'},
-    h('div',{className:'badges'},h('span',{className:'badge'},`Grade ${lesson.grade}`),h('span',{className:'badge teal'},`Visit ${lesson.visit} · ${lesson.minutes} minutes`)),
+    h('div',{className:'badges'},h('span',{className:'badge'},`Grade ${lesson.grade}`),h('span',{className:'badge teal'},`${annual?`Playbook A · A${lesson.meeting}`:`Visit ${lesson.visit}`} · ${lesson.minutes} minutes`)),
     p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),p(lesson.goal,'goal')),
     teacher?teacherView(lesson):studentView(lesson),route());
-  document.querySelector('#grade').addEventListener('change',event=>navigate(Number(event.target.value)));
+  document.querySelector('#grade').addEventListener('change',event=>navigate(Number(event.target.value),annual?selection.visit:undefined,selection.option));
   document.querySelector('#visit').addEventListener('change',event=>navigate(selection.grade,Number(event.target.value)));
+  document.querySelector('#flex-choice')?.addEventListener('change',event=>navigate(selection.grade,selection.visit,event.target.value));
   document.querySelector('.chooser').addEventListener('submit',event=>event.preventDefault());
   document.querySelector('#print').addEventListener('click',()=>window.print());
   if(teacher){
     document.querySelector('#copy-post').addEventListener('click',()=>copyText(document.querySelector('#post-text').value,'Post copied. Choose the correct existing CIRC post/channel in Teams before using it.'));
-    document.querySelector('#copy-link').addEventListener('click',()=>copyText(new URL(classroomPath(lesson.grade,lesson.visit),location.href).href,'Student lesson link copied.'));
+    document.querySelector('#copy-link').addEventListener('click',()=>copyText(new URL(classroomLessonPath(lesson),location.href).href,'Student lesson link copied.'));
   }else renderStep();
 }
 function studentView(lesson) {
   return h('div',{},h('div',{className:'layout'},h('div',{},
     h('section',{id:'step-card',className:'card step-card','aria-label':'Current lesson step'}),
-    h('div',{className:'step-actions screen-only'},button('← Back','previous'),button('Next step →','next','primary')),
+    h('div',{className:'step-actions screen-only'},button('← Back','previous'),button('Next step →','next',lesson.playbook==='a'?'lesson-action':'primary')),
     details('What is CIRC HQ?',p(CLASSROOM_INTRO),lesson.ref==='classroom:tank-kickoff'?p(TANK_INTRO):null),
     details(`All ${lesson.steps.length} steps at a glance`,outline(lesson)),
     h('section',{className:'print-only'},title('Follow these steps'),outline(lesson,true))),
     h('aside',{className:'side-stack','aria-label':'Lesson materials and finish check'},
       h('section',{className:'card check'},title('Before you leave'),p(lesson.turnIn)),
       card(title('Get ready'),h('ul',{className:'materials'},lesson.materials.map(value=>h('li',{},value)))),
-      card(title('Open what you need'),resources(lesson)))),
+      ...(lesson.resources.some(item=>!item.teacherOnly)?[card(title('Open what you need'),resources(lesson))]:[]))),
     details('No device or supplies? Your backup plan',p(lesson.fallback),paperView(lesson)),
     details('Work safely',p(lesson.safety)));
 }
 function teacherView(lesson) {
-  return h('div',{},h('div',{className:'button-row'},link('Open class screen →',classroomPath(lesson.grade,lesson.visit),{className:'primary-link'}),button('Copy student link','copy-link')),
+  return h('div',{},h('div',{className:'button-row'},link('Open class screen →',classroomLessonPath(lesson),{className:'primary-link'}),button('Copy student link','copy-link')),
     h('div',{className:'teacher-grid'},
       card(p('Before they arrive','eyebrow'),title('Set up once'),list(lesson.prep),smallTitle('Supplies'),list(lesson.materials),lesson.prepRequired?p(lesson.prepRequired,'notice'):null),
       h('section',{className:'card check'},p('Know what counts','eyebrow'),title('Finish check'),p(lesson.turnIn),p(lesson.success),smallTitle('Open what you need'),resources(lesson)),
@@ -89,13 +145,14 @@ function teacherView(lesson) {
       card(title('Teaching notes'),list(lesson.teacherNotes??[]),smallTitle('Ready early?'),p(lesson.extension),p('Record what this class actually finished in your existing private teaching record. Repeat this visit if needed; opening a lesson does not mark it taught.','muted'),link('Open full CIRC HQ','index.html')),
       h('section',{className:'card wide screen-only'},p('Same lesson, same directions','eyebrow'),title('Matching Teams post'),
         p('This text is ready to copy. Use the existing class’s CIRC channel and update a matching post instead of duplicating it. Copying does not publish anything.'),
-        h('label',{for:'post-text',className:'sr-only'},'Matching class post'),h('textarea',{id:'post-text',className:'post-text',readonly:true,value:classroomPost(lesson)}),
+        localPreview?p('Preview lesson links work only on this computer. Use the published lesson link for Teams.','notice'):null,
+        h('label',{for:'post-text',className:'sr-only'},'Matching class post'),h('textarea',{id:'post-text',className:'post-text',readonly:true,value:classroomPost(lesson,location.href)}),
         h('div',{className:'button-row'},button('Copy post text','copy-post')),
         p('For Grade 5, post the visit actually being taught, not the entire winter route. Update the next post and guide together when your teaching plan changes.','muted'))));
 }
 function paperView(lesson) {
   const paper=lesson.paperPath;if(!paper)return null;
-  return h('div',{},smallTitle('Paper steps'),list(paper.directions),p(paper.evidence),paper.data?h('div',{},p(paper.data.label),p(paper.data.unit),
+  return h('div',{},smallTitle(paper.title??'Paper steps'),p(paper.note),list(paper.directions),p(paper.evidence),paper.data?h('div',{},p(paper.data.label),p(paper.data.unit),
     h('div',{className:'table-wrap'},h('table',{},h('thead',{},h('tr',{},paper.data.columns.map(value=>h('th',{},value)))),h('tbody',{},paper.data.rows.map(row=>h('tr',{},row.map(value=>h('td',{},value)))))))):null);
 }
 function renderStep(focus=false) {
@@ -131,6 +188,8 @@ function toggleTimer(){
   timerId=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));document.querySelector('#timer').textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`;if(!remaining){stopTimer();document.querySelector('#timer-toggle').textContent='Restart timer';document.querySelector('#status').textContent='Time is up. Check with your teacher before moving on.';}},250);
 }
 function moveStep(delta){currentStep=Math.max(0,Math.min(selection.lesson.steps.length-1,currentStep+delta));history.replaceState(null,'',`${location.pathname}${location.search}#step=${currentStep+1}`);renderStep(true);}
-function navigate(grade,visit){location.href=classroomPath(grade,visit,teacher);}
+function navigate(grade,visit,option){
+  location.href=selection.playbook==='a'?classroomPlaybookPath(grade,visit,teacher,option):classroomPath(grade,visit,teacher);
+}
 async function copyText(text,message){try{await navigator.clipboard.writeText(text);document.querySelector('#status').textContent=message;}catch{const area=document.querySelector('#post-text');if(area){area.focus();area.select();document.querySelector('#status').textContent='Select Copy from your device menu to copy the highlighted text.';}else{document.querySelector('#status').textContent='Open the class screen and copy its address from your browser.';}}}
 window.addEventListener('hashchange',render);window.addEventListener('pagehide',stopTimer);render();

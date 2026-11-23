@@ -206,7 +206,7 @@ function paperPathSection(h, path, headingTag) {
     h("tbody", {}, path.data.rows.map(row => h("tr", {}, row.map((cell, index) => h(index === 0 ? "th" : "td", { text: cell, attributes: index === 0 ? { scope: "row" } : {} })))))
   ]);
   return h("section", { className: "pb-callout pb-paper-path", attributes: { "aria-labelledby": "pb-paper-title" } }, [
-    h(headingTag, { text: "No-fan paper path", attributes: { id: "pb-paper-title" } }),
+    h(headingTag, { text: path.title ?? "No-fan paper path", attributes: { id: "pb-paper-title" } }),
     h("p", { className: "pb-paper-note", text: path.note }),
     h("p", {}, [h("strong", { text: "Goal: " }), h("span", { text: path.goal })]),
     list(h, path.directions, "pb-step-directions", true),
