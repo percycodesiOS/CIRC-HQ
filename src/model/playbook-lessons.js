@@ -93,18 +93,18 @@ export const PLAYBOOK_LESSONS = freeze([
     objective: "I can explain where the electricity comes from and use a multimeter to read voltage.",
     liftVisit: 4,
     teacherContext: [
-      "Preassemble the station. Pilot the exact generator, safe meter mode, load and fan procedure before class. Prepare two rotors for a quick prediction contest so students start with an action rather than an assembly demonstration.",
+      "Preassemble the station. Pilot the exact generator, safe meter mode, load and fan procedure before class. Set out two tested rotors that differ in just one feature, such as blade angle. Make the meter display easy for the class to see.",
       "Switch students through two fast jobs: predict or tally, then read or point to the meter. Only the teacher starts the fan and handles rotor swaps.",
       "Demonstrate voltage on a teacher-checked low-voltage DC circuit: black probe in COM, red in the voltage jack labeled V, select DC volts for this source, then put the probes across the two test points. Verify the actual labels on the device. Do not use the current jack or a wall outlet. For the turbine at the station, use the meter mode verified for its generator output.",
       "The two opening readings are a hook and practice only. Save three matched initial trials for the next visit. If the electrical setup is unavailable, use the meter diagram or the separately labeled lift path."
     ],
     fastFinish: "Draw a meter in the right place to read voltage across the load. Ask a partner to check it.",
     steps: [
-      ["predict", "Pick a rotor", "ready", 5, ["Vote for rotor A or B. Tell a partner which feature made you choose it."], ["Show two ready-made rotors and get a prediction from each table."]],
-      ["hook", "Try two fast readings", "work", 5, ["Look for the number on the meter.", "Take a turn predicting, reading or tallying as your teacher switches rotors."], ["Run two short demos at the checked station. Fan off for the swap. Label these as practice readings."]],
+      ["predict", "Vote for a rotor", "ready", 2, ["Which rotor will give the higher voltage reading? Vote for rotor A or B.", "Tell a partner which blade feature changed."], ["Show the two ready-made rotors and take a quick vote. Keep the kit assembled."]],
+      ["hook", "Watch the meter", "work", 3, ["Write down both readings. Which rotor had the higher voltage?", "Tell a partner whether the number matched your prediction."], ["Run both short demos with the same fan setting, distance and load. Turn the fan off for the swap. Label both numbers as practice readings."]],
       ["energy", "Follow the energy", "work", 5, ["Point to the fan, blades, generator and load. Draw arrows to show how wind gets the generator turning."], ["Connect moving air, motion, generator and electrical energy. Name voltage as the reading you will measure."]],
-      ["meter-setup", "Find the meter settings", "work", 4, ["Find the sockets marked COM and V on the meter.", "With your teacher, choose DC volts for the practice circuit."], ["Check mode and leads before any reading. Use a printed meter diagram if the checked DC circuit is unavailable."]],
-      ["meter", "Take a voltage reading", "work", 8, ["With your teacher, put one metal tip on each marked point.", "Say the number and unit shown. Swap reader and recorder roles."], ["Rotate student turns. For paper practice, have students point to both marked test points and the volts label."]],
+      ["meter-setup", "Find the meter settings", "work", 6, ["Find COM and V. Match the black lead to COM and the red lead to V.", "With your teacher, choose DC volts for the practice circuit."], ["Check mode and leads before any reading. Use a printed meter diagram if the checked DC circuit is unavailable."]],
+      ["meter", "Take a voltage reading", "work", 11, ["With your teacher, put one metal tip on each marked point.", "Say the number and unit shown. Swap reader and recorder roles so your partner can take a reading."], ["Use a teacher-checked low-voltage DC circuit, such as an AA cell in a holder with marked test points. Rotate student turns. For paper practice, have students point to both test points and the volts label."]],
       ["explain", "Show what you know", "exit", 5, ["On your sketch, circle the generator and mark the two places to read voltage.", "Explain what the meter number tells you."], ["Accept a labeled drawing, pointing, or a spoken explanation. Keep demo and paper practice separate from baseline evidence."]],
       ["reset", "Pack up the station", "cleanup", 3, ["Put the sketch in your folder. Leave the equipment for the teacher to reset."], ["Switch off and reset the equipment. Save station rules for the next contact."]]
     ]

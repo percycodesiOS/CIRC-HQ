@@ -60,13 +60,19 @@ function yearEntry() {
   const open=h('button',{type:'submit',className:'lesson-action',disabled:true},teacher?'Open guide →':'Open lesson →');
   const fields=h('form',{className:'chooser year-entry-fields','aria-label':`Choose a ${selection.playbookName} lesson`},
     h('label',{},'Grade',grade),h('label',{className:'visit-label'},'Lesson',visit),open);
+  // Keep the standalone Basket Build and the annual Tank kickoff within one tap.
+  const tankStarts = playbook === 'a' ? h('nav', {className:'tank-starts', 'aria-label':'Grade 6 CIRC Tank'},
+    h('strong', {}, 'Grade 6 CIRC Tank'),
+    link('Start your first idea', classroomPlaybookPath(6, 7, teacher)),
+    link('Start Basket Build', classroomPath(6, basketVisit, teacher))) : null;
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
-    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,
+    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,tankStarts,
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
   document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:initialGrade},teacher?'classroom.html':'classroom-guide.html');
   function populateLessons(){
     const chosen=Number(grade.value);
+    if (tankStarts) tankStarts.hidden = chosen === 5;
     const choices=chosen?classroomSelection(new URLSearchParams({playbook,grade:chosen})).lessons:[];
     visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
     visit.disabled=!chosen;

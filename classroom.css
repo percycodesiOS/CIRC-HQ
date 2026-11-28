@@ -10,11 +10,134 @@
 
 .year-entry .year-entry-fields { margin-top: 24px; }
 .year-entry-fields select:disabled { opacity: .6; }
-button.lesson-action {
-  background: #ff4f22;
-  border-color: #101014;
-  color: #101014;
+
+.tank-starts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-block: 12px;
 }
-button.lesson-action:enabled:is(:hover, :focus-visible, :active) { background: #efff26; }
-button.lesson-action:focus-visible { outline-color: #101014; }
-@media(max-width:760px){.year-entry-fields .lesson-action{width:100%}}
+.tank-starts[hidden] { display: none; }
+.tank-starts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tank-starts a:focus-visible { outline: 3px solid #ffcb45; outline-offset: 3px; }
+
+@media screen {
+  :root {
+    --lesson-navy: #102d56;
+    --lesson-ink: #101014;
+    --lesson-orange: #ff4f22;
+    --lesson-gold: #ffcb45;
+    --content-width: 1076px;
+    --page-gutter: 24px;
+  }
+
+  .topbar {
+    max-width: none;
+    padding: 14px max(var(--page-gutter), calc((100% - var(--content-width)) / 2));
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { color: var(--lesson-navy); }
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 54px;
+    overflow: hidden;
+    flex: none;
+  }
+  .brand .brand-mark img {
+    width: auto;
+    height: 62px;
+    max-width: none;
+    flex: none;
+  }
+  main { padding-top: 20px; }
+
+  .intro {
+    padding: clamp(19px, 3vw, 30px);
+    border-radius: 20px;
+    background:
+      linear-gradient(to right, var(--blue) 0 70%, var(--lesson-orange) 70% 89%, var(--lesson-gold) 89%) top / 100% 5px no-repeat,
+      var(--lesson-navy);
+    color: #fff;
+  }
+  .intro h1 {
+    margin-bottom: 10px;
+    font-weight: 900;
+  }
+  .intro .eyebrow {
+    color: var(--lesson-gold);
+    margin-bottom: 7px;
+  }
+  .intro .goal { color: #e5effe; }
+  .intro .badge { background: #294b79; }
+  .intro .badge.teal { background: var(--lesson-gold); color: var(--lesson-ink); }
+  .year-entry .chooser { color: var(--navy); margin-bottom: 14px; }
+  .year-entry .muted a {
+    color: var(--lesson-gold);
+    font-weight: 800;
+  }
+  .year-entry .muted a:focus-visible { outline-color: var(--lesson-gold); }
+
+  .step-card { border-top-color: var(--lesson-orange); }
+  .step-count strong {
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--lesson-gold);
+    color: var(--lesson-ink);
+  }
+  .progress { height: 6px; }
+  .progress span { background: #cf4117; }
+  .card.check {
+    background: #fff;
+    border-color: var(--border);
+    border-left: 5px solid var(--lesson-gold);
+  }
+
+  :is(button.lesson-action, .step-actions button.primary, .button-row .primary-link) {
+    background: var(--lesson-orange);
+    border: 1px solid var(--lesson-ink);
+    color: var(--lesson-ink);
+    font-weight: 850;
+  }
+  :is(button.lesson-action:enabled, .step-actions button.primary:enabled, .button-row .primary-link):is(:hover, :focus-visible, :active) {
+    background: var(--lesson-gold);
+  }
+  :is(button.lesson-action, .step-actions button.primary, .button-row .primary-link):focus-visible {
+    outline-color: var(--lesson-ink);
+  }
+  :is(button.lesson-action, .step-actions button.primary):disabled {
+    background: #edf3f9;
+    border-color: var(--border);
+    color: #4e677e;
+    opacity: 1;
+  }
+
+  @media (min-width: 1400px) {
+    :root { --content-width: 1212px; }
+  }
+  @media (min-width: 761px) and (max-width: 860px) {
+    .year-entry-fields {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+    }
+    .year-entry-fields .lesson-action { grid-column: 1 / -1; justify-self: start; }
+  }
+  @media (max-width: 760px) {
+    :root { --page-gutter: 16px; }
+    .topbar { align-items: center; }
+    .brand-mark { width: 44px; height: 46px; }
+    .brand .brand-mark img { height: 54px; }
+    .year-entry-fields .lesson-action { width: 100%; }
+  }
+}
