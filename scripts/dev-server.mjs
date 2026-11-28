@@ -23,6 +23,8 @@ const CONTENT_TYPES = new Map([
 ]);
 
 const PUBLIC_STATIC_FILES = new Set([
+  "operation.html",
+  "src/operation.js",
   "classroom.html",
   "classroom-guide.html",
   "classroom.css",

@@ -77,7 +77,7 @@ test("every meeting path opens a complete, runnable 35-minute lesson", () => {
       assert.equal(validateExperienceRunner(JSON.parse(JSON.stringify(runner)), { teacherKey: "teacher:playbook-test" }).ok, true, where);
     }
   }
-  assert.equal(PLAYBOOK_LESSONS.length, 32);
+  assert.equal(PLAYBOOK_LESSONS.length, 34);
   for (const key of lessonMetaKeys()) assert.ok(key === "year:circ-canva-original" || SUPPLEMENTAL_LESSONS.some(item => item.ref === key) || PLAYBOOKS.some(playbook => allPaths(playbook.id).some(item => item.ref === key)), `unused lesson metadata ${key}`);
 });
 
@@ -106,6 +106,8 @@ test("the grade 5 KidWind block sits around December without fixed calendar date
       assert.match(unit.meetings[0].note, /Keep the four KidWind visits in order and Tank 1 and 2 before Tank 3/);
     }
     assert.deepEqual(unit.meetings.map(meeting => meeting.paths.g5), playbook.id === "a" ? KIDWIND_ELECTRIC : KIDWIND_LIFT);
+    assert.deepEqual(unit.meetings.map(meeting => meeting.paths.g6), ["year:tank-options", "year:tank-plan", "year:tank-joins", "year:tank-prototype"]);
+    assert.deepEqual(unit.meetings.map(meeting => meeting.number), playbook.id === "a" ? [10, 11, 12, 13] : [11, 12, 13, 14]);
     const before = listMeetings(playbook.id).filter(meeting => meeting.number < unit.meetings[0].number);
     assert.ok(before.some(meeting => meeting.kind === "flex"), "FLEX A comes before the KidWind block");
   }
@@ -213,16 +215,26 @@ test("Year A KidWind starts with student meter practice and keeps measured evide
   assert.match(explanation.turnIn, /your own explanation/);
 });
 
-test("Grade 5 builds and retests the Makey Makey game without replacing Grade 6 Tank or the original lessons", () => {
-  const build = resolveMeeting("a", 18, { grade: 5 }).lesson;
-  const retest = resolveMeeting("a", 19, { grade: 5 }).lesson;
-  assert.equal(build.ref, "year:makey-circuit-build");
-  assert.match(build.turnIn, /three touches and three separated checks/);
-  assert.match(build.paperPath.note, /simulated/);
-  assert.equal(retest.ref, "year:makey-circuit-retest");
-  assert.match(retest.turnIn, /three tries before and three after/);
-  assert.equal(resolveMeeting("a", 18, { grade: 6 }).lesson.ref, "year:tank-materials");
-  assert.equal(resolveMeeting("a", 19, { grade: 6 }).lesson.ref, "year:tank-brand-package");
+test("both grades build Makey Makey Operation, with differentiated evidence and shared station in both playbooks", () => {
+  for (const [playbook, start] of [["a", 18], ["b", 19]]) {
+    const fifth = [start, start + 1].map(meeting => resolveMeeting(playbook, meeting, { grade: 5 }).lesson);
+    const sixth = [start, start + 1].map(meeting => resolveMeeting(playbook, meeting, { grade: 6 }).lesson);
+    assert.deepEqual(fifth.map(lesson => lesson.ref), ["year:makey-circuit-build", "year:makey-circuit-retest"]);
+    assert.deepEqual(sixth.map(lesson => lesson.ref), ["year:tank-operation-materials", "year:tank-operation-package"]);
+    assert.match(fifth[0].turnIn, /three touches and three separated checks/);
+    assert.match(fifth[1].turnIn, /three tries before and three after/);
+    assert.match(sixth[0].turnIn, /material choice.*Tank invention/);
+    assert.match(sixth[1].turnIn, /revised player cards.*Tank invention/);
+    for (const lesson of [...fifth, ...sixth]) {
+      assert.match(lesson.title, /Makey Makey Operation/);
+      assert.ok(lesson.resources.some(resource => resource.url === "operation.html" && !resource.teacherOnly));
+      assert.match(lesson.steps[0].directions.join(" "), /start it.*rim.*rearm/);
+      assert.match(lesson.paperPath.note, /simulated/);
+    }
+  }
+  for (const id of ["tank-materials", "tank-brand-package"]) assert.equal(resolveSupplementalLesson(id).lesson.ref, `year:${id}`);
+  assert.equal(resolveSupplementalLesson("biomimicry-grabber").lesson.ref, "catalog:32");
+  assert.equal(resolveSupplementalLesson("rube-machine").lesson.ref, "catalog:13");
   assert.equal(resolveSupplementalLesson("accessibility-design-sprint").lesson.ref, "catalog:22");
   assert.equal(resolveSupplementalLesson("moving-picture-machine").lesson.ref, "catalog:18");
   assert.match(JSON.stringify(getExperienceTimingPlan(2, { modeId: "circuit-rescue-build" })), /battery/i);

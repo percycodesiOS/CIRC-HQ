@@ -96,7 +96,7 @@ test("the hub lists every lesson handout with its PDF, response sheet and on-scr
   assert.ok(hrefs.includes("student.html?lesson=accessibility-design-sprint&grade=5"));
   assert.ok(hrefs.includes("student.html?lesson=moving-picture-machine&grade=5"));
   for (const guide of GUIDES) assert.ok(hrefs.includes(guide.file), guide.file);
-  assert.match(text, /Updated November 22/);
+  assert.equal(text.match(/Updated November 28/g)?.length, 2, "the teacher guide and projection cards show the current edition");
   assert.doesNotMatch(text, /September 30 wording|older second-logo/);
   assert.match(text, /not on this site/);
   assert.ok(hrefs.every(href => !/PRIVATE|__private__/.test(href)));

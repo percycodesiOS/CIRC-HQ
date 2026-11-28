@@ -96,7 +96,7 @@ function electricalPaperPath(goal, directions, evidence) {
 }
 
 const MAKEY_PREP = [
-  "Check one actual board, USB data cable and school device with the approved input activity. Pilot touch, no touch and reset, using a visible cue and optional quiet sound.",
+  "Open the CIRC HQ Operation game station on a school device. Check the Makey Makey and USB data cable with SPACE and EARTH. Pilot a touch, a clean lift and the reset before class.",
   "Have an adult pre-cut a wide opening for each board and check the foil rim and blunt tool. Set up one shared station if needed.",
   "Prepare a partner-marked paper simulation as a fallback."
 ];
@@ -167,6 +167,14 @@ const LESSON_META = freeze({
   "year:makey-circuit-retest": meta("EC", "TROM", "test improve", MAKEY_PREP, "A table with three tries before and three after, and an explanation of one change that helped or did not help.", MAKEY_FALLBACK, one("Choose one of two accessibility changes and keep the same trial rule.", "Ask another player to describe a tradeoff and suggest the next measured improvement."), {
     prepRequired: MAKEY_READY,
     paperPath: makeyPaperPath("I can improve one feature and compare the same game before and after.", ["Run three simulated trials with the original paper or cardboard board.", "Change one feature and run three more trials with the same rule.", "Ask another player for feedback and label both sets paper simulation."], "A before-and-after table and one explanation based on the simulated checks.", [["Before", "Original game"], ["After", "One change"]])
+  }),
+  "year:tank-operation-materials": meta("EC", "TROM", "plan build test", MAKEY_PREP, "A circuit drawing, three touch and three clear checks, and a material choice you can apply to your Tank invention.", MAKEY_FALLBACK, one("Choose between two offcuts and talk through the circuit with a partner.", "Use your check results to argue for a material that uses less waste."), {
+    prepRequired: MAKEY_READY,
+    paperPath: makeyPaperPath("I can model the contact circuit and justify one material choice.", ["Draw a line from SPACE through the rim and tool to EARTH when they touch.", "Have a partner signal three touches and three clear positions. Record each as a paper simulation.", "Compare two offcuts and explain how your choice helps your player."], "A labeled circuit, six simulated checks and a material decision.", [["Touch", "Tool meets foil"], ["Clear", "Tool clears foil"]])
+  }),
+  "year:tank-operation-package": meta("ECD", "TROM", "test improve", MAKEY_PREP, "The original and revised player cards, three attempts with each, and a use instruction for your Tank invention.", MAKEY_FALLBACK, one("Use the three-picture frame and ask a partner to record the results.", "Explain how a repeat player's practice may affect a fair comparison."), {
+    prepRequired: MAKEY_READY,
+    paperPath: makeyPaperPath("I can test and improve a player's instructions.", ["Draw a three-picture card. Ask someone to play three times while a partner marks rim touches.", "Change one instruction and repeat the three attempts under the same rules.", "Record where the player needed help, label the checks paper simulation, and apply one improvement to your Tank label."], "Two player cards, six simulated attempts and one improved use instruction.", [["Before", "Original directions"], ["After", "Revised directions"]])
   }),
   "year:studio-retest": meta("E", "TR", "test improve", [CRATES, "Leftover maker bin and small trays out"], "Before and after results and a keep or undo reason.", "Draw the change, act out the test, then decide keep or undo.", one("Pick one of two change cards.", "Predict the result before retesting and explain any surprise.")),
   "year:innovation-share": meta("E", "MO", "improve", [CRATES, "Four label cards per team"], "A four-label exhibit, then a take-home decision.", "Share by pointing to labels or with a written card.", one("Use the sentence starters on the label cards.", "Add a chart or number to the evidence label.")),
@@ -256,8 +264,8 @@ const PLAYBOOK_A_UNITS = [
     split("catalog:19", "year:tank-testing"),
     split("catalog:23", "year:tank-revision"),
     split("catalog:25", "year:tank-user-test"),
-    split("year:makey-circuit-build", "year:tank-materials", "Grade 5 moves accessibility design into the retrieval game. Grade 6 continues Tank."),
-    split("year:makey-circuit-retest", "year:tank-brand-package", "Grade 5 compares a single accessibility change with the same test rule.")
+    split("year:makey-circuit-build", "year:tank-operation-materials", "Both grades build Makey Makey Operation. Grade 5 tests the circuit. Grade 6 compares materials for a player and transfers that choice to its Tank invention."),
+    split("year:makey-circuit-retest", "year:tank-operation-package", "Grade 5 tests an accessibility change. Grade 6 tests a player card and uses the result to label its Tank invention.")
   ]),
   unit("Studio, pitch and share", "Late winter", [
     split("catalog:34", "year:tank-pitch"),
@@ -314,8 +322,8 @@ const PLAYBOOK_B_UNITS = [
     split("catalog:16", "year:tank-testing"),
     split("catalog:20", "year:tank-revision"),
     split("catalog:21", "year:tank-user-test"),
-    split("catalog:32", "year:tank-materials"),
-    split("catalog:13", "year:tank-brand-package", "First to cut for grade 5 if a class loses more than two meetings.")
+    split("year:makey-circuit-build", "year:tank-operation-materials", "Both grades use Makey Makey Operation as a feedback system. Grade 5 builds and checks it. Grade 6 documents material use and circuit reliability."),
+    split("year:makey-circuit-retest", "year:tank-operation-package", "Grade 5 compares a change for a player. Grade 6 watches a new player use its instructions, then improves the card and its Tank label.")
   ]),
   unit("Studio, pitch and share", "Late winter", [
     split("catalog:34", "year:tank-pitch"),
@@ -359,7 +367,7 @@ export const PLAYBOOKS = freeze([
     name: "Playbook A",
     year: "2026-27",
     status: "This year",
-    summary: "This year's route. NeuroArt/book checkout and Logo 1 are finished. Make a jingle from your first logo next, then building, grade 5 KidWind in December while grade 6 runs CIRC Tank, water flow, and a six-visit Tinkercad skate park.",
+    summary: "This year's route starts with NeuroArt, book checkout, a logo and a jingle. Grade 5 tests wind turbines while Grade 6 designs CIRC Tank inventions. Both grades build Makey Makey Operation, then explore water flow and a six-visit Tinkercad skate park.",
     capacity: "31 meetings plus one buffer. From September 28, 2026 cycle days 1 to 3 have 31 visits left and days 4 and 5 have 30, so the buffer is only for days 1 to 3. Dates can shift. Mark a class by its record, never by the date.",
     balance: "More 3D design and building. Playbook B carries more library and research work.",
     nextMeeting: 3,
@@ -370,7 +378,7 @@ export const PLAYBOOKS = freeze([
     name: "Playbook B",
     year: "2027-28",
     status: "Next year",
-    summary: "Next year's route, a full year from the first week. New shared projects practice the same skills: library research, fact cards, checking AI answers, block coding, materials, water and an arcade. Grade 5 KidWind and grade 6 CIRC Tank repeat because each student meets them once.",
+    summary: "Next year's route includes library research, fact cards, checking AI answers, block coding, materials, water and an arcade. Grade 5 tests wind turbines that lift a load while Grade 6 builds CIRC Tank inventions. Both grades build and test Makey Makey Operation.",
     capacity: "35 meetings plus one buffer, planned from this year's calendar of 35 or 36 visits per class. Check the 2027-28 calendar before relying on it. If a class has fewer visits, drop the flex on-track choices first.",
     balance: "More library, research and coding. Playbook A carries more 3D design.",
     nextMeeting: 1,
@@ -516,6 +524,10 @@ export const SUPPLEMENTAL_LESSONS = freeze([
   { id: "circ-station-rotation", ref: "year:circ-station-rotation", label: "Build stations", note: "Groups work on shared projects. Only the called group visits the teacher's ChompSaw demo." },
   { id: "accessibility-design-sprint", ref: "catalog:22", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original standalone accessibility sprint remains available. Playbook A now applies this skill in the Makey Makey game." },
   { id: "moving-picture-machine", ref: "catalog:18", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original animation activity remains an optional Grade 5 choice." },
+  { id: "biomimicry-grabber", ref: "catalog:32", handout: { playbook: "b", grade: 5 }, label: "Optional Grade 5 lesson", note: "Use nature to design a grabber as an extension to the retrieval game." },
+  { id: "rube-machine", ref: "catalog:13", handout: { playbook: "b", grade: 5 }, label: "Optional Grade 5 lesson", note: "Build a chain-reaction machine as a separate systems challenge." },
+  { id: "tank-materials", ref: "year:tank-materials", handout: { playbook: "a", grade: 6 }, label: "Optional CIRC Tank lesson", note: "Use the original materials challenge with an existing Tank prototype." },
+  { id: "tank-brand-package", ref: "year:tank-brand-package", handout: { playbook: "a", grade: 6 }, label: "Optional CIRC Tank lesson", note: "Design the name and packaging for an existing Tank prototype." },
   { id: "outdoor-microclimate-map", ref: "catalog:6", label: "Retained for next year", note: "Playbook A's late-year flex choice. Keep it available if this class runs out of visits." },
   { id: "reflect-reset", ref: "year:reflect-reset", label: "Retained for next year", note: "A full reflection lesson remains available. Still reflect and clean up in the final visit this year." },
   { id: "catch-up", ref: "year:catch-up", label: "Retained for next year", note: "Reusable catch-up lesson. A buffer is optional capacity, not an extra guaranteed visit." }

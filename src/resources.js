@@ -28,20 +28,20 @@ export const GUIDES = Object.freeze([
   {
     title: "Full-year teacher guide",
     file: "assets/guides/CIRC-Teacher-Guide.pdf",
-    pages: 173,
+    pages: 171,
     audience: "Teacher",
     status: "current",
-    statusLabel: "Updated November 22",
-    note: "Teacher prompts, materials, safety, evidence and paper paths for scheduled lessons in Playbooks A and B. Includes the electrical KidWind and Makey Makey lessons in Playbook A. Print only the lesson you need."
+    statusLabel: "Updated November 28",
+    note: "Teacher prompts, materials, safety, evidence and paper paths for scheduled lessons in Playbooks A and B. Grade 5 turbine lessons run alongside Grade 6 CIRC Tank. Both grades build and test an Operation-style Makey Makey game. Print only the lesson you need."
   },
   {
     title: "Classroom screen cards",
     file: "assets/guides/CIRC-Classroom-Cards.pdf",
-    pages: 765,
+    pages: 748,
     audience: "Projection",
     status: "current",
-    statusLabel: "Updated November 22",
-    note: "Landscape deck with one large step per page and a bookmark for each scheduled lesson. Includes electrical KidWind and Makey Makey. Project the lesson you need."
+    statusLabel: "Updated November 28",
+    note: "Landscape deck with one large step per page and a bookmark for each scheduled lesson. Includes the turbine and CIRC Tank lessons and both grades’ Makey Makey games. Project the lesson you need."
   },
   {
     title: "Build stations: student packet",

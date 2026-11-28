@@ -4,6 +4,13 @@
 import { PLAYBOOKS, STRANDS, SUPPLEMENTAL_LESSONS, getLessonForRef, getPlaybook, lessonTitleForRef, listMeetings, meetingTitle, pathLabel } from "./playbooks.js";
 
 export const HANDOUT_FOLDER = "assets/handouts";
+// Preserve already-shared downloads when lesson titles or their annual placements change.
+const HANDOUT_STEMS = new Map([
+  ["year:makey-circuit-build", "Makey-Makey-1"],
+  ["year:makey-circuit-retest", "Makey-Makey-2"],
+  ["year:tank-operation-materials", "Tank-Operation-1"],
+  ["year:tank-operation-package", "Tank-Operation-2"]
+]);
 const SMALL_WORDS = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "without"]);
 
 function freeze(value) { if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); } return value; }
@@ -81,7 +88,7 @@ export function listHandouts() {
   }
   const used = new Map();
   const list = [...entries.values()].map(({ ref, lesson, places }) => {
-    let stem = handoutStem(lesson.title) || "Lesson";
+    let stem = HANDOUT_STEMS.get(ref) ?? (handoutStem(lesson.title) || "Lesson");
     const count = used.get(stem) ?? 0;
     used.set(stem, count + 1);
     if (count) stem = `${stem}-${count + 1}`;

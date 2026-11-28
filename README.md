@@ -2,7 +2,7 @@
 
 ## Learn together: the small classroom view
 
-Open [Learn together](classroom.html) for one step at a time, or the matching [teacher guide](classroom-guide.html) for setup, suggested wording, pacing, documents, fallback and post text. Grade 6 opens on [Basket Build](classroom.html?grade=6&visit=16). Teams use the materials in their basket to make something useful, test it with another team and show how each person contributed. Grade 5 opens on Quick Draw. The table card and opening sheets are one-page PDFs, built by `python scripts/build-classroom-sheets.py` with reportlab.
+The school’s **Open CIRC HQ** link goes straight to [Learn together](classroom.html?playbook=a). Choose a grade and lesson for step-by-step directions, or use the Grade 6 shortcuts for [your first idea](classroom.html?playbook=a&meeting=7&grade=6) and [Basket Build](classroom.html?grade=6&visit=16). [Teacher guide](classroom-guide.html?playbook=a) gives setup and pacing. The teacher dashboard stays at [Full CIRC HQ](index.html).
 
 [Choose a Playbook A lesson (2026-27)](classroom.html?playbook=a) for all 32 contacts per grade, or [open Playbook B (2027-28)](classroom.html?playbook=b) for its 36 contacts per grade. Both include flex choices and an optional buffer. Learn together on the homepage leads to A, the current year's plan. Each chooser links to the other playbook. Choose the grade and lesson your class is actually doing, then use Teacher guide for the matching preparation and directions. Confirm the school calendar before placing B lessons on particular dates.
 
@@ -50,7 +50,7 @@ Every lesson shows the goal, strands, Four Cs, design stage, materials and setup
 
 Capacity comes from the 2026-27 calendar: 35 or 36 visits per class in a full year, and from September 28, 2026, 31 visits on cycle days 1 to 3 and 30 on days 4 and 5. Seasons such as "About December" are guides, not dates. Mark a class by its record, never by the date. Playbook B should be checked against the 2027-28 calendar before relying on it.
 
-The October 31 teacher guide and classroom screen cards are rebuilt from the current lesson source, including Logo to jingle. They include 74 unique lessons, each once, with a route table identifying every shared or grade-specific visit. The teacher guide includes teacher prompts, materials, safety, evidence, cleanup, adaptations and the complete paper-path data. Print only the current lesson. The screen deck has PDF bookmarks and one large step per page for projection; it is not an instruction to print the whole deck.
+The November 28 teacher guide and classroom screen cards use the same scheduled lessons as the website. The guide’s route tables identify each shared or grade-specific visit and point to its lesson number. The teacher guide includes teacher prompts, materials, safety, evidence, cleanup, adaptations and the complete paper-path data. Print only the current lesson. The screen deck has PDF bookmarks and one large step per page for projection; it is not an instruction to print the whole deck.
 
 The five-page Classroom Toolkit contains Circuit Rescue, an Operation-style battery buzzer unit over two or three 35-minute class contacts, the current 35-minute logo-to-jingle companion using the existing first logo, and an optional NeuroArt finish check with a jingle preview. Run each stage across a full five-day rotation before those classes return. The existing teacher Playbooks chooser now opens all three Circuit Rescue stages with the same runner, manual step control, Student directions and explicit new-class reset. These optional regular-CIRC choices do not reorder the annual playbook or add a new standalone student route. Six reusable table circuits plus a teacher demo and spare serve the incoming classes; cardboard boards stay with each class. Arduino and Raspberry Pi demonstrations are optional teacher extensions. The game signals a touch and never shocks a student. Exact 3 V parts, tool grip and room volume need a physical pilot. The toolkit is not the school WIN packet.
 
@@ -73,7 +73,7 @@ npm run build:handouts
 
 Rebuild the two annual references with `python scripts/build-playbook-guides.py` (Python with `reportlab` and `pypdf`). The builder reads the scheduled lessons in both playbooks and writes only `CIRC-Teacher-Guide.pdf` and `CIRC-Classroom-Cards.pdf`; `--out` selects an alternate output folder. Review rendered pages and update the two SHA-256 locks in `scripts/verify-public.mjs` after a change. It does not read a timetable or publish files.
 
-The annual teacher guide and projection cards include the Year A electrical KidWind and Makey Makey lessons. The two build-station PDFs and the Classroom Toolkit remain the reviewed originals. Teacher-only assessment guidance, exemplar reasoning and answer keys are kept outside the public checkout.
+The annual teacher guide and projection cards pair Grade 5 turbine work with Grade 6 CIRC Tank at A10 to A13 and B11 to B14. Both grades build and test an Operation-style Makey Makey game in A18 to A19 and B19 to B20. The two build-station PDFs and the Classroom Toolkit remain the reviewed originals. Teacher-only assessment guidance, exemplar reasoning and answer keys are kept outside the public checkout.
 
 ## Ethernet networking lab
 
@@ -89,7 +89,7 @@ For the classroom year, open **Playbooks**, choose Playbook A or B and a meeting
 
 NeuroArt/book checkout and Logo 1 are finished, so Playbook A opens on meeting 3: Logo to jingle. Reuse the first logo, write a slogan of six words or fewer, use teacher-operated Suno or AI Jingle Maker, with approved Canva audio as the fallback, test a 10-15 second performance and share the design with the teacher. The original second-logo lesson remains available to older saved runners; it is no longer the next assignment. Saved per-class progress is preserved. Students use school Canva through resources.svsd.net and share the logo with the teacher's school account; it counts as turned in when the teacher can open it. A paper sketch is the fallback. The updated route adds no meetings. Earlier replica lessons remain under Playbooks > More > Ehrman Crest replica lessons; the annual A route begins at NeuroArt and is not a complete dated teaching history.
 
-The Playbooks page links the current October 31 teacher guide, classroom screen cards and Classroom Toolkit. Print only the lesson needed. The landscape cards are a projection deck, one step at a time. The live runner separates the opening three-minute block of the other lessons into two minutes of readiness and one minute of partner talk; the lesson content and 35-minute total stay the same.
+The Playbooks page links the current teacher guide, classroom screen cards and Classroom Toolkit. Print only the lesson needed. The landscape cards are a projection deck, one step at a time. The live runner separates the opening three-minute block of the other lessons into two minutes of readiness and one minute of partner talk; the lesson content and 35-minute total stay the same.
 
 The normal first action is **Set up my schedule**. The ordinary schedule editor is the primary setup surface and does not require a plan file.
 

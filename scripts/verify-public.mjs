@@ -12,6 +12,8 @@ const LEGACY_NORMALIZED_SHA256 =
   "6E7FF5AA3B15A57A44F0D3351C6C6A5A3B3D14813E9B5616AF3D138C5E41B69F";
 const EXPECTED_ROOT_GITIGNORE = "/.superpowers/\n/.worktrees/\n/.firebase/\n/.firebaserc\n/firebase-debug.log\n/firestore-debug.log\n/ui-debug.log\n/node_modules/\n";
 const ALLOWED_UNTRACKED = new Set([
+  "operation.html",
+  "src/operation.js",
   "classroom.html",
   "classroom-guide.html",
   "classroom.css",
@@ -146,6 +148,8 @@ const GATE_NAMES = Object.freeze([
   "node-tests"
 ]);
 const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
+  "operation.html",
+  "src/operation.js",
   "classroom.html",
   "classroom-guide.html",
   "classroom.css",
@@ -425,8 +429,8 @@ const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/guides/CIRC-Station-Week-Teacher-Guide.pdf","6311F6BAD5DD242AC90CF54D1E53A627F534824A260B2B92E8A0E644E8195542"],
   ["assets/guides/CIRC-Classroom-Toolkit.pdf","9AB09B9AE9EA94B71BCCE49C293F6DAA5A614DB7AC17498A41E95C132708ADD3"],
   ["assets/guides/ECTV-Interview-Edit-Handout.pdf","CE852A21CAF3A8C4815247D7A22810665B7DC24F30A4EFC42D57DD5CEA2AB465"],
-  ["assets/guides/CIRC-Teacher-Guide.pdf","78FAAD04A4B6136FEF2E97E2424CB5E4472EDDAE5CDDE736D1BCFF5606282F4C"],
-  ["assets/guides/CIRC-Classroom-Cards.pdf","4F2C5B9DC9F59FB2FA1CC5960E1966B27775756E9751B98B3E5E10BF214A1A4D"],
+  ["assets/guides/CIRC-Teacher-Guide.pdf","D4DC78A1B84417A98ABE66987A5AC5BAFB2F6E4F392ADCB0878EB0B24D9A7243"],
+  ["assets/guides/CIRC-Classroom-Cards.pdf","165E819859C33438C0158AF09378A299DB1191F839CF60DC9DDE371D6F26903A"],
   [
     "assets/circ-hq-maker.webp",
     "5F725CE9D91E94BD753435F493892CAC0B3FB63C73E48F5A45608348118204A3"
@@ -981,6 +985,7 @@ export function countUnsafeRuntimeLinks(text) {
 
 function isPublicRuntimePath(relativePath) {
   return relativePath === "app.css" ||
+    relativePath === "operation.html" ||
     relativePath === "student.css" ||
     relativePath === "resources.html" ||
     relativePath === "arcade.html" ||

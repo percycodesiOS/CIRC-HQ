@@ -101,13 +101,18 @@ import { buildDatedUpdatesPanel } from "./ui/dated-updates-panel.js";
 
 export { runnerStepIconFile };
 
-// index.html#student or index.html?view=student opens the student page before
-// any saved teacher information is read. Only curriculum identifiers pass through.
+// The school poster links to the directory. Keep explicit teacher and student
+// bookmarks working, and route children before any saved teacher state is read.
 export function studentRedirectTarget(location) {
   const hash = String(location?.hash ?? "");
   const search = String(location?.search ?? "");
   const hashWantsStudent = /^#student(?:$|[?&])/.test(hash);
   const searchParams = new URLSearchParams(search.replace(/^\?/, ""));
+  if (location?.pathname?.endsWith("/") && !hash && !searchParams.has("view")) {
+    const curriculum = parseStudentLink(search);
+    if (curriculum.lesson) return buildStudentLink(curriculum);
+    return buildStudentLink({ ...curriculum, playbook: curriculum.playbook ?? "a" }, "classroom.html");
+  }
   if (!hashWantsStudent && searchParams.get("view") !== "student") return null;
   const source = hashWantsStudent ? hash.replace(/^#student[?&]?/, "") : search;
   return buildStudentLink(parseStudentLink(source));

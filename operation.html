@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d56">
+  <title>CIRC HQ | Operation game station</title>
+  <link rel="icon" href="assets/icons/sv-interlock.png">
+  <link rel="stylesheet" href="classroom.css">
+  <style>
+    .station { max-width: 760px; margin: 0 auto; }
+    #signal { border: 3px solid #12655a; background: #effaf6; color: #124c44; border-radius: 16px; padding: clamp(20px, 5vw, 36px); margin-block: 20px; }
+    #signal[data-state="touch"] { background: #fff0d9; color: #6d2800; border-color: #b24813; }
+    #signal h2 { font-size: clamp(1.8rem, 6vw, 3.2rem); margin: 0; }
+    #signal p { margin-block: 8px 0; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .controls label { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="classroom.html?playbook=a"><span class="brand-mark"><img src="assets/icons/sv-interlock.png" alt="Seneca Valley" width="256" height="148"></span><span>CIRC HQ<small>Learn together</small></span></a>
+    <a href="walkthrough.html#easy-classroom">Walkthrough</a>
+  </header>
+  <main class="station">
+    <section class="intro">
+      <h1>Operation game station</h1>
+      <p class="goal">Lift the piece without touching the foil rim. A rim touch lights up the screen and counts once.</p>
+    </section>
+    <section class="card" aria-label="Game controls">
+      <div class="controls">
+        <button type="button" id="start" class="lesson-action">Start station</button>
+        <button type="button" id="reset" disabled>Reset count</button>
+        <label><input id="sound" type="checkbox"> Sound on touch</label>
+      </div>
+      <div id="signal" tabindex="0" role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="signal-title">Ready to start</h2>
+        <p id="hint">Choose Start station when your board is connected.</p>
+        <p>Rim touches <strong id="count">0</strong></p>
+      </div>
+      <details class="help"><summary>Set up or test the station</summary>
+        <p>With USB unplugged, clip the Makey Makey SPACE input to the foil rim and EARTH to the metal retrieval tool. Plug the board into the computer, start the station, then touch the tool to the rim and lift it away. Follow your teacher’s directions.</p>
+        <p>For a keyboard practice run, start the station, hold the space bar, then release it. A held key or a steady rim touch counts once. A clean retrieval leaves the count unchanged.</p>
+      </details>
+      <noscript><p>Turn on JavaScript to use the input station. For the paper activity, have a partner call out each rim touch and tally it.</p></noscript>
+    </section>
+  </main>
+  <script src="src/operation.js" defer></script>
+</body>
+</html>

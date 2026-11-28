@@ -53,6 +53,14 @@ test("grade summaries follow the meeting paths and repeated lessons list every p
   const electricWind = handoutForRef("year:kidwind-electric-baseline");
   assert.equal(electricWind.grades, "5");
   assert.match(electricWind.places[0].label, /Playbook A meeting 10, grade 5 path/);
+  for (const [book, firstMeeting] of [["a", 18], ["b", 19]]) {
+    assert.equal(handoutForMeeting(book, firstMeeting, "g5").stem, "Makey-Makey-1");
+    assert.equal(handoutForMeeting(book, firstMeeting, "g6").stem, "Tank-Operation-1");
+    assert.equal(handoutForMeeting(book, firstMeeting + 1, "g5").stem, "Makey-Makey-2");
+    assert.equal(handoutForMeeting(book, firstMeeting + 1, "g6").stem, "Tank-Operation-2");
+  }
+  assert.equal(handoutForRef("year:tank-materials").stem, "Tank-11");
+  assert.equal(handoutForRef("year:tank-brand-package").stem, "Tank-12");
   const jingle = handoutForRef("year:circ-logo-jingle");
   assert.equal(jingle.grades, "both");
   assert.equal(jingle.gradeLabel, "Grades 5 and 6");
@@ -69,7 +77,7 @@ test("the resource search filters by grade, playbook, format and plain words", (
   assert.equal(searchHandouts({ grade: 5 }).some(entry => entry.stem === "Tank-1"), false, "grade 5 never runs Tank");
   assert.deepEqual(searchHandouts({ format: "paper" }).map(entry => entry.stem), [
     "KidWind-Lab-1", "KidWind-Lab-2", "KidWind-Lab-3", "KidWind-Lab-4",
-    "Makey-Makey-1", "Makey-Makey-2",
+    "Makey-Makey-1", "Tank-Operation-1", "Makey-Makey-2", "Tank-Operation-2",
     "KidWind-1", "KidWind-2", "KidWind-3", "KidWind-4"
   ]);
   assert.equal(searchHandouts({ query: "zzzz no such lesson" }).length, 0);
@@ -98,7 +106,7 @@ test("the student finder shows one title per grade at a split meeting and keeps 
   const paperA = findMeetings("a", { grade: 5, paperOnly: true }).map(item => item.meeting.number);
   const paperB = findMeetings("b", { grade: 5, paperOnly: true }).map(item => item.meeting.number);
   assert.deepEqual(paperA, [10, 11, 12, 13, 18, 19]);
-  assert.deepEqual(paperB, [11, 12, 13, 14]);
+  assert.deepEqual(paperB, [11, 12, 13, 14, 19, 20]);
   const bothGrades = findMeetings("a", {}).find(item => item.meeting.number === 10);
   assert.match(bothGrades.title, /^Grade 5: KidWind Lab 1.*Grade 6: Tank 3/);
   assert.deepEqual(findMeetings("nope", {}), []);

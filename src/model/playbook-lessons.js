@@ -85,6 +85,16 @@ const MAKEY_MATERIALS = [
   "Large tokens, a blunt conductive tool with a comfortable insulated grip, pencil and test sheet"
 ];
 const MAKEY_SAFETY = "An adult makes the board cuts and checks the foil and tool for sharp edges. Use only the board's approved USB connection. Disconnect USB before changing leads. No person is part of the circuit.";
+const MAKEY_RESOURCES = [
+  { label: "Open the Operation game station", url: "operation.html", description: "Start the station, touch the foil rim with the tool and lift it to reset the cue." },
+  { label: "Makey Makey maker guide", url: "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker", description: "Teacher reference for the retrieval game circuit.", teacherOnly: true }
+];
+const MAKEY_STATION = [
+  "Open the Operation game station and start it.",
+  "Touch the foil rim with the tool to see the contact cue.",
+  "Lift the tool clear to rearm the station."
+];
+const MAKEY_WIRING = "With USB disconnected, clip one lead from SPACE to the foil rim and another from EARTH to the blunt conductive tool. Check the clips and reconnect USB. A rim touch should trigger the station. Lifting the tool should return it to ready.";
 
 export const PLAYBOOK_LESSONS = freeze([
   electricWindLesson({
@@ -162,20 +172,20 @@ export const PLAYBOOK_LESSONS = freeze([
   }),
   lesson({
     id: "makey-circuit-build",
-    title: "Makey Makey 1: Build a game that notices a touch",
+    title: "Makey Makey Operation 1: Build the game",
     objective: "I can make an original retrieval game that shows when the tool touches the rim.",
     materials: MAKEY_MATERIALS,
     safety: MAKEY_SAFETY,
     teacherContext: [
       "Pilot one actual board, data cable, school device and approved input activity before teaching. Choose a visible cue and an optional quiet sound. Verify the model's input and Earth connections and check three touches and three separated positions.",
-      "On a compatible Classic board, the foil rim and blunt tool form opposite sides of one input circuit, such as Earth and Space. With USB disconnected, clip to exposed conductive material. The teacher checks the connections before reconnecting USB.",
+      MAKEY_WIRING,
       "Use one verified shared test station if boards are scarce. Teams design original games without needing a station at every table. The classroom paper simulation uses a partner to mark contact and is labeled separately."
     ],
-    resources: [{ label: "Makey Makey maker guide", url: "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker", description: "Teacher reference for an original classroom retrieval game.", teacherOnly: true }],
+    resources: MAKEY_RESOURCES,
     fastFinish: "Draw a new large token and write a short challenge that fits your game theme.",
     steps: [
-      ["ask", "Watch the touch", "ready", 4, ["Watch the tool touch and leave the rim. Point to the visual cue when it changes."], ["Show a working input and a separated position, or clearly identify the paper demo as a simulation."]],
-      ["plan", "Draw your own game", "work", 5, ["Invent a theme. Sketch one opening, the large token, the tool, the rim and the feedback."], ["Have students reuse ideas from the accessibility sprint, such as large pieces or a more comfortable grip."]],
+      ["ask", "Try the Operation game", "ready", 4, [...MAKEY_STATION, "Lift a token out of the opening without touching the rim."], ["Show a working input and a separated position, or identify the paper demo as a simulation."]],
+      ["plan", "Draw your own game", "work", 5, ["Invent a theme. Sketch one opening, the large token, the tool, the rim and the feedback."], ["Invite students to name one design choice for a player's hands or eyesight, such as a larger piece or a wider grip."]],
       ["build", "Build one opening", "work", 9, ["Attach foil to your adult-prepared opening. Set your tool, token and board in place."], ["Check the foil rim, tool and opening for sharp edges."]],
       ["prepare", "Get ready to test", "work", 4, ["Share builder, tester, recorder and connector jobs. Ask your teacher to check the game setup."], ["Disconnect USB before leads are changed and verify the connectors before reconnecting. A paper team chooses a partner to mark contact."]],
       ["check", "Check touch and no touch", "work", 9, ["Try three rim touches and three clear positions. Record which show the cue.", "Compare one result with another team."], ["Rotate teams through the verified station, or have partners mark simulated contacts on the paper version."]],
@@ -185,23 +195,62 @@ export const PLAYBOOK_LESSONS = freeze([
   }),
   lesson({
     id: "makey-circuit-retest",
-    title: "Makey Makey 2: Improve your game for another player",
+    title: "Makey Makey Operation 2: Improve the game",
     objective: "I can use a fair before-and-after test to make my game easier to play.",
     materials: MAKEY_MATERIALS,
     safety: MAKEY_SAFETY,
+    resources: MAKEY_RESOURCES,
     teacherContext: [
       "Use the checked setup and original board. Offer adaptations such as a wider opening, a larger easy-to-pick-up token, a broader grip or a cue players can see as well as hear. Use one change for the measured comparison.",
       "Use the same attempt rules, measured outcome and input setup for the three baseline and three repeat attempts. Keep feedback from a player other than the builder. On paper, use the same marker and clearly label both sets as a simulation."
     ],
     fastFinish: "Make a short sign explaining how another player can choose between two grip or token options.",
     steps: [
-      ["reset", "Check the cue", "ready", 4, ["Check that a touch gives the cue. Pick a player need, like a bigger opening or easier grip."], ["Use the checked setup or the previously labeled paper simulation. Brief teams on a consistent test rule."]],
+      ["reset", "Check the cue", "ready", 4, [...MAKEY_STATION, "Pick a player need, like a bigger opening or easier grip."], ["Use the checked setup or the previously labeled paper simulation. Brief teams on a consistent test rule."]],
       ["before", "Try the original game", "work", 7, ["Try the game three times. Count touches or successful retrievals the same way each time."], ["Keep the test rule and record sheet consistent for each team."]],
       ["improve", "Make one improvement", "work", 9, ["Change one thing that will help another player. Write what will stay the same."], ["Adults make any new knife cuts. Disconnect USB before changes to leads and recheck the setup afterwards."]],
       ["test", "Retest three times", "work", 7, ["Repeat the same three attempts. Record the results like you did before."], ["Check that both sets use the same outcome and rules."]],
       ["feedback", "Ask another player", "work", 2, ["Ask someone who did not build the game how the change felt."], ["Ask for one specific accessibility comment."]],
       ["explain", "Show both results", "exit", 3, ["Show both sets of results. Explain what you changed and how it helped or did not help."], ["Accept a spoken, drawn or written explanation. A ready team can show the game at Innovation Share."]],
       ["cleanup", "Save the game", "cleanup", 3, ["Put the two sets of results with your board. Return the tokens and tool."], ["Disconnect the board and store shared leads and devices."]]
+    ]
+  }),
+  lesson({
+    id: "tank-operation-materials",
+    title: "Tank 11: Build a Makey Makey Operation game",
+    objective: "I can make a working retrieval game from reused material and explain how my choice helps a player.",
+    materials: [...MAKEY_MATERIALS, "Two clean offcuts to compare, masking tape and the team's CIRC Tank folder"],
+    safety: MAKEY_SAFETY,
+    resources: MAKEY_RESOURCES,
+    teacherContext: [MAKEY_WIRING, "Keep the team's existing Tank invention in its crate. Use a small separate game board to practice selecting materials. Bring the evidence back to the invention before its pitch."],
+    fastFinish: "Try a different blunt grip and explain a tradeoff between control and comfort.",
+    steps: [
+      ["demo", "Try the contact cue", "ready", 4, [...MAKEY_STATION, "Lift a large token out without touching the rim. Explain why a touch can signal a mistake."], ["Pilot the station, then demonstrate a rim touch and a clean retrieval."]],
+      ["choose", "Choose your material", "work", 5, ["Compare two offcuts for stiffness, grip or waste. Pick one for your board or handle.", "Record who it helps and why."], ["Offer two adult-prepared openings and let teams choose one."]],
+      ["build", "Build a retrieval board", "work", 10, ["Build a board with a foil rim, a large token and a blunt tool.", "Draw the path from SPACE through the rim and tool to EARTH when they touch."], ["Rotate builder, connector and recorder roles. Check the circuit before restoring USB power."]],
+      ["verify", "Check touch and clear", "work", 7, ["Make three deliberate rim touches. Lift the tool fully between tests.", "Make three clear attempts without touching the rim. Record the cue for all six checks."], ["If a clear tool still triggers the cue, check for touching clips or foil with USB disconnected."]],
+      ["retrieve", "Try a retrieval", "work", 4, ["Watch a partner try one retrieval. Record where your material helped or hindered the player."], ["Use one verified station while the other teams sketch and compare materials."]],
+      ["evidence", "Connect it to CIRC Tank", "exit", 3, ["File your circuit drawing and six checks.", "Which material choice will you carry back to your Tank invention?"], ["Accept labeled sketches or a spoken explanation with the team's recorded checks."]],
+      ["store", "Store the board", "cleanup", 2, ["Label your game and save its pieces for next class. Return the tool and leads."], ["Disconnect USB and collect reusable boards separately from student prototypes."]]
+    ]
+  }),
+  lesson({
+    id: "tank-operation-package",
+    title: "Tank 12: Package and playtest Makey Makey Operation",
+    objective: "I can help a new player use my game independently and improve the directions from a real playtest.",
+    materials: [...MAKEY_MATERIALS, "Saved game board, index card, marker and the team's CIRC Tank folder"],
+    safety: MAKEY_SAFETY,
+    resources: MAKEY_RESOURCES,
+    teacherContext: [MAKEY_WIRING, "Pair two teams at each checked station. Each team watches another group use its card without coaching. Return teams to their original Tank invention at the end."],
+    fastFinish: "Ask another reader to explain your revised card using only the pictures.",
+    steps: [
+      ["reset", "Set up your game", "ready", 4, [...MAKEY_STATION, "Check that your large token can be lifted clear without a cue."], ["Confirm the station is ready before swapping teams."]],
+      ["label", "Make a player card", "work", 7, ["Name your game. Draw how to hold the tool, lift the token and reset after a touch.", "Put a start arrow where a first-time player should look."], ["A player should be able to follow the pictures without hearing the designers explain them."]],
+      ["swap", "Swap and watch", "work", 6, ["Give another team the game and card. Stay quiet while a new player tries three retrievals.", "Record clean pickups and where the player pauses or asks for help."], ["Keep the same large token, tool and start position for the repeat test."]],
+      ["revise", "Change one direction", "work", 6, ["Ask what was unclear. Change one picture, word or label based on what you saw."], ["Help teams distinguish a control failure from a confusing direction."]],
+      ["retest", "Try the revised card", "work", 6, ["Run three more attempts under the same rules. Record clean pickups and requests for help.", "Explain whether the revision helped. Practice may also affect a repeat player's results."], ["A fresh reader can give additional feedback after the matched attempts."]],
+      ["transfer", "Finish your Tank label", "exit", 4, ["Save both cards and the results.", "Add a name and one use instruction to your Tank invention for its pitch."], ["Return the game and the original invention to their own labeled storage."]],
+      ["store", "Reset the station", "cleanup", 2, ["Collect the tool and token. Return the leads, board and materials."], ["Disconnect USB and count the reusable electronics."]]
     ]
   }),
   lesson({

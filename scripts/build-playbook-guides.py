@@ -19,7 +19,7 @@ args=parser.parse_args()
 HQ=Path(__file__).resolve().parents[1]
 WORK=(args.out or HQ/'assets'/'guides').resolve()
 WORK.mkdir(parents=True,exist_ok=True)
-EDITION='November 22, 2026'
+EDITION='November 28, 2026'
 NAVY=colors.HexColor('#123348'); BLUE=colors.HexColor('#1768a2'); LIGHT=colors.HexColor('#eef5f8'); GREEN=colors.HexColor('#26704d')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
@@ -57,7 +57,7 @@ assert data['lessons'] and all(l['minutes']==35 and sum(s['minutes'] for s in l[
 lesson_number={l['ref']:i+1 for i,l in enumerate(data['lessons'])}
 
 # Teacher guide: route first, followed by one copy of each shared lesson.
-story=[hp('CIRC | The current teaching guide'),p('Playbook A 2026-27 + Playbook B 2027-28'),p('Open the route for your class. Find its lesson number below. Each complete lesson has 35-minute steps, teacher prompts, materials, evidence, adaptations and cleanup. Print only the lesson you need.'),p('A has 31 meetings plus a buffer, including completed NeuroArt. B has 35 meetings plus a buffer. Shared lessons appear once. Grade 5 does KidWind and innovation. Grade 6 does CIRC Tank.'),p('The lesson text comes directly from the same CIRC HQ source as the on-screen student and teacher views. Playbook A has the electrical KidWind and Makey Makey lessons. The separate Classroom Toolkit keeps the battery version of Circuit Rescue, the logo-to-jingle companion and the optional NeuroArt finish check.'),p('Dates and actual class progress stay with the teacher. No student names, class lists or private schedule are included.'),PageBreak()]
+story=[hp('CIRC | The current teaching guide'),p('Playbook A 2026-27 + Playbook B 2027-28'),p('Open the route for your class. Find its lesson number below. Each complete lesson has 35-minute steps, teacher prompts, materials, evidence, adaptations and cleanup. Print only the lesson you need.'),p('A has 31 meetings plus a buffer, including completed NeuroArt. B has 35 meetings plus a buffer. Shared lessons appear once. Grade 5 tests turbines while Grade 6 develops CIRC Tank inventions. Pair the four meetings in order for each class: A10 through A13 or B11 through B14.'),p('The lesson text comes directly from the same CIRC HQ source as the on-screen student and teacher views. Playbook A measures turbine voltage. Playbook B measures lifting distance. Both grades build and improve an Operation-style Makey Makey game in A18 and A19 or B19 and B20. Grade 6 uses the game to test materials and package a Tank prototype. The separate Classroom Toolkit keeps the battery version of Circuit Rescue, the logo-to-jingle companion and the optional NeuroArt finish check.'),p('Dates and actual class progress stay with the teacher. No student names, class lists or private schedule are included.'),PageBreak()]
 for b in data['books']:
     story += [hp(b['name']+' | '+b['year']),p(b['capacity'])]
     rows=[['Visit','Unit / season','Lesson number and path']]
@@ -109,7 +109,7 @@ def card(title,lines,kicker='',tail=''):
         assert y-height>=62,(title,line,y,height)
         cp.drawOn(c,43,y-height);y-=height+17
     c.setFont('Helvetica',11);c.setFillColor(NAVY);c.drawString(35,25,clean(tail)[:115]);c.drawRightString(W-35,25,str(c.getPageNumber()));c.showPage()
-card('One step at a time',['Open the lesson from the PDF bookmarks.','Your teacher starts and advances the timer.','Playbook A includes electrical KidWind and Makey Makey. The Classroom Toolkit has the battery Circuit Rescue, logo-to-jingle and NeuroArt companions.'],'CIRC | Current Playbooks A and B',EDITION+' | Same lesson directions as CIRC HQ')
+card('One step at a time',['Open the lesson from the PDF bookmarks.','Your teacher starts and advances the timer.','Grade 5 tests wind turbines while Grade 6 works on CIRC Tank. Both grades will build and test a Makey Makey retrieval game.'],'CIRC | Current Playbooks A and B',EDITION+' | Same lesson directions as CIRC HQ')
 for i,l in enumerate(data['lessons'],1):
     key=f'lesson-{i}';c.bookmarkPage(key);c.addOutlineEntry(f'L{i:02d} '+clean(l['title']),key,level=0)
     card(l['title'],[l['goal']],f'L{i:02d} | Goal | 35 minutes','Teacher guide lesson '+f'L{i:02d}')

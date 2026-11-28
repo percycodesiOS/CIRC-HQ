@@ -67,10 +67,14 @@ export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_W
   const gradeTargets = lesson.adapt.grade5 !== undefined
     ? `<section class="box grade" aria-labelledby="grade-targets"><h2 id="grade-targets">Grade targets</h2><p><strong>Grade 5:</strong> ${escapeHtml(lesson.adapt.grade5)}</p><p><strong>Grade 6:</strong> ${escapeHtml(lesson.adapt.grade6)}</p></section>`
     : "";
-  const linkList = studentLinks.length
-    ? `<ul>${studentLinks.map(resource => `<li><strong>${escapeHtml(resource.label)}</strong> <span class="url">${escapeHtml(resource.url)}</span><br>${escapeHtml(resource.description)}</li>`).join("")}</ul>`
+  const stationUrl = "https://percycodesios.github.io/CIRC-HQ/operation.html";
+  const station = studentLinks.find(resource => resource.url === "operation.html" || resource.url === stationUrl);
+  const stationLink = station ? `<p class="meta"><a href="${stationUrl}">${escapeHtml(station.label)}</a> · ${stationUrl}</p>` : "";
+  const otherLinks = studentLinks.filter(resource => resource !== station);
+  const linkList = otherLinks.length
+    ? `<ul>${otherLinks.map(resource => `<li><strong>${escapeHtml(resource.label)}</strong> <span class="url">${escapeHtml(resource.url)}</span><br>${escapeHtml(resource.description)}</li>`).join("")}</ul>`
     : "";
-  const linksWithPaperPath = lesson.paperPath?.title && studentLinks.length === 1;
+  const linksWithPaperPath = lesson.paperPath?.title && otherLinks.length === 1;
   const links = linkList && !linksWithPaperPath
     ? `<section class="box links" aria-labelledby="links"><h2 id="links">Links and examples</h2>${linkList}</section>`
     : "";
@@ -153,7 +157,7 @@ ${lesson.paperPath?.title ? `
   <div>
     <p class="kicker">CIRC HQ student handout | ${escapeHtml(entry.gradeLabel)}</p>
     <h1>${escapeHtml(lesson.title)}</h1>
-    <p class="goal"><strong>Goal:</strong> ${escapeHtml(lesson.goal)}</p>
+    <p class="goal"><strong>Goal:</strong> ${escapeHtml(lesson.goal)}</p>${stationLink}
     <p class="meta">${lesson.minutes} minutes | ${lesson.steps.length} steps | ${escapeHtml(strands.join(", ") || "CIRC")} | ${places}</p>
     <ol class="stages" aria-label="Design process">${stages}</ol>
   </div>
