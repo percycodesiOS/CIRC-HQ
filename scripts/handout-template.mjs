@@ -57,7 +57,7 @@ const LAB_COLORS = {
   "year:b-meter-path": ["#A6EAFF", "#0D3049", "#E7F8FF"],
   "year:b-cad-layout": ["#FFE2A1", "#112F46", "#FFFAF1"],
   "year:b-cad-clearance": ["#175FB5", "#FFFFFF", "#EAF3FF"],
-  "year:b-cad-revise": ["#174784", "#FFFFFF", "#F6FBFF"]
+  "year:b-cad-revise": ["#287758", "#FFFFFF", "#95D7B4"]
 };
 export function labPresentation(entry) {
   const colors = LAB_COLORS[entry.ref];

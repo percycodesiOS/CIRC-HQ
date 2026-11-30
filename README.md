@@ -2,6 +2,8 @@
 
 ## Learn together: the small classroom view
 
+Every annual visit has a matching four-part teacher guide. Open Teacher guide on the class screen to see preparation, a read-aloud introduction, timed student and teacher actions, and evidence and cleanup. The student controls and selected engineering demonstrations have captioned images that open full size. The CIRC Tank sketch and Operation displays are captures of the actual public app. The meter, turbine and CAD drawings illustrate the stated lesson setup. They are instructional examples. Classroom pilots are tracked separately.
+
 The school’s **Open CIRC HQ** link goes straight to [Learn together](classroom.html?playbook=a). Choose a grade and lesson for step-by-step directions, or use the Grade 6 shortcuts for [your first idea](classroom.html?playbook=a&meeting=7&grade=6) and [Basket Build](classroom.html?grade=6&visit=16). [Teacher guide](classroom-guide.html?playbook=a) gives setup and pacing. The teacher dashboard stays at [Full CIRC HQ](index.html).
 
 [Choose a Playbook A lesson (2026-27)](classroom.html?playbook=a) for all 32 contacts per grade, or [open Playbook B (2027-28)](classroom.html?playbook=b) for its 36 contacts per grade. Both include flex choices and an optional buffer. Learn together on the homepage leads to A, the current year's plan. Each chooser links to the other playbook. Choose the grade and lesson your class is actually doing, then use Teacher guide for the matching preparation and directions. Confirm the school calendar before placing B lessons on particular dates.

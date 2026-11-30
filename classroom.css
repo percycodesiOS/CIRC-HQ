@@ -141,3 +141,7 @@
     .year-entry-fields .lesson-action { width: 100%; }
   }
 }
+.teaching-figure { margin: 12px 0 4px; max-width: 780px; }
+.teaching-figure img { display: block; width: 100%; height: auto; border: 1px solid #cbdbe9; border-radius: 10px; }
+.teaching-figure figcaption { margin-top: 8px; }
+.teaching-figure figcaption p { margin: 0 0 4px; }

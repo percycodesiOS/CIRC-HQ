@@ -9,7 +9,7 @@ import argparse, html, json, re, subprocess
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter, landscape
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak, KeepTogether
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak, KeepTogether, Image
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from pypdf import PdfReader, PdfWriter
 
@@ -25,7 +25,7 @@ styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
 styles.add(ParagraphStyle(name='SmallC',fontName='Helvetica',fontSize=8.5,leading=11,spaceAfter=4,textColor=NAVY))
 styles.add(ParagraphStyle(name='HeadC',fontName='Helvetica-Bold',fontSize=19,leading=23,spaceAfter=12,textColor=NAVY))
-styles.add(ParagraphStyle(name='SubC',fontName='Helvetica-Bold',fontSize=12,leading=16,spaceBefore=10,spaceAfter=6,textColor=BLUE))
+styles.add(ParagraphStyle(name='SubC',fontName='Helvetica-Bold',fontSize=12,leading=16,spaceBefore=10,spaceAfter=6,textColor=BLUE,keepWithNext=True))
 styles.add(ParagraphStyle(name='TableC',fontName='Helvetica',fontSize=8.3,leading=10.5,textColor=NAVY))
 def clean(v):
     return str(v).replace('Mr. Macek','your teacher').replace('\u2014',' - ').replace('\u2013','-').replace('\u2011','-').replace('\u2019',"'").replace('\u2018',"'").replace('\u201c','"').replace('\u201d','"')
@@ -52,7 +52,7 @@ def section(story,title,lines):
         if s:story.append(p(s))
 
 js="""import {PLAYBOOKS,listMeetings,pathLabel} from './src/model/playbooks.js';
-import {classroomSelection} from './src/model/classroom-lessons.js';
+import {classroomSelection,classroomTeachingVisual,CLASS_SCREEN_VISUAL} from './src/model/classroom-lessons.js';
 const lessons = new Map();
 const books = PLAYBOOKS.map(book => {
   const meetings = listMeetings(book.id).map(meeting => {
@@ -60,16 +60,21 @@ const books = PLAYBOOKS.map(book => {
       const params = new URLSearchParams({playbook:book.id, meeting:meeting.number, grade:path==='g6'?6:5});
       if (path==='on-track') params.set('option', path);
       const {lesson} = classroomSelection(params);
-      lessons.set(lesson.ref, lesson);
+      lessons.set(lesson.ref, {...lesson, visual:classroomTeachingVisual(lesson.ref)});
       return {path, label:pathLabel(path), ref:lesson.ref, title:lesson.title};
     });
     return {...meeting, choices};
   });
   return {...book, meetings};
 });
-console.log(JSON.stringify({books, lessons:[...lessons.values()]}));"""
+console.log(JSON.stringify({books, lessons:[...lessons.values()],classScreen:CLASS_SCREEN_VISUAL}));"""
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=HQ,text=True,encoding='utf-8'))
 assert data['lessons'] and all(l['minutes']==35 and sum(s['minutes'] for s in l['steps'])==35 for l in data['lessons'])
+def teaching_figure(visual):
+    illustration = Image(str(HQ/'assets'/'teaching'/visual['file']))
+    illustration._restrictSize(420,215)
+    illustration.hAlign = 'LEFT'
+    return KeepTogether([sub(visual['title']), illustration, Spacer(1,5),p(visual['caption'],'SmallC')])
 def route_pages(b, lesson_number):
     story = [hp(b['name']+' | '+b['year']), p(b['summary']), p(b['capacity'])]
     if b.get('openingRotations'):
@@ -84,7 +89,7 @@ def route_pages(b, lesson_number):
     rows=[['Visit','Unit / season','Lesson number and path']]
     for m in b['meetings']:
         rows.append([m['number'],m['unit']+' / '+m['season'],'\n'.join(f"L{lesson_number[c['ref']]:02d} {c['label']}: {c['title']}" for c in m['choices'])])
-    story += [table(rows,[35,147,350]),PageBreak()]
+    story += [table(rows,[35,147,350]),teaching_figure(data['classScreen']),PageBreak()]
     return story
 
 def lesson_pages(i, l):
@@ -94,10 +99,11 @@ def lesson_pages(i, l):
     section(story,'Safety',l['safety'])
     if l.get('prepRequired'):section(story,'Prepare and test this first',l['prepRequired'])
     section(story,'2. Introduce the challenge',l['intro'])
-    story.append(sub('3. Teach the 35-minute lesson'))
+    if l.get('visual'):story.append(teaching_figure(l['visual']))
     elapsed=0
     for step in l['steps']:
         block=[p(f"{elapsed:02d}-{elapsed+step['minutes']:02d} min | {step['label']}",'SubC'),p('Students: '+' '.join(step['directions']))]
+        if elapsed == 0:block.insert(0,sub('3. Teach the 35-minute lesson'))
         if step['teacherDirections']:block.append(p('Teacher: '+' '.join(step['teacherDirections']),'SmallC'))
         story.append(KeepTogether(block));elapsed+=step['minutes']
     section(story,'4. Check the work and reset',l['turnIn'])

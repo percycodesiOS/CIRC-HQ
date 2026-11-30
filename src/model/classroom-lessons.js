@@ -4,6 +4,21 @@ import { buildStudentLink, getLessonForRef, getMeeting, getPlaybook, listMeeting
 import { handoutForRef } from './lesson-finder.js';
 
 export const CLASSROOM_INTRO = 'CIRC HQ is our home for creating, investigating, reading and learning, and solving problems together. Here you will find today’s goal, one step at a time, and the materials you need. Follow the step your teacher is showing.';
+export const CLASS_SCREEN_VISUAL = {
+  file:'student-controls.webp', title:'How to run the class screen',
+  caption:'Actual student screen from B6. Point to the current step, use Start timer if helpful, and select Next step when the class is ready. Back revisits a step.'
+};
+export function classroomTeachingVisual(ref) {
+  if (ref==='year:b-meter-voltage' || ref==='year:kidwind-electric-baseline') return {file:'meter-voltage.webp',title:'Show the two voltage contacts',caption:'Before students measure, point to COM and V on the actual meter. Trace the leads to opposite ends of the single AA holder. The display in this diagram is a practice example.'};
+  if (ref==='year:b-meter-path') return {file:'meter-continuity.webp',title:'Compare a joined wire, a gap and a resistor',caption:'Remove all power. Let students predict the joined and open readings, check both in continuity mode, then switch to ohms for the loose resistor.'};
+  if (ref.startsWith('year:b-cad-')) return {file:'arcade-gate.webp',title:'Measure the gate from the inside edges',caption:'Point out the 20 mm token and the 22 mm opening. Ask a partner to check the opening at both ends of the rails. A centered token leaves 1 mm on each side.'};
+  if (ref.startsWith('year:makey-circuit-') || ref.startsWith('year:tank-operation-')) return {file:'operation-feedback.webp',title:'Show what a clean lift and a rim touch do',caption:'These are actual station screens from keyboard practice. Trace SPACE to the rim and EARTH to the retrieval tool. A held touch counts once. Release and repeat to check the board in class.'};
+  if (ref.startsWith('year:kidwind-electric-')) return {file:'wind-electric.webp',title:'Show where the voltage is read',caption:'Trace the two points on opposite ends of the known resistor. For each real trial, calculate power from that voltage and the recorded resistance before finding the mean.'};
+  if (['year:kidwind-lift','year:kidwind-variable','year:kidwind-best','year:kidwind-share'].includes(ref)) return {file:'wind-lift.webp',title:'Set the same start line each trial',caption:'Point to the fixed cup load, start line and 20 cm stop. Students measure lift over 10 seconds. Switch the fan off before a team changes or resets anything.'};
+  if (ref.startsWith('year:tinker-')) return {file:'skate-park.webp',title:'Check the size of a park piece',caption:'Show length, width and height in the size box. Compare the drawing with the student model. Before testing, check that the base is flat and at least 40 mm wide.'};
+  if (ref==='classroom:tank-kickoff' || ref==='year:tank-notice') return {file:'tank-sketch.webp',title:'Model a labeled idea sketch',caption:'This example comes from the actual first-idea lesson. Point to the raised edge, identify who it helps, and explain how you would test whether the pencil stays put.'};
+  return null;
+}
 export const TANK_INTRO = 'CIRC Tank is our invention project. Notice a small problem, design an idea that helps someone, test it, and improve it. Today is only the beginning: brainstorm, make one labeled sketch, and give Mr. Macek a 30-second elevator pitch.';
 
 const step = (label, minutes, directions, teacherDirections = []) => ({ label, minutes, directions, teacherDirections });
