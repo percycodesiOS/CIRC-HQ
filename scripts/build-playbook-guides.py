@@ -1,7 +1,7 @@
 """Build the public annual guide and projection cards from current lesson data.
 
-Derived from the maintained classroom packet builder. This script writes ONLY
-these two curriculum PDFs. It never reads a private schedule or school records.
+Builds the combined guide, each full-year playbook, and the projection cards.
+It never reads a private schedule or school records.
 Run with Python containing reportlab and pypdf. Optional --out selects a folder.
 """
 from pathlib import Path
@@ -19,7 +19,7 @@ args=parser.parse_args()
 HQ=Path(__file__).resolve().parents[1]
 WORK=(args.out or HQ/'assets'/'guides').resolve()
 WORK.mkdir(parents=True,exist_ok=True)
-EDITION='November 28, 2026'
+EDITION='November 30, 2026'
 NAVY=colors.HexColor('#123348'); BLUE=colors.HexColor('#1768a2'); LIGHT=colors.HexColor('#eef5f8'); GREEN=colors.HexColor('#26704d')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
@@ -28,7 +28,7 @@ styles.add(ParagraphStyle(name='HeadC',fontName='Helvetica-Bold',fontSize=19,lea
 styles.add(ParagraphStyle(name='SubC',fontName='Helvetica-Bold',fontSize=12,leading=16,spaceBefore=10,spaceAfter=6,textColor=BLUE))
 styles.add(ParagraphStyle(name='TableC',fontName='Helvetica',fontSize=8.3,leading=10.5,textColor=NAVY))
 def clean(v):
-    return str(v).replace('\u2014',' - ').replace('\u2013','-').replace('\u2011','-').replace('\u2019',"'").replace('\u2018',"'").replace('\u201c','"').replace('\u201d','"')
+    return str(v).replace('Mr. Macek','your teacher').replace('\u2014',' - ').replace('\u2013','-').replace('\u2011','-').replace('\u2019',"'").replace('\u2018',"'").replace('\u201c','"').replace('\u201d','"')
 def p(t,style='BodyC'):return Paragraph(html.escape(clean(t)).replace('\n','<br/>'),styles[style])
 def hp(t):return p(t,'HeadC')
 def sub(t):return p(t,'SubC')
@@ -49,27 +49,48 @@ def section(story,title,lines):
     for s in lines:
         if s:story.append(p(s))
 
-js="""import{PLAYBOOKS,listMeetings,getLessonForRef,pathLabel}from'./src/model/playbooks.js';
-const refs=[...new Set(PLAYBOOKS.flatMap(b=>listMeetings(b.id).flatMap(m=>Object.values(m.paths))))];
-console.log(JSON.stringify({books:PLAYBOOKS.map(b=>({...b,meetings:listMeetings(b.id).map(m=>({...m,choices:Object.entries(m.paths).map(([path,ref])=>({path,label:pathLabel(path),ref,title:getLessonForRef(ref).title}))}))})),lessons:refs.map(ref=>getLessonForRef(ref))}));"""
+js="""import {PLAYBOOKS,listMeetings,pathLabel} from './src/model/playbooks.js';
+import {classroomSelection} from './src/model/classroom-lessons.js';
+const lessons = new Map();
+const books = PLAYBOOKS.map(book => {
+  const meetings = listMeetings(book.id).map(meeting => {
+    const choices = Object.keys(meeting.paths).map(path => {
+      const params = new URLSearchParams({playbook:book.id, meeting:meeting.number, grade:path==='g6'?6:5});
+      if (path==='on-track') params.set('option', path);
+      const {lesson} = classroomSelection(params);
+      lessons.set(lesson.ref, lesson);
+      return {path, label:pathLabel(path), ref:lesson.ref, title:lesson.title};
+    });
+    return {...meeting, choices};
+  });
+  return {...book, meetings};
+});
+console.log(JSON.stringify({books, lessons:[...lessons.values()]}));"""
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=HQ,text=True,encoding='utf-8'))
 assert data['lessons'] and all(l['minutes']==35 and sum(s['minutes'] for s in l['steps'])==35 for l in data['lessons'])
-lesson_number={l['ref']:i+1 for i,l in enumerate(data['lessons'])}
-
-# Teacher guide: route first, followed by one copy of each shared lesson.
-story=[hp('CIRC | The current teaching guide'),p('Playbook A 2026-27 + Playbook B 2027-28'),p('Open the route for your class. Find its lesson number below. Each complete lesson has 35-minute steps, teacher prompts, materials, evidence, adaptations and cleanup. Print only the lesson you need.'),p('A has 31 meetings plus a buffer, including completed NeuroArt. B has 35 meetings plus a buffer. Shared lessons appear once. Grade 5 tests turbines while Grade 6 develops CIRC Tank inventions. Pair the four meetings in order for each class: A10 through A13 or B11 through B14.'),p('The lesson text comes directly from the same CIRC HQ source as the on-screen student and teacher views. Playbook A measures turbine voltage. Playbook B measures lifting distance. Both grades build and improve an Operation-style Makey Makey game in A18 and A19 or B19 and B20. Grade 6 uses the game to test materials and package a Tank prototype. The separate Classroom Toolkit keeps the battery version of Circuit Rescue, the logo-to-jingle companion and the optional NeuroArt finish check.'),p('Dates and actual class progress stay with the teacher. No student names, class lists or private schedule are included.'),PageBreak()]
-for b in data['books']:
-    story += [hp(b['name']+' | '+b['year']),p(b['capacity'])]
+def route_pages(b, lesson_number):
+    story = [hp(b['name']+' | '+b['year']), p(b['summary']), p(b['capacity'])]
+    if b.get('openingRotations'):
+        story += [sub('Before A1: the two opening rotations'), p('The recorded opening sequence was introductions and the two agreements, then rules review and classroom entry. The timed activities below are reusable teaching plans. The first numbered lesson remains A1.')]
+        for index, rotation in enumerate(b['openingRotations'], 1):
+            story += [sub(f"Opening {index} | {rotation['title']}"),p(rotation['goal']),p('Set out: '+rotation['materials'])]
+            for minutes, direction in rotation['blocks']:
+                story.append(p(f'{minutes} min | {direction}', 'SmallC'))
+            story.append(p('Finish check: '+rotation['evidence'],'SmallC'))
+        story += [PageBreak(), hp('Playbook A | Numbered route'), p(b['stationHold'])]
+    story.append(p('Choose the visit your homeroom has reached. Use the PDF bookmarks to go directly to the lesson listed in the table. Each plan includes materials, 35 minutes of directions, a finish check and an alternative.'))
     rows=[['Visit','Unit / season','Lesson number and path']]
     for m in b['meetings']:
         rows.append([m['number'],m['unit']+' / '+m['season'],'\n'.join(f"L{lesson_number[c['ref']]:02d} {c['label']}: {c['title']}" for c in m['choices'])])
     story += [table(rows,[35,147,350]),PageBreak()]
-for i,l in enumerate(data['lessons'],1):
-    story += [hp(f'L{i:02d} | '+l['title']),p('GOAL: '+l['goal']),p('35 minutes. Lesson reference: '+l['ref'],'SmallC')]
+    return story
+
+def lesson_pages(i, l):
+    story = [hp(f'L{i:02d} | '+l['title']),p('GOAL: '+l['goal']),p('35 minutes','SmallC')]
     section(story,'Before students arrive',l['prep'])
     section(story,'Materials','; '.join(l['materials']))
     section(story,'Safety',l['safety'])
-    if l['prepRequired']:section(story,'Prepare and test this first',l['prepRequired'])
+    if l.get('prepRequired'):section(story,'Prepare and test this first',l['prepRequired'])
     story.append(sub('Run the period'))
     elapsed=0
     for step in l['steps']:
@@ -78,21 +99,44 @@ for i,l in enumerate(data['lessons'],1):
         story.append(KeepTogether(block));elapsed+=step['minutes']
     section(story,'What to collect or hear',l['turnIn'])
     section(story,'Success check',l['success'])
-    section(story,'Support and stretch',[k.replace('grade5','Grade 5').replace('grade6','Grade 6').capitalize()+': '+v for k,v in l['adapt'].items()])
+    if l.get('adapt'):
+        section(story,'Support and stretch',[k.replace('grade5','Grade 5').replace('grade6','Grade 6').capitalize()+': '+v for k,v in l['adapt'].items()])
     section(story,'Another way to do it',l['fallback'])
     section(story,'Optional next challenge',l['extension'])
-    section(story,'Cleanup',l['cleanup'])
+    if l.get('cleanup'):section(story,'Cleanup',l['cleanup'])
     section(story,'Teacher notes',l['teacherNotes'])
-    if l['paperPath']:
+    if l.get('paperPath'):
         pp=l['paperPath'];section(story,'Complete paper path',pp['directions']);section(story,'Paper evidence',pp['evidence']);section(story,'Practice data',pp['data']['label']);story.append(table([pp['data']['columns']]+pp['data']['rows'],[100,150,94,94,94]))
-    if i<len(data['lessons']):story.append(PageBreak())
-guide=WORK/'CIRC-Teacher-Guide.pdf';pdf(guide,story)
-reader=PdfReader(guide);writer=PdfWriter();writer.append(reader,import_outline=False)
-for index,page in enumerate(reader.pages):
-    for line in page.extract_text().splitlines():
-        if re.match(r'^L\d{2} \| ',line):writer.add_outline_item(line,index)
-        elif line in ('Playbook A | 2026-27','Playbook B | 2027-28'):writer.add_outline_item(line,index)
-with guide.open('wb') as f:writer.write(f)
+    return story
+
+def write_guide(guide, books, lessons):
+    lesson_number = {lesson['ref']:i+1 for i,lesson in enumerate(lessons)}
+    story = []
+    for book in books:
+        story.extend(route_pages(book, lesson_number))
+    for i,lesson in enumerate(lessons,1):
+        story.extend(lesson_pages(i, lesson))
+        if i < len(lessons): story.append(PageBreak())
+    pdf(guide,story)
+    reader = PdfReader(guide)
+    writer = PdfWriter()
+    writer.append(reader,import_outline=False)
+    for index,page in enumerate(reader.pages):
+        for line in page.extract_text().splitlines():
+            if re.match(r'^L\d{2} \| ',line) or line.startswith('Playbook A | ') or line.startswith('Playbook B | '):
+                writer.add_outline_item(line,index)
+    with guide.open('wb') as f:
+        writer.write(f)
+
+guide=WORK/'CIRC-Teacher-Guide.pdf'
+write_guide(guide, data['books'], data['lessons'])
+annual_guides=[]
+by_ref = {lesson['ref']:lesson for lesson in data['lessons']}
+for book in data['books']:
+    refs = dict.fromkeys(c['ref'] for m in book['meetings'] for c in m['choices'])
+    book_path = WORK / f"CIRC-Playbook-{book['id'].upper()}.pdf"
+    write_guide(book_path, [book], [by_ref[ref] for ref in refs])
+    annual_guides.append(book_path)
 
 # Projector cards: large text, one step per page. Bookmark the lesson in the PDF.
 cards=WORK/'CIRC-Classroom-Cards.pdf'
@@ -126,4 +170,4 @@ for i,l in enumerate(data['lessons'],1):
 c.save()
 
 
-print(json.dumps({'lessons':len(data['lessons']),'guide_pages':len(PdfReader(guide).pages),'card_pages':len(PdfReader(cards).pages),'outputs':[str(guide),str(cards)]},indent=2))
+print(json.dumps({'lessons':len(data['lessons']),'guide_pages':len(PdfReader(guide).pages),'card_pages':len(PdfReader(cards).pages),'outputs':[str(path) for path in [guide,*annual_guides,cards]]},indent=2))

@@ -52,6 +52,8 @@ const PUBLIC_STATIC_FILES = new Set([
   "assets/guides/CIRC-Network-Lab.pdf",
   "assets/guides/CIRC-Station-Week-Student-Packet.pdf",
   "assets/guides/CIRC-Station-Week-Teacher-Guide.pdf",
+  "assets/guides/CIRC-Playbook-A.pdf",
+  "assets/guides/CIRC-Playbook-B.pdf",
   "assets/guides/CIRC-Teacher-Guide.pdf",
   "assets/guides/ECTV-Interview-Edit-Handout.pdf",
   "assets/icons/arrow-right.svg",

@@ -69,6 +69,20 @@ function yearEntry() {
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
     p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,tankStarts,
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
+  if (teacher) {
+    const book = getPlaybook(playbook);
+    const yearGuide = link(`Download ${book.name} · full teaching guide (PDF)`,
+      `assets/guides/CIRC-Playbook-${playbook.toUpperCase()}.pdf`, {className:'resource-link'});
+    const opening = (book.openingRotations ?? []).map((rotation, index) =>
+      details(`Opening rotation ${index + 1} · ${rotation.title}`,
+        p(rotation.goal), p(rotation.materials),
+        h('ol', {}, rotation.blocks.map(([minutes, directions]) => h('li', {}, h('strong', {}, `${minutes} min · `), directions))),
+        p(rotation.evidence)));
+    root.append(card(title(`${book.name} from first visit to final reflection`), yearGuide,
+      ...(opening.length ? [p('Before A1, teach the two opening rotations. These 35-minute plans can be reused with a new group.'), ...opening] : []),
+      ...(book.stationHold ? [details('October station rotation', p(book.stationHold),
+        link('Station teaching guide (PDF)', 'assets/guides/CIRC-Station-Week-Teacher-Guide.pdf'))] : [])));
+  }
   document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:initialGrade},teacher?'classroom.html':'classroom-guide.html');
   function populateLessons(){
     const chosen=Number(grade.value);

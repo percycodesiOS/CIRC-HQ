@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost } from '../src/model/classroom-lessons.js';
-import { getLessonForRef, resolveMeeting } from '../src/model/playbooks.js';
+import { getLessonForRef, getPlaybook, resolveMeeting } from '../src/model/playbooks.js';
 import { countUnsafeRuntimeLinks } from '../scripts/verify-public.mjs';
 
 test('every classroom visit has a complete 35-minute route and existing local documents',()=>{
@@ -39,6 +39,19 @@ test('student link selects exact grade and visit without inventing a completed c
   assert.equal(classroomSelection('?grade=6&visit=2').lesson.ref,'year:tank-listen');
   for(const value of ['-1','999','1.2','NaN','<script>'])assert.equal(classroomSelection('?visit='+value).visit,1);
   assert.equal(classroomSelection('?grade=4').grade,6);
+});
+
+test('two opening rotations and the station hold preserve the numbered Playbook A route', () => {
+  const book = getPlaybook('a');
+  assert.equal(book.openingRotations.length, 2);
+  for (const rotation of book.openingRotations) {
+    assert.equal(rotation.blocks.reduce((sum, [minutes]) => sum + minutes, 0), 35);
+    assert.ok(rotation.goal && rotation.evidence && rotation.materials);
+  }
+  assert.match(book.stationHold, /keep each class at its last numbered meeting/i);
+  assert.match(classroomSelection('?playbook=a&meeting=1&grade=5').lesson.title, /neuro art/i);
+  assert.equal(classroomSelection('?playbook=a&meeting=7&grade=6').lesson.ref, 'classroom:tank-kickoff');
+  assert.equal(classroomSelection('?playbook=b&meeting=8&grade=6').lesson.ref, 'year:tank-notice');
 });
 test('the grade 6 entrance opens the team basket build and keeps existing lesson links stable',()=>{
   const {lesson,visit}=classroomSelection('');

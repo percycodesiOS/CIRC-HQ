@@ -367,7 +367,36 @@ export const PLAYBOOKS = freeze([
     name: "Playbook A",
     year: "2026-27",
     status: "This year",
-    summary: "This year's route starts with NeuroArt, book checkout, a logo and a jingle. Grade 5 tests wind turbines while Grade 6 designs CIRC Tank inventions. Both grades build Makey Makey Operation, then explore water flow and a six-visit Tinkercad skate park.",
+    summary: "Two opening rotations introduce trust, respect and classroom routines. A1 begins NeuroArt and book checkout. Grade 5 tests wind turbines while Grade 6 designs CIRC Tank inventions. Both grades build Makey Makey Operation, then explore water flow and a six-visit Tinkercad skate park.",
+    openingRotations: [
+      {
+        title: "Introductions, trust and respect",
+        goal: "Students can name an action that builds trust and an action that shows respect.",
+        materials: "Board or chart paper, pencils and two example situations.",
+        blocks: [
+          [5, "Introduce the teaching team. Invite each student to share their name with a partner."],
+          [8, "Ask what teammates need to trust each other with a shared project. Record two observable actions."],
+          [8, "Discuss how to show respect when partners disagree. Model listening and paraphrasing an idea."],
+          [9, "Partners act out borrowing a material and responding to a different design idea. Switch roles."],
+          [5, "Each student gives one example of trust or respect. Collect materials and rehearse dismissal."]
+        ],
+        evidence: "Hear or read a specific action from each team. Students may point, draw or dictate their example."
+      },
+      {
+        title: "Review the agreements and enter the classroom",
+        goal: "Students can enter, share materials and reset their workspace using the two agreements.",
+        materials: "The agreements from rotation one, table supplies and labeled return locations.",
+        blocks: [
+          [5, "Recall trust and respect. Ask partners to give a concrete example of each."],
+          [7, "Model entering the classroom, finding the assigned work area and waiting for the start signal."],
+          [8, "Walk the supply and return route together. Point out where to ask an adult for help."],
+          [10, "In pairs, practice collecting a pencil and paper, sharing a small workspace and returning both."],
+          [5, "Ask students to explain one room routine and how it shows respect. Reset and practice dismissal."]
+        ],
+        evidence: "Watch partners complete the entry and reset routine. Rehearse any step a group needs again."
+      }
+    ],
+    stationHold: "For the October station rotation, keep each class at its last numbered meeting. Use the station guide for the MYnecraft start, teacher-led tool turns and ongoing model work. Resume the numbered route at the next contact. Protect reflection and cleanup at the final contact actually available.",
     capacity: "31 meetings plus one buffer. From September 28, 2026 cycle days 1 to 3 have 31 visits left and days 4 and 5 have 30, so the buffer is only for days 1 to 3. Dates can shift. Mark a class by its record, never by the date.",
     balance: "More 3D design and building. Playbook B carries more library and research work.",
     nextMeeting: 3,
