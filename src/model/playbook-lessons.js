@@ -51,11 +51,11 @@ const KIDWIND_BASIS = "Adapted from KidWind's MacGyver Windmills activity. The f
 
 const KIDWIND_ELECTRICAL_MATERIALS = [
   "Teacher-assembled and checked wind turbine generator and guarded fan",
-  "Teacher-checked meter, probes, compatible known resistor or load, and marked station positions",
+  "Teacher-checked meter, lead tips, compatible known resistor or load, and marked station positions",
   "Paper or cardstock blades, approved hub parts, tape, ruler and team recording sheet",
   "Teacher-selected low-voltage DC practice circuit and a printed meter diagram"
 ];
-const KIDWIND_ELECTRICAL_SAFETY = "Use only the verified low-voltage classroom setup. The teacher checks the meter setting, probe ports and connections. Never measure a wall outlet. Stay clear of the blades. The teacher runs the fan and stops it before anyone adjusts the blades or changes the setup.";
+const KIDWIND_ELECTRICAL_SAFETY = "Use only the verified low-voltage classroom setup. The teacher checks the meter setting, lead tip ports and connections. Never measure a wall outlet. Stay clear of the blades. The teacher runs the fan and stops it before anyone adjusts the blades or changes the setup.";
 const KIDWIND_MATCHED_TEST = "For the initial and final trials, use the same fan setting, fan and turbine positions, rotor size rule, electrical load and reading interval. Stop the fan before a swap. Check the actual generator and meter mode before comparing results.";
 
 function electricWindLesson({ liftVisit, ...details }) {
@@ -96,7 +96,84 @@ const MAKEY_STATION = [
 ];
 const MAKEY_WIRING = "With USB disconnected, clip one lead from SPACE to the foil rim and another from EARTH to the blunt conductive tool. Check the clips and reconnect USB. A rim touch should trigger the station. Lifting the tool should return it to ready.";
 
+const METER_SAFETY = "Use only the teacher's checked AA-cell station and loose parts. Black lead in COM, red lead in the jack marked V and ohms. Leave the current jack empty. Keep metal tools away from the cell terminals. Never test outlets, installed equipment or an unknown source. Remove all batteries before checking continuity or resistance.";
+const CAD_MATERIALS = ["Teacher-approved Tinkercad Classroom access if available", "Millimeter grid paper, rulers, pencils, tape and thin card", "A 20 mm wide card token per pair", "Class trays for labeled prototypes"];
+const CAD_SAFETY = "Use only the classroom workspace the teacher has approved. Keep personal names out of model titles. Work on paper and card when access is unavailable. Cut card with classroom scissors and keep the walking area clear.";
+const CAD_PREP = "Open the approved workspace before class if available. Model the tools using the teacher's screen as needed. Every team can build and check the same dimensions on grid paper and card without a login or printer.";
+const CAD_RESOURCES = [{ label: "Join your teacher's Tinkercad class", url: "https://www.tinkercad.com/joinclass", description: "Open this only when your teacher gives you the approved classroom code. Use the teacher station or card plan if your class is working offline." }];
 export const PLAYBOOK_LESSONS = freeze([
+  lesson({
+    id: "b-meter-voltage", title: "Multimeter 1: Read a battery", objective: "I can set up a meter for DC voltage and record a reading with its unit.",
+    materials: ["Teacher-checked digital multimeters and leads", "Single AA cells in holders with marked test points", "Meter diagrams, pencils and record cards"],
+    safety: METER_SAFETY, teacherContext: ["Pilot the test points, DC range and expected polarity on this exact meter. Teacher checks the jacks before each pair measures. Use one supervised station and swap roles if equipment is limited."],
+    fastFinish: "Explain the difference between the label on the cell and the value you actually read.",
+    steps: [
+      ["start","Name the quantity","ready",3,["Find the plus and minus marks on the holder.","Predict the voltage of one cell. Label your number as a prediction."],["Keep the cell in its holder."]],
+      ["identify","Find the meter settings","work",4,["Find COM, V and DC volts on the diagram.","Point to the matching marks on your meter."],["Show the straight-line DC symbol."]],
+      ["demo","Watch the leads","work",5,["Watch black go to COM and red to V.","Watch the lead tips touch two different marked points across the cell."],["Use a suitable DC voltage range. Keep the red lead out of the current jack."]],
+      ["measure","Take two turns","work",10,["One partner places the lead tips on the marked points. One partner reads the unit.","Record the display, then swap jobs and repeat. Ask for a check if the screen shows something unexpected."],["Check meter mode and ports first. With one meter, issue diagram roles during the rotation."]],
+      ["compare","Explain a reading","work",7,["Practice example: 1.48 V means 1.48 volts. Keep example and measured numbers on different lines.","Grade 5: compare your reading with the cell label.","Grade 6: predict the sign when the lead tips switch places. Watch the teacher demonstrate."],["Record actual results only when measured. Accept an annotated diagram from a practice group."]],
+      ["clear","Return the meter","cleanup",3,["Lift the lead tips, switch the meter off and return the holder to its tray."],["Count leads and holders."]],
+      ["exit","Read back your result","exit",3,["Name the unit and show which two points you measured, or point them out on the practice diagram."],["Check each pair can distinguish the setting from the reading."]]
+    ]
+  }),
+  lesson({
+    id: "b-meter-path", title: "Multimeter 2: Trace a disconnected path", objective: "I can use a meter to find an open connection and measure a loose resistor in ohms.",
+    materials: ["Teacher-checked meters", "Detached wire loops with a removable clip", "Loose 100-ohm resistors", "Sketch cards and pencils"],
+    safety: METER_SAFETY, teacherContext: ["Prepare an entirely disconnected station. Remove every cell and external supply. Check how this meter reports an open path and whether it offers a continuity beep. Use the actual display to model these results."],
+    fastFinish: "Sketch where you would move one lead tip next if a longer wire path stayed open.",
+    steps: [
+      ["verify","Check power is removed","ready",3,["Show the teacher the disconnected wire loop and loose resistor.","Say where each lead goes before using the meter."],["Inspect each station before selecting continuity or ohms."]],
+      ["predict","Mark open and closed","work",4,["Draw a joined wire path and a path with one clip removed.","Predict which one connects the two marked ends."],["Show a real gap without using a power source."]],
+      ["demo","Watch the comparison","work",4,["Watch the teacher test a known joined wire and then the open gap.","Notice the difference on this meter's display or sound."],["Explain that the continuity sound threshold depends on the meter."]],
+      ["trace","Find the break","work",10,["Test the two marked ends in continuity mode. Record open or connected.","Remove one clip and repeat. Switch partners, restore the clip and recheck."],["Use paper path cards when a station is busy."]],
+      ["ohms","Measure a loose part","work",8,["Switch to ohms with the teacher and touch one lead tip to each end of a detached resistor.","Grade 5: label your result in ohms.","Grade 6: compare your result with the label. Example: 99 ohms is 1 ohm below 100."],["Keep fingers off exposed contacts during the reading. If a trial cannot be completed, mark it pending."]],
+      ["clear","Return loose parts","cleanup",3,["Switch the meter off and return the leads, clips and resistor."],["Count small parts and collect the cards."]],
+      ["exit","Show your evidence","exit",3,["Point to the tested gap and your resistor result.","For paper practice, label the example and name the real test you still need."],["Check for both the path result and the unit."]]
+    ]
+  }),
+  lesson({
+    id: "b-cad-layout", title: "Tinkercad 1: Lay out an arcade gate", objective: "I can build a measured base and plan a straight path for a 20 mm token.",
+    materials: CAD_MATERIALS, safety: CAD_SAFETY, resources: CAD_RESOURCES, teacherContext: [CAD_PREP,"Use the same card token for all three visits. Save the model under a table code or keep its paper plan in the class tray."],
+    fastFinish: "Draw another route inside the same footprint and explain how you would test it.",
+    steps: [
+      ["start","Meet the player","ready",3,["Try sliding the 20 mm card token across a table.","What would make a gate easy for a new player to use?"],["Hand out one token and ruler per pair."]],
+      ["plan","Draw the footprint","work",4,["Mark a rectangle 60 mm long and 40 mm wide.","Draw an arrow showing the direction of travel."],["Show millimeters on the ruler."]],
+      ["demo","Watch the workplane","work",5,["Watch a box become a 60 by 40 by 3 mm base.","Look from the top, then orbit to see its height."],["Demonstrate using an approved workspace, or show the same three dimensions with card layers."]],
+      ["make","Size the base","work",10,["Make the base and place two rail shapes, or draw the footprint and fold two card rails.","Grade 5: use a dimension card.","Grade 6: center the route with the ruler tool or a measured grid."],["Keep the token separate from the model."]],
+      ["check","Measure the opening","work",7,["Show a partner the base length, width and height.","Mark where you will measure between the inside edges of the rails next time."],["Save a top view or collect the dimensioned drawing."]],
+      ["reset","Save and reset","cleanup",3,["Save under your table code in the approved workspace, or put the labeled drawing in the class tray.","Return the ruler and token."],["Check the model opens or the physical plan is filed."]],
+      ["exit","Name a dimension","exit",3,["Explain how to find the width a player actually gets between the rails."],["Listen for inside edge to inside edge."]]
+    ]
+  }),
+  lesson({
+    id: "b-cad-clearance", title: "Tinkercad 2: Align and check the fit", objective: "I can align two rails and leave a measured clearance for a token.",
+    materials: CAD_MATERIALS, safety: CAD_SAFETY, resources: CAD_RESOURCES, teacherContext: [CAD_PREP,"Have a spare 60 by 40 mm card base for a team whose saved model is unavailable. Add a 22 mm wide gauge strip per team."],
+    fastFinish: "Predict whether a 23 mm token will pass a 22 mm opening and explain why.",
+    steps: [
+      ["open","Recover your layout","ready",3,["Find your model or paper plan. Check the 60 by 40 mm footprint."],["Offer the common replacement base when needed."]],
+      ["predict","Work out the gap","work",4,["Our token is 20 mm wide. A 22 mm gap leaves 2 mm of total clearance.","Draw how that looks with the token centered."],["Use the token and gauge for a physical comparison."]],
+      ["demo","Duplicate and align","work",5,["Watch one rail become two matching rails.","Watch the second rail move until the inside gap is 22 mm."],["Demonstrate duplicate, align and a ruler reading, or move card rails on grid paper."]],
+      ["build","Place both rails","work",10,["Size each rail to 45 by 4 by 6 mm. Place them parallel.","Grade 5: test both ends with the gauge.","Grade 6: center the rails and calculate each outside margin."],["On a 40 mm base, 4 + 22 + 4 = 30 mm leaves 5 mm on each side when centered."]],
+      ["check","Compare both ends","work",7,["Measure the entry gap and the exit gap.","Show the two results to another pair and adjust one rail if they differ."],["In CAD use the ruler or gauge box. On paper use a measured strip. No printer is required."]],
+      ["reset","Keep the dimensions","cleanup",3,["Save the model or file the measured paper prototype. Return the rulers and gauges."],["Keep evidence of both readings."]],
+      ["exit","Explain clearance","exit",3,["A centered 20 mm token sits in a 22 mm gap. Explain the space on each side."],["Listen for total versus per-side clearance."]]
+    ]
+  }),
+  lesson({
+    id: "b-cad-revise", title: "Tinkercad 3: Test and revise the gate", objective: "I can test an arcade gate, change one feature and defend my redesign with evidence.",
+    materials: CAD_MATERIALS, safety: CAD_SAFETY, resources: CAD_RESOURCES, teacherContext: [CAD_PREP,"Prepare spare card rails and 20 mm tokens. A printer is optional. Use a card copy of the measured design for a physical passage test; an on-screen clearance check tests geometry only."],
+    fastFinish: "Write one instruction that would let another team repeat your test fairly.",
+    steps: [
+      ["start","Choose a test","ready",3,["Find the two gap measurements from last time.","Choose a physical card test or an on-screen geometry check and name it."],["Have teams stay with the same check before and after the change."]],
+      ["record","Set the rule","work",4,["Physical test: slide the same token three times and record each pass or catch.","Digital test: compare the same 20 mm gauge with the gap at entry, middle and exit."],["Model a simple three-row record."]],
+      ["baseline","Test version one","work",6,["Carry out your chosen check and record all three results.","Ask a partner where the path is easiest or tightest."],["Use the same starting orientation every time."]],
+      ["revise","Change one feature","work",9,["Revise one feature in Tinkercad or on your card gate, such as entry width or rail position.","Grade 5: circle what changed. Grade 6: record the before and after dimensions and predict the effect."],["Keep the remaining dimensions and test method fixed."]],
+      ["repeat","Retest and compare","work",7,["Repeat the three checks. Compare the two sets.","Practice example: 2 of 3 passes became 3 of 3.","Report your own results."],["If using CAD only, report fit at three positions. Avoid claims about friction or physical play."]],
+      ["reset","Save the two versions","cleanup",3,["Keep the original and revision, or label both on your drawing. Return supplies."],["Save the project for Demo Day if the class chooses it."]],
+      ["exit","Give your design pitch","exit",3,["Name your change, one test result and what you would try next."],["Accept a short oral, written or drawn explanation."]]
+    ]
+  }),
   electricWindLesson({
     id: "kidwind-electric-baseline",
     title: "KidWind Lab 1: Make the meter move",

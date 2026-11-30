@@ -493,7 +493,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "assets/fonts/nunito-sans-latin.woff2",
     ...HANDOUT_FILES
   ].sort());
-  assert.equal(HANDOUT_FILES.length, 164, "82 scheduled or optional lessons, one PDF and one response sheet each");
+  assert.equal(HANDOUT_FILES.length, 174, "87 scheduled or optional lessons, one PDF and one response sheet each");
   assert.ok(HANDOUT_FILES.every(file => /^assets\/handouts\/CIRC-[A-Za-z0-9-]+-(?:Student\.pdf|Response\.docx)$/.test(file)));
 });
 

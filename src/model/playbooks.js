@@ -188,6 +188,11 @@ const LESSON_META = freeze({
   "year:catch-up": meta("", "TO", "", ["Class record of missed meetings", "Catch-up jobs listed on the board", "Materials from the missed lessons"], "The missing piece of work, shown to the teacher.", "Help a teammate or improve one record sheet.", ["Finish one missing piece with a checklist.", "Finish, then improve one earlier result."]),
   "year:setup-devices": meta("D", "TO", "", ["One charged laptop per student", "Projected teacher screen", "Hallway printer name on the board, only if time allows"], "Show the teacher your blue OneDrive cloud and Teams open.", "Pair with a neighbor and watch. Nobody signs in for anyone else.", ["Follow along step by step with the projected screen.", "Help a neighbor after your blue cloud check."]),
   "year:b-welcome": meta("E", "OM", "build test improve", ["Room map on the board", "Chart paper and markers", "Ten index cards per table"], "Your table's trust and respect ideas on the class chart.", "Add a sticky note instead of speaking.", ["Learn every tray and the door line.", "Explain one CIRC routine to the room."]),
+  "year:b-meter-voltage": meta("E", "TO", "test", ["Pilot a single AA holder and meter at the marked test points.", "Set out port diagrams and cards for turns."], "A labeled meter diagram and two actual voltage readings, or a clearly marked practice card.", "Trace the ports and test points on paper. Label the 1.48 V example as practice and leave your own measurement blank until a station turn.", ["Point out the unit and compare with the cell label.", "Predict and explain a polarity sign change."]),
+  "year:b-meter-path": meta("E", "TO", "test improve", ["Set up detached wire loops and loose 100-ohm resistors.", "Check this meter's open-path display and continuity setting."], "A marked open and closed path plus the measured loose resistor value in ohms, or a labeled paper practice card.", "Trace a drawn wire twice with one clip missing. Compare a 99-ohm example to a 100-ohm label. Record the real trial as pending.", ["Locate the gap and name the unit.", "Calculate the difference from the resistor label and suggest a second test."]),
+  "year:b-cad-layout": meta("CDE", "TR", "plan build", ["Pilot school-approved Tinkercad Classroom access or use the teacher station.", "Set out 20 mm tokens, rulers, card and millimeter grid paper."], "A 60 by 40 by 3 mm model or a dimensioned plan with the path and both inside edges marked.", "Build a 1:1 card footprint and show the height on a labeled side view.", ["Place two rails with the dimension card.", "Center the route using a grid or ruler."]),
+  "year:b-cad-clearance": meta("CDE", "TO", "build test", ["Recover last visit's models or paper gate plans.", "Prepare 20 mm tokens, 22 mm gauges and measured spare bases."], "A gate with parallel rails and entrance and exit widths recorded in millimeters.", "Position paper rails on a 60 by 40 mm grid. Check both ends with a 22 mm card gauge.", ["Check both ends with a gauge.", "Calculate and verify the 5 mm outside margins of a centered pair."]),
+  "year:b-cad-revise": meta("CDE", "TM", "test improve", ["Have the original model or plan, card rails and tokens ready.", "Leave space for two versions and two sets of checks on the record card."], "Two labeled versions, three comparable checks for each, and an explanation using your own evidence.", "Make a 1:1 card version, slide the same token three times, adjust one feature and repeat.", ["Mark the changed feature and compare two results.", "Record the size change, predict its effect and explain the evidence."]),
   "year:b-library-launch": meta("L", "MT", "ask", ["Call number cards", "Question slips", "Checkout ready only if it runs today"], "One call number and one question the book could answer.", "Printed call number cards and shelf signs only.", ["Find one book with a partner using shelf signs.", "Find two books on one topic and compare which answers the question better."]),
   "year:b-factcard-research": meta("LD", "TM", "ask plan", ["Fact sheets with three boxes and a source line", "Source check card on the board", "Teacher-listed sites or library books ready"], "Your fact sheet with three facts in your own words and the source.", "Use library books only, same fact sheet.", ["Use one book or one listed site. Copy the title and author.", "Compare two sources and explain which is more trustworthy."], { prepRequired: "Preparation required: choose and check the listed sites or books, and make one strong and one weak example source for the Check a source step. This packet does not supply them." }),
   "year:b-factcard-design": meta("DL", "RM", "build improve", [CART, "Fact sheets from last time", "Paper and markers for the fallback"], "Share with your CIRC teacher's school account. It is turned in when your teacher can open it. Keep public and link sharing unchanged.", "Make the card on paper with the same checklist.", ["Two colors, one font, three facts and the source line.", "Explain one design choice that makes the card easier to read."]),
@@ -300,9 +305,9 @@ const PLAYBOOK_B_UNITS = [
     both("year:b-factcard-research"),
     both("year:b-factcard-design", "Same sharing rule as the Canva logo visits.")
   ]),
-  unit("Materials and water", "Fall", [
-    both("catalog:33"),
-    both("catalog:11")
+  unit("Multimeter lab", "Fall", [
+    both("year:b-meter-voltage", "Use the teacher-checked single-cell station and swap reader and tester."),
+    both("year:b-meter-path", "Remove all power before continuity or resistance testing.")
   ]),
   unit("Two paths begin", "Late fall", [
     split("catalog:7", "year:tank-notice"),
@@ -340,10 +345,10 @@ const PLAYBOOK_B_UNITS = [
     both("year:b-code-conditions"),
     both("catalog:28")
   ]),
-  unit("Build and explore", "Late spring", [
-    both("catalog:10", "Keep finished games flat in the crate if you plan to host them at Demo Day."),
-    both("catalog:31"),
-    both("catalog:3")
+  unit("Tinkercad arcade gate", "Late spring", [
+    both("year:b-cad-layout", "Use the approved class workspace, a teacher demonstration station or a measured paper-and-card model."),
+    both("year:b-cad-clearance"),
+    both("year:b-cad-revise", "Keep one tested gate and its evidence for Demo Day.")
   ]),
   unit("Flex B and close", "End of year", [
     flex("catalog:29", "Catch up first. Classes that are on track run the mirror maze."),
@@ -407,9 +412,9 @@ export const PLAYBOOKS = freeze([
     name: "Playbook B",
     year: "2027-28",
     status: "Next year",
-    summary: "Next year's route includes library research, fact cards, checking AI answers, block coding, materials, water and an arcade. Grade 5 tests wind turbines that lift a load while Grade 6 builds CIRC Tank inventions. Both grades build and test Makey Makey Operation.",
+    summary: "In 2027-28, both grades learn DC voltage and disconnected continuity and resistance at B6 and B7. At B30 to B32 they size, align and test a Tinkercad arcade gate. Grade 5 tests wind turbines that lift a load while Grade 6 works on CIRC Tank. Both grades build Makey Makey Operation.",
     capacity: "35 meetings plus one buffer, planned from this year's calendar of 35 or 36 visits per class. Check the 2027-28 calendar before relying on it. If a class has fewer visits, drop the flex on-track choices first.",
-    balance: "More library, research and coding. Playbook A carries more 3D design.",
+    balance: "Library, research and coding build toward a three-visit CAD design. Multimeter labs introduce measurement before the winter projects.",
     nextMeeting: 1,
     units: numberUnits(PLAYBOOK_B_UNITS)
   }
@@ -550,6 +555,11 @@ export function strandCoverage(playbookId, path = "g5") {
 // Standalone curriculum stays outside the numbered routes, so saved class
 // places and old student bookmarks keep their original meaning.
 export const SUPPLEMENTAL_LESSONS = freeze([
+  { id: "mystery-materials", ref: "catalog:33", handout: { playbook: "b", grade: "both" }, label: "Optional materials lab", note: "The original materials investigation is available in the activity library." },
+  { id: "hull-design", ref: "catalog:11", handout: { playbook: "b", grade: "both" }, label: "Optional water lab", note: "Try the original boat design and load test as a separate activity." },
+  { id: "cardboard-arcade", ref: "catalog:10", handout: { playbook: "b", grade: "both" }, label: "Optional cardboard arcade", note: "The original tabletop game challenge is available in the activity library." },
+  { id: "outdoor-habitat-helper", ref: "catalog:31", handout: { playbook: "b", grade: "both" }, label: "Optional outdoor project", note: "Use the outdoor observation and design activity when appropriate." },
+  { id: "outdoor-classroom-redesign", ref: "catalog:3", handout: { playbook: "b", grade: "both" }, label: "Optional outdoor project", note: "Use the redesign and site map as a separate challenge." },
   { id: "circ-station-rotation", ref: "year:circ-station-rotation", label: "Build stations", note: "Groups work on shared projects. Only the called group visits the teacher's ChompSaw demo." },
   { id: "accessibility-design-sprint", ref: "catalog:22", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original standalone accessibility sprint remains available. Playbook A now applies this skill in the Makey Makey game." },
   { id: "moving-picture-machine", ref: "catalog:18", handout: { playbook: "a", grade: 5 }, label: "Optional Grade 5 lesson", note: "The original animation activity remains an optional Grade 5 choice." },

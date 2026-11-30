@@ -110,6 +110,13 @@ def lesson_pages(i, l):
     return story
 
 def write_guide(guide, books, lessons):
+    global BLUE, LIGHT
+    if len(books) == 1 and books[0]['id'] == 'b':
+        BLUE, LIGHT = colors.HexColor('#71406F'), colors.HexColor('#F6EEF6')
+    else:
+        BLUE, LIGHT = colors.HexColor('#184E84'), colors.HexColor('#EEF4FB')
+    styles['HeadC'].textColor = BLUE
+    styles['SubC'].textColor = BLUE
     lesson_number = {lesson['ref']:i+1 for i,lesson in enumerate(lessons)}
     story = []
     for book in books:
@@ -139,8 +146,9 @@ for book in data['books']:
     annual_guides.append(book_path)
 
 # Projector cards: large text, one step per page. Bookmark the lesson in the PDF.
+BLUE, LIGHT = colors.HexColor('#1768a2'), colors.HexColor('#eef5f8')
 cards=WORK/'CIRC-Classroom-Cards.pdf'
-c=canvas.Canvas(str(cards),pagesize=landscape(letter));W,H=landscape(letter)
+c=canvas.Canvas(str(cards),pagesize=landscape(letter),invariant=1);W,H=landscape(letter)
 def card(title,lines,kicker='',tail=''):
     c.setFillColor(LIGHT);c.rect(0,0,W,H,fill=1,stroke=0)
     c.setFillColor(BLUE);c.rect(0,H-58,W,58,fill=1,stroke=0)

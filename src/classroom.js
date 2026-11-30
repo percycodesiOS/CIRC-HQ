@@ -79,6 +79,7 @@ function yearEntry() {
         h('ol', {}, rotation.blocks.map(([minutes, directions]) => h('li', {}, h('strong', {}, `${minutes} min · `), directions))),
         p(rotation.evidence)));
     root.append(card(title(`${book.name} from first visit to final reflection`), yearGuide,
+        ...(book.id === 'b' ? [p(book.summary)] : []),
       ...(opening.length ? [p('Before A1, teach the two opening rotations. These 35-minute plans can be reused with a new group.'), ...opening] : []),
       ...(book.stationHold ? [details('October station rotation', p(book.stationHold),
         link('Station teaching guide (PDF)', 'assets/guides/CIRC-Station-Week-Teacher-Guide.pdf'))] : [])));

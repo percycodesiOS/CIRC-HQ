@@ -77,8 +77,29 @@ test("every meeting path opens a complete, runnable 35-minute lesson", () => {
       assert.equal(validateExperienceRunner(JSON.parse(JSON.stringify(runner)), { teacherKey: "teacher:playbook-test" }).ok, true, where);
     }
   }
-  assert.equal(PLAYBOOK_LESSONS.length, 34);
+  assert.equal(PLAYBOOK_LESSONS.length, 39);
   for (const key of lessonMetaKeys()) assert.ok(key === "year:circ-canva-original" || SUPPLEMENTAL_LESSONS.some(item => item.ref === key) || PLAYBOOKS.some(playbook => allPaths(playbook.id).some(item => item.ref === key)), `unused lesson metadata ${key}`);
+});
+
+test("next year's two meter visits and three CAD visits reach both grades through the shared route", () => {
+  const refs = [[6, "b-meter-voltage"], [7, "b-meter-path"], [30, "b-cad-layout"], [31, "b-cad-clearance"], [32, "b-cad-revise"]];
+  for (const [meeting, id] of refs) {
+    for (const grade of [5, 6]) {
+      const lesson = resolveMeeting("b", meeting, { grade }).lesson;
+      assert.equal(lesson.ref, "year:" + id);
+      assert.equal(lesson.minutes, 35);
+      assert.ok(lesson.adapt["grade" + grade]);
+      const steps = lesson.steps.flatMap(step => step.directions).join(" ");
+      assert.match(steps, /Grade 5:/);
+      assert.match(steps, /Grade 6:/);
+      if (meeting < 10) assert.match(lesson.safety, /Remove all batteries before checking continuity or resistance/);
+      else assert.match(lesson.fallback, /card|paper/i);
+    }
+  }
+  for (const { ref } of allPaths("b")) {
+    const lesson = getLessonForRef(ref);
+    assert.doesNotMatch(studentVisibleText(lesson), /terrarium/i);
+  }
 });
 
 test("grade 6 runs all fifteen CIRC Tank lessons in order and grade 5 never enters Tank", () => {

@@ -50,12 +50,18 @@ function paperPathSection(path) {
   </section>`;
 }
 
+const LAB_ACCENTS = {
+  "year:b-meter-voltage": "#92334E", "year:b-meter-path": "#8A411C",
+  "year:b-cad-layout": "#184E84", "year:b-cad-clearance": "#71406F", "year:b-cad-revise": "#316238"
+};
+
 export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_WEB_FONTS === "1" } = {}) {
   const lesson = getLessonForRef(entry.ref);
   if (!lesson) throw new Error(`No lesson for ${entry.ref}`);
   const bodyFont = webFonts ? WEB_BODY : SYSTEM_BODY;
   const displayFont = webFonts ? WEB_DISPLAY : SYSTEM_BODY;
   const fontLink = webFonts ? `<link rel="stylesheet" href="${FONT_LINK}">` : "";
+  const accent = LAB_ACCENTS[entry.ref] ?? "#175fb5";
   const strands = lesson.strands.map(id => STRANDS.find(strand => strand.id === id)?.label).filter(Boolean);
   const stages = DESIGN_STAGES.map(stage => `<li class="${lesson.stages.includes(stage.id) ? "on" : ""}">${escapeHtml(stage.label)}</li>`).join("");
   const places = entry.places.map(place => escapeHtml(place.label)).join("; ");
@@ -99,10 +105,10 @@ ${fontLink}
   p, ul, ol { margin: 0; }
   ul, ol { padding-left: 1.3em; }
   li + li { margin-top: 2pt; }
-  header { display: flex; justify-content: space-between; gap: 12pt; padding-bottom: 8pt; border-bottom: 2.5pt solid #175fb5; margin-bottom: 10pt; }
-  .kicker { font-size: 8.5pt; font-weight: 800; letter-spacing: 1pt; text-transform: uppercase; color: #175fb5; margin-bottom: 3pt; }
+  header { display: flex; justify-content: space-between; gap: 12pt; padding-bottom: 8pt; border-bottom: 2.5pt solid ${accent}; margin-bottom: 10pt; }
+  .kicker { font-size: 8.5pt; font-weight: 800; letter-spacing: 1pt; text-transform: uppercase; color: ${accent}; margin-bottom: 3pt; }
   .goal { margin-top: 4pt; font-size: 12pt; }
-  .goal strong { color: #175fb5; }
+  .goal strong { color: ${accent}; }
   .meta { font-size: 9pt; color: #52618a; font-weight: 700; margin-top: 4pt; }
   .stages { display: flex; gap: 4pt; list-style: none; padding: 0; margin: 5pt 0 0; font-size: 8.5pt; font-weight: 800; }
   .stages li { padding: 1.5pt 6pt; border: 1pt dashed #9aa7bb; border-radius: 5pt; color: #52618a; }
@@ -112,21 +118,21 @@ ${fontLink}
   .box h2 { margin-bottom: 3pt; }
   .done { background: #fff3c4; border: 1.5pt solid #ffcf4a; }
   .done p { font-weight: 700; }
-  .turnin { background: #eaf3ff; border: 1.5pt solid #175fb5; }
+  .turnin { background: #eaf3ff; border: 1.5pt solid ${accent}; }
   .paper { border-style: dashed; }
   .next { background: #f5ffd0; border-color: #c9d86a; }
   .safe { background: #fff4e0; border-color: #e3b76b; color: #5a3600; }
   .safe h2 { color: #5a3600; }
-  .grade { border-left: 4pt solid #175fb5; }
+  .grade { border-left: 4pt solid ${accent}; }
   .steps-head { display: flex; justify-content: space-between; align-items: baseline; margin: 2pt 0 6pt; }
   .steps-head span { font-size: 9pt; font-weight: 800; color: #52618a; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7pt; }
-  .step { padding: 7pt 9pt; border: 1pt solid #b9c3d2; border-left: 4pt solid #175fb5; border-radius: 6pt; break-inside: avoid; }
+  .step { padding: 7pt 9pt; border: 1pt solid #b9c3d2; border-left: 4pt solid ${accent}; border-radius: 6pt; break-inside: avoid; }
   .step-exit { border-left-color: #2e8f5b; }
   .step-quiet { border-left-color: #8a97ab; }
   .step-safety { border-left-color: #d89b2b; }
   .step-head { display: grid; grid-template-columns: auto 1fr auto; gap: 6pt; align-items: center; margin-bottom: 3pt; }
-  .num { display: inline-grid; place-items: center; width: 18pt; height: 18pt; border-radius: 50%; background: #175fb5; color: #fff; font-weight: 800; font-size: 10pt; }
+  .num { display: inline-grid; place-items: center; width: 18pt; height: 18pt; border-radius: 50%; background: ${accent}; color: #fff; font-weight: 800; font-size: 10pt; }
   .step-exit .num { background: #2e8f5b; }
   .step-quiet .num { background: #52618a; }
   .step-safety .num { background: #b4600f; }

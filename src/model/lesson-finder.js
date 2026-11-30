@@ -6,6 +6,9 @@ import { PLAYBOOKS, STRANDS, SUPPLEMENTAL_LESSONS, getLessonForRef, getPlaybook,
 export const HANDOUT_FOLDER = "assets/handouts";
 // Preserve already-shared downloads when lesson titles or their annual placements change.
 const HANDOUT_STEMS = new Map([
+  ["year:b-cad-layout", "Arcade-Gate-1"],
+  ["year:b-cad-clearance", "Arcade-Gate-2"],
+  ["year:b-cad-revise", "Arcade-Gate-3"],
   ["year:makey-circuit-build", "Makey-Makey-1"],
   ["year:makey-circuit-retest", "Makey-Makey-2"],
   ["year:tank-operation-materials", "Tank-Operation-1"],
@@ -81,7 +84,7 @@ export function listHandouts() {
     if (!item.handout || entries.has(item.ref)) continue;
     const { playbook, grade } = item.handout;
     const place = {
-      playbook, meeting: null, path: `g${grade}`, unit: "Optional activities",
+      playbook, meeting: null, path: grade === "both" ? "both" : `g${grade}`, unit: "Optional activities",
       kind: "optional", done: false, supplementalId: item.id
     };
     entries.set(item.ref, { ref: item.ref, lesson: getLessonForRef(item.ref), places: [place] });

@@ -433,10 +433,10 @@ const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/guides/CIRC-Station-Week-Teacher-Guide.pdf","6311F6BAD5DD242AC90CF54D1E53A627F534824A260B2B92E8A0E644E8195542"],
   ["assets/guides/CIRC-Classroom-Toolkit.pdf","9AB09B9AE9EA94B71BCCE49C293F6DAA5A614DB7AC17498A41E95C132708ADD3"],
   ["assets/guides/ECTV-Interview-Edit-Handout.pdf","CE852A21CAF3A8C4815247D7A22810665B7DC24F30A4EFC42D57DD5CEA2AB465"],
-  ["assets/guides/CIRC-Playbook-A.pdf","704D3920C8E0605EB7F75002B4F890ABBCB6F95586D75B02BE79509FF46FE1B8"],
-  ["assets/guides/CIRC-Playbook-B.pdf","FAD9FBD257967943AE30F68E4759A91090902496E1E108087FECE0BBB89EB243"],
-  ["assets/guides/CIRC-Teacher-Guide.pdf","0A24C513B3670B58485F2C36A2BD45DD70CD4EE69B9679E4DBA9968576556C7F"],
-  ["assets/guides/CIRC-Classroom-Cards.pdf","AEA408A715AB89B76FB9F441F1717B610749E59EACE9ABAEB6CB2730FF2CAE86"],
+  ["assets/guides/CIRC-Playbook-A.pdf","5359454D10C594E65C5936A951D76DA599BDD347EC484B60186321AAF7292F4A"],
+  ["assets/guides/CIRC-Playbook-B.pdf","03C455690F5606A6BD86D6B1AA76F400476E5B3ABE0D3D3E9BDE44233B31707B"],
+  ["assets/guides/CIRC-Teacher-Guide.pdf","E55E3A91C6A9311FF996771FDE7474FE77568CEA14C428B3A88DC17452D0EF53"],
+  ["assets/guides/CIRC-Classroom-Cards.pdf","5A7971795B5003FEFF05B3FEA99213317BB92448D1C9645FC1D45DCC6BDCD518"],
   [
     "assets/circ-hq-maker.webp",
     "5F725CE9D91E94BD753435F493892CAC0B3FB63C73E48F5A45608348118204A3"
@@ -933,6 +933,7 @@ export function countUnsafeRuntimeLinks(text) {
     "https://percycodesios.github.io/CyberGrader.io/game/mynecraft.html",
     "https://learn.chompshop.com/learn-chompsaw",
     "https://kidwind.org/performance-calculator/",
+    "https://www.tinkercad.com/joinclass",
     "https://makeymakey.com/blogs/how-to-instructions/makey-makey-operation-guide-by-josh-burker",
     "https://www.youtube.com/watch?v=YoqiYSvwCs0",
     "https://www.youtube-nocookie.com/embed/YoqiYSvwCs0",
