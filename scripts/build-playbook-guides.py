@@ -38,6 +38,8 @@ def table(rows,widths):
     return t
 def footer(c,d):
     c.saveState();c.setFont('Helvetica',8);c.setFillColor(NAVY)
+    c.setFillColor(colors.HexColor('#78B3E0'));c.rect(40,d.pagesize[1]-28,d.pagesize[0]-80,6,stroke=0,fill=1)
+    c.setFillColor(LIGHT);c.rect(d.pagesize[0]-135,d.pagesize[1]-28,95,6,stroke=0,fill=1);c.setFillColor(NAVY)
     c.drawString(40,24,'CIRC | Grades 5-6 | '+EDITION)
     c.drawRightString(d.pagesize[0]-40,24,str(d.page));c.restoreState()
 def pdf(path,story):
@@ -87,17 +89,18 @@ def route_pages(b, lesson_number):
 
 def lesson_pages(i, l):
     story = [hp(f'L{i:02d} | '+l['title']),p('GOAL: '+l['goal']),p('35 minutes','SmallC')]
-    section(story,'Before students arrive',l['prep'])
+    section(story,'1. Prepare the room',l['prep'])
     section(story,'Materials','; '.join(l['materials']))
     section(story,'Safety',l['safety'])
     if l.get('prepRequired'):section(story,'Prepare and test this first',l['prepRequired'])
-    story.append(sub('Run the period'))
+    section(story,'2. Introduce the challenge',l['intro'])
+    story.append(sub('3. Teach the 35-minute lesson'))
     elapsed=0
     for step in l['steps']:
         block=[p(f"{elapsed:02d}-{elapsed+step['minutes']:02d} min | {step['label']}",'SubC'),p('Students: '+' '.join(step['directions']))]
         if step['teacherDirections']:block.append(p('Teacher: '+' '.join(step['teacherDirections']),'SmallC'))
         story.append(KeepTogether(block));elapsed+=step['minutes']
-    section(story,'What to collect or hear',l['turnIn'])
+    section(story,'4. Check the work and reset',l['turnIn'])
     section(story,'Success check',l['success'])
     if l.get('adapt'):
         section(story,'Support and stretch',[k.replace('grade5','Grade 5').replace('grade6','Grade 6').capitalize()+': '+v for k,v in l['adapt'].items()])
@@ -111,10 +114,8 @@ def lesson_pages(i, l):
 
 def write_guide(guide, books, lessons):
     global BLUE, LIGHT
-    if len(books) == 1 and books[0]['id'] == 'b':
-        BLUE, LIGHT = colors.HexColor('#71406F'), colors.HexColor('#F6EEF6')
-    else:
-        BLUE, LIGHT = colors.HexColor('#184E84'), colors.HexColor('#EEF4FB')
+    BLUE = colors.HexColor('#102B50')
+    LIGHT = colors.HexColor('#A6EAFF' if len(books)==1 and books[0]['id']=='b' else '#F5CF46')
     styles['HeadC'].textColor = BLUE
     styles['SubC'].textColor = BLUE
     lesson_number = {lesson['ref']:i+1 for i,lesson in enumerate(lessons)}

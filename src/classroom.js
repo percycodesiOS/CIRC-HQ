@@ -159,15 +159,18 @@ function studentView(lesson) {
     details('Work safely',p(lesson.safety)));
 }
 function teacherView(lesson) {
+  const gradeTarget=lesson.adapt?.['grade'+lesson.grade];
   return h('div',{},h('div',{className:'button-row'},link('Open class screen →',classroomLessonPath(lesson),{className:'primary-link'}),button('Copy student link','copy-link')),
     h('div',{className:'teacher-grid'},
-      card(p('Before they arrive','eyebrow'),title('Set up once'),list(lesson.prep),smallTitle('Supplies'),list(lesson.materials),lesson.prepRequired?p(lesson.prepRequired,'notice'):null),
-      h('section',{className:'card check'},p('Know what counts','eyebrow'),title('Finish check'),p(lesson.turnIn),p(lesson.success),smallTitle('Open what you need'),resources(lesson)),
-      h('section',{className:'card wide'},p('You can say this','eyebrow'),title('Introduce the lesson'),p(lesson.intro,'read-aloud'),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
-      h('section',{className:'card wide'},p('Walk through it together','eyebrow'),title(`Your ${lesson.minutes}-minute lesson`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},
+      card(title('1. Prepare the room'),list(lesson.prep),smallTitle('Supplies'),list(lesson.materials),lesson.prepRequired?p(lesson.prepRequired,'notice'):null,smallTitle('Safety'),p(lesson.safety)),
+      card(title('2. Introduce the challenge'),p(lesson.intro,'read-aloud'),gradeTarget?p(`Grade ${lesson.grade} focus: ${gradeTarget}`):null,
+        lesson.adapt?.support?p('Support: '+lesson.adapt.support):null,lesson.adapt?.stretch?p('Stretch: '+lesson.adapt.stretch):null,
+        details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
+      h('section',{className:'card wide'},title(`3. Teach the ${lesson.minutes}-minute lesson`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},
         h('h3',{},h('span',{},`${index+1}. ${item.label}`),h('span',{className:'timing'},`${item.minutes} min`)),list(item.directions),
         item.teacherDirections?.length?h('div',{className:'teacher-cue'},h('strong',{},'Your cue'),list(item.teacherDirections)):null))),
-      card(title('If something does not work'),p(lesson.fallback),paperView(lesson),smallTitle('Safety'),p(lesson.safety)),
+      h('section',{className:'card check wide'},title('4. Check the work and reset'),p(lesson.turnIn),p(lesson.success),
+        lesson.cleanup?.length?details('Cleanup directions',list(lesson.cleanup)):null,details('If something does not work',p(lesson.fallback),paperView(lesson))),
       card(title('Teaching notes'),list(lesson.teacherNotes??[]),smallTitle('Ready early?'),p(lesson.extension),p('Record what this class actually finished in your existing private teaching record. Repeat this visit if needed; opening a lesson does not mark it taught.','muted'),link('Open full CIRC HQ','index.html')),
       h('section',{className:'card wide screen-only'},p('Same lesson, same directions','eyebrow'),title('Matching Teams post'),
         p('This text is ready to copy. Use the existing class’s CIRC channel and update a matching post instead of duplicating it. Copying does not publish anything.'),

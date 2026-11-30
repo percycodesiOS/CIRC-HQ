@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 
 import { HANDOUT_FOLDER, listHandouts } from "../src/model/lesson-finder.js";
 import { getLessonForRef } from "../src/model/playbooks.js";
+import { HQ_BLUE, labPresentation } from "./handout-template.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 // 2026-10-11 00:00:00 in MS-DOS date and time fields.
@@ -118,35 +119,30 @@ function sentences(text) {
 
 const labForms = {
   "Multimeter-1": {
-    visit: 6, accent: "92334E", tint: "F9EAEE",
     instructions: "Circle your evidence source: actual meter / paper practice card. On the teacher's AA holder use DC volts, black lead in COM and red in VΩ. Keep the tips apart and repeat the reading.",
     columns: ["Test", "Reading with sign (V)", "Red probe touched (+ or -)"],
     rows: [["First reading", "", ""], ["Second reading", "", ""]],
     prompt: "Sketch the meter. Label both lead jacks, the DC setting and where each probe touched the holder."
   },
   "Multimeter-2": {
-    visit: 7, accent: "8A411C", tint: "FAEDE5",
     instructions: "Circle your evidence source: actual meter / paper practice card. Remove the battery and disconnect USB before testing the loop. Touch the probes together to check continuity. Use Ω for the separate resistor.",
     columns: ["Part under test", "Beep, silence or reading", "What the meter showed"],
     rows: [["Closed loop", "", ""], ["Open loop", "", ""], ["Loose 100 Ω resistor", "", ""]],
     prompt: "Draw the open and closed paths. Mark the break and the points where you placed the probes."
   },
   "Arcade-Gate-1": {
-    visit: 30, accent: "184E84", tint: "E9F0F8",
     instructions: "Use the class Tinkercad station or a measured paper plan. Make a 60 × 40 × 3 mm base for a 20 mm token. Record the dimensions you used.",
     columns: ["Feature", "Target (mm)", "My dimensions (mm)"],
     rows: [["Base (L × W × H)", "60 × 40 × 3", ""], ["Token width", "20", ""], ["Clear gap between rails", "Wider than the token", ""]],
     prompt: "Sketch a top view. Mark the token path, both inside edges and your measurements."
   },
   "Arcade-Gate-2": {
-    visit: 31, accent: "71406F", tint: "F4EBF3",
     instructions: "Aim for two 45 × 4 × 6 mm rails with a 22 mm gap. Measure between the inside faces at both ends using the Tinkercad ruler or a measured paper model.",
     columns: ["Measurement", "Target (mm)", "My measurement (mm)"],
     rows: [["Rail (L × W × H)", "45 × 4 × 6", ""], ["Gap at entrance", "22", ""], ["Gap at exit", "22", ""]],
     prompt: "Which measurement helped you line up the rails? Record any adjustment you made."
   },
   "Arcade-Gate-3": {
-    visit: 32, accent: "316238", tint: "EBF2E9",
     instructions: "Circle one test method: physical token passes / CAD gap checks. For a token, record pass or catch. For CAD, record the gap in mm at the same three spots before and after. Change only one feature.",
     columns: ["Trial or location", "Original result", "Revised result"],
     rows: [["1", "", ""], ["2", "", ""], ["3", "", ""]],
@@ -154,7 +150,7 @@ const labForms = {
   }
 };
 
-function labEvidenceTable(form) {
+function labEvidenceTable(form, theme) {
   const widths = [3050, 3050, 3980];
   const borders = ["top", "left", "bottom", "right", "insideH", "insideV"]
     .map(edge => '<w:' + edge + ' w:val="single" w:sz="5" w:color="ABB4BE"/>').join("");
@@ -162,8 +158,8 @@ function labEvidenceTable(form) {
   const rows = [form.columns, ...form.rows].map((row, index) => {
     const header = index === 0;
     const cells = row.map((label, column) => {
-      const fill = header ? form.accent : column === 0 ? form.tint : "FFFFFF";
-      const content = paragraph(run(label, { bold: header, color: header ? "FFFFFF" : "192734", size: 21 }), { after: 0 });
+      const fill = header ? theme.accent.slice(1) : column === 0 ? theme.tint.slice(1) : "FFFFFF";
+      const content = paragraph(run(label, { bold: header, color: header ? theme.ink.slice(1) : "192734", size: 21 }), { after: 0 });
       return '<w:tc><w:tcPr><w:tcW w:w="' + widths[column] + '" w:type="dxa"/><w:shd w:val="clear" w:fill="' + fill + '"/><w:vAlign w:val="center"/></w:tcPr>' + content + '</w:tc>';
     }).join("");
     const flags = (header ? '<w:tblHeader/>' : '') + '<w:trHeight w:val="' + (header ? 470 : 620) + '" w:hRule="atLeast"/>';
@@ -173,16 +169,18 @@ function labEvidenceTable(form) {
     '</w:tblBorders><w:tblCellMar><w:left w:w="125" w:type="dxa"/><w:right w:w="125" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + rows + '</w:tbl>';
 }
 
-function labResponseSheet(lesson, form) {
-  const label = text => run(text, { bold: true, color: form.accent });
+function labResponseSheet(lesson, form, theme) {
+  const label = text => run(text, { bold: true, color: "102B50" });
+  const guideLink = grade => '<w:hyperlink r:id="guide' + grade + '"><w:r><w:rPr><w:b/><w:color w:val="174784"/><w:u w:val="single"/><w:sz w:val="18"/></w:rPr><w:t>Grade ' + grade + '</w:t></w:r></w:hyperlink>';
+  const banner = '<w:p><w:pPr><w:shd w:val="clear" w:fill="' + HQ_BLUE.slice(1) + '"/><w:spacing w:before="70" w:after="70"/><w:ind w:left="80"/></w:pPr>' + run("CIRC HQ  /  PLAYBOOK B  /  VISIT " + theme.visit, { bold:true, color:"102B50", size:20 }) + "</w:p>";
   const spaceToWrite = height => '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="5" w:color="AAB5C0"/></w:pBdr><w:spacing w:line="' + height + '" w:lineRule="atLeast" w:after="140"/></w:pPr>' + run(" ") + '</w:p>';
   const body = [
-    paragraph(run("CIRC HQ  /  PLAYBOOK B  /  VISIT " + form.visit, { bold: true, color: form.accent, size: 19 }), { after: 45 }),
+    banner,
     paragraph(run(lesson.title, { color: "101820" }), { style: "Title", after: 85 }),
     paragraph(run(lesson.goal), { after: 100 }),
     paragraph(run("Name or team  ____________________     Class  ______________     Grade  5  /  6"), { after: 130 }),
     paragraph(run(form.instructions), { after: 140 }),
-    labEvidenceTable(form),
+    labEvidenceTable(form, theme),
     paragraph(run(" "), { after: 25 }),
     paragraph(label(form.prompt), { after: 15 }),
     spaceToWrite(2450),
@@ -190,15 +188,16 @@ function labResponseSheet(lesson, form) {
     paragraph([label("Grade 6   "), run(lesson.adapt.grade6)], { after: 80 }),
     paragraph(label("My answer for my grade"), { after: 15 }),
     spaceToWrite(1300),
-    paragraph([label("Turn in   "), run(lesson.turnIn)], { after: 0 })
+    paragraph([label("Turn in   "), run(lesson.turnIn)], { after: 55 }),
+    paragraph([run("Step-by-step teacher guide  /  B" + theme.visit + "   ", { bold:true, color:"102B50", size:18 }),guideLink(5),run("   /   ",{size:18}),guideLink(6)], {after:0})
   ].join("");
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + '><w:body>' + body +
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + body +
     '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="830" w:right="1080" w:bottom="830" w:left="1080" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>';
 }
 
 export function responseSheetXml(entry) {
   const lesson = getLessonForRef(entry.ref);
-  if (labForms[entry.stem]) return labResponseSheet(lesson, labForms[entry.stem]);
+  if (labForms[entry.stem]) return labResponseSheet(lesson, labForms[entry.stem], labPresentation(entry));
   const workSteps = lesson.steps.filter(step => step.kind === "work" || step.kind === "exit");
   const body = [
     paragraph(run("CIRC HQ response sheet", { bold: true, color: "175FB5", size: 18 }), { after: 40 }),
@@ -261,6 +260,9 @@ function coreProperties(title) {
 }
 
 export function buildResponseSheet(entry) {
+  const theme = labPresentation(entry);
+  const relationships = theme ? DOCUMENT_RELS.replace("</Relationships>", theme.guides.map((url,index) =>
+    '<Relationship Id="guide' + (index+5) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(url) + '" TargetMode="External"/>').join("") + "</Relationships>") : DOCUMENT_RELS;
   return buildZip([
     ["[Content_Types].xml", CONTENT_TYPES],
     ["_rels/.rels", ROOT_RELS],
@@ -268,7 +270,7 @@ export function buildResponseSheet(entry) {
     ["word/document.xml", responseSheetXml(entry)],
     ["word/styles.xml", STYLES],
     ["word/numbering.xml", NUMBERING],
-    ["word/_rels/document.xml.rels", DOCUMENT_RELS]
+    ["word/_rels/document.xml.rels", relationships]
   ]);
 }
 

@@ -1,7 +1,7 @@
 // HTML for one printed student handout. Used by scripts/build-handouts.mjs to
 // render a tagged, bookmarked PDF with Chromium. Student content only: no
 // teacher moves, preparation notes, teacher-only links or class records.
-import { DESIGN_STAGES, STRANDS, getLessonForRef } from "../src/model/playbooks.js";
+import { DESIGN_STAGES, STRANDS, buildStudentLink, getLessonForRef } from "../src/model/playbooks.js";
 
 // System fonts by default: the build then needs no network, and the PDF
 // embeds small TrueType subsets. CIRC_HANDOUT_WEB_FONTS=1 uses the site's
@@ -50,10 +50,22 @@ function paperPathSection(path) {
   </section>`;
 }
 
-const LAB_ACCENTS = {
-  "year:b-meter-voltage": "#92334E", "year:b-meter-path": "#8A411C",
-  "year:b-cad-layout": "#184E84", "year:b-cad-clearance": "#71406F", "year:b-cad-revise": "#316238"
+// The original HQ blue and the exact accent pairs from the school Welcome page.
+export const HQ_BLUE = "#78B3E0";
+const LAB_COLORS = {
+  "year:b-meter-voltage": ["#F5CF46", "#173651", "#FBF6E9"],
+  "year:b-meter-path": ["#A6EAFF", "#0D3049", "#E7F8FF"],
+  "year:b-cad-layout": ["#FFE2A1", "#112F46", "#FFFAF1"],
+  "year:b-cad-clearance": ["#175FB5", "#FFFFFF", "#EAF3FF"],
+  "year:b-cad-revise": ["#174784", "#FFFFFF", "#F6FBFF"]
 };
+export function labPresentation(entry) {
+  const colors = LAB_COLORS[entry.ref];
+  if (!colors) return null;
+  const visit = entry.places.find(place => place.playbook === "b").meeting;
+  const guide = grade => new URL(buildStudentLink({playbook:"b", meeting:visit, grade}, "classroom-guide.html"), "https://percycodesios.github.io/CIRC-HQ/").href;
+  return {accent:colors[0], ink:colors[1], tint:colors[2], visit, guides:[guide(5),guide(6)]};
+}
 
 export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_WEB_FONTS === "1" } = {}) {
   const lesson = getLessonForRef(entry.ref);
@@ -61,7 +73,8 @@ export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_W
   const bodyFont = webFonts ? WEB_BODY : SYSTEM_BODY;
   const displayFont = webFonts ? WEB_DISPLAY : SYSTEM_BODY;
   const fontLink = webFonts ? `<link rel="stylesheet" href="${FONT_LINK}">` : "";
-  const accent = LAB_ACCENTS[entry.ref] ?? "#175fb5";
+  const lab = labPresentation(entry);
+  const accent = lab ? "#102B50" : "#175fb5";
   const strands = lesson.strands.map(id => STRANDS.find(strand => strand.id === id)?.label).filter(Boolean);
   const stages = DESIGN_STAGES.map(stage => `<li class="${lesson.stages.includes(stage.id) ? "on" : ""}">${escapeHtml(stage.label)}</li>`).join("");
   const places = entry.places.map(place => escapeHtml(place.label)).join("; ");
@@ -156,6 +169,12 @@ ${lesson.paperPath?.title ? `
   .steps, .after { gap: 5pt; }
   .box h2 { font-size: 12.5pt; }
 ` : ""}
+${lab ? `header { background:${HQ_BLUE}; border:0; border-right:18pt solid ${lab.accent}; padding:9pt 12pt; border-radius:6pt; }
+  header h1,header .kicker,header .goal strong,header .meta { color:#102B50; }
+  .step { border-left-color:${lab.accent}; } .step .num { background:${lab.accent};color:${lab.ink}; }
+  .grade,.turnin { border-color:${lab.accent};background:${lab.tint}; }
+  .teacher-links { border-top:2pt solid ${HQ_BLUE};padding-top:6pt;margin-top:8pt;color:#102B50;font-size:9pt; }
+  .teacher-links a { color:#174784;text-decoration:underline;font-weight:700; }` : ""}
 </style>
 </head>
 <body>
@@ -187,6 +206,7 @@ ${lesson.paperPath?.title ? `
   </div>
   ${paperPathSection(lesson.paperPath)}
   ${links}
+  ${lab ? `<p class="teacher-links"><strong>Step-by-step teacher guide · Playbook B, visit ${lab.visit}</strong> &nbsp; <a href="${escapeHtml(lab.guides[0])}">Grade 5</a> &nbsp; <a href="${escapeHtml(lab.guides[1])}">Grade 6</a></p>` : ""}
 </main>
 </body>
 </html>`;

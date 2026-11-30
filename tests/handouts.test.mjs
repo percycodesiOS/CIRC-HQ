@@ -52,6 +52,21 @@ test("every lesson has a committed student PDF and response sheet, each listed o
   }
 });
 
+test("the five shared lab printouts link to each grade's matching step-by-step teacher guide", () => {
+  const labs = listHandouts().filter(entry => /^year:b-(meter|cad)-/.test(entry.ref));
+  assert.equal(labs.length, 5);
+  for (const entry of labs) {
+    const place = entry.places.find(item => item.playbook === "b");
+    const html = renderHandoutHtml(entry);
+    const word = buildResponseSheet(entry).toString("utf8");
+    for (const grade of [5,6]) {
+      const target = xmlEscape(`https://percycodesios.github.io/CIRC-HQ/classroom-guide.html?playbook=b&meeting=${place.meeting}&grade=${grade}`);
+      assert.ok(html.includes(`href="${target}"`), `${entry.stem} PDF grade ${grade}`);
+      assert.ok(word.includes(`Target="${target}" TargetMode="External"`), `${entry.stem} Word grade ${grade}`);
+    }
+  }
+});
+
 test("student PDFs are tagged, bookmarked, letter size, unencrypted and carry fixed timestamps", async () => {
   for (const entry of listHandouts()) {
     const bytes = await readFile(path.join(ROOT, ...entry.files.pdf.split("/")));
