@@ -2616,8 +2616,12 @@ test("student runner mirrors the active lesson state and full directions without
   assert.equal(findAll(studentRoot, (node) => /\brunner-cue\b/.test(node.className)).length, 0);
   const studentView = findAll(studentRoot, (node) => /\bproject-student-view\b/.test(node.className))[0];
   const studentStepIndex = studentView.children.findIndex((node) => /\brunner-student-step\b/.test(node.className));
-  const studentArtIndex = studentView.children.findIndex((node) => /\brunner-student-art\b/.test(node.className));
-  assert.ok(studentStepIndex >= 0 && studentStepIndex < studentArtIndex, "student directions should come before optional artwork");
+  const studentArtIndex = studentView.children.findIndex((node) => node.getAttribute("aria-label") === "Step example");
+  assert.ok(studentStepIndex >= 0 && studentStepIndex < studentArtIndex, "student directions should come before their worked example");
+  const illustratedStep = findAll(studentView.children[studentArtIndex], (node) => node.tagName === "img");
+  const illustratedUrl = new URL(illustratedStep[0].getAttribute("src"), "https://classroom.test/");
+  assert.equal(illustratedUrl.pathname, "/assets/steps/extra/build-new/07.webp");
+  assert.equal(illustratedUrl.searchParams.get("v"), "20261201-illustrated-2");
   assert.doesNotMatch(
     textOf(studentRoot),
     /Teacher script|Teacher moves|Teacher context|Pause|\+1 min|Previous|Next Step|If stuck|Finished early|Return to the build/

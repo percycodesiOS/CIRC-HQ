@@ -81,12 +81,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-listen-7.webp",
-      "alt": "An example interview changes the first problem statement. The user says a bumped desk matters more than where pencils are stored.",
-      "caption": "An example interview changes the first problem statement. The user says a bumped desk matters more than where pencils are stored.",
+      "src": "assets/steps/tank/tank-listen-7-share.webp",
+      "alt": "Read one interview answer aloud and show the phrase you changed because of it.",
+      "caption": "Read one interview answer aloud and show the phrase you changed because of it.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-listen-7.webp",
+        "src": "assets/steps/tank/tank-listen-1.webp",
         "alt": "An example interview changes the first problem statement. The user says a bumped desk matters more than where pencils are stored.",
         "caption": "An example interview changes the first problem statement. The user says a bumped desk matters more than where pencils are stored.",
         "title": "Finished example"
@@ -131,12 +131,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-options-7.webp",
-      "alt": "Three possible solutions are drawn. The tray is circled because cardboard and tape let the team test a raised edge today.",
-      "caption": "Three possible solutions are drawn. The tray is circled because cardboard and tape let the team test a raised edge today.",
+      "src": "assets/steps/tank/tank-options-7-share.webp",
+      "alt": "Point to each sketch, circle the first one to test, and give a reason you can check today.",
+      "caption": "Point to each sketch, circle the first one to test, and give a reason you can check today.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-options-7.webp",
+        "src": "assets/steps/tank/tank-options-1.webp",
         "alt": "Three possible solutions are drawn. The tray is circled because cardboard and tape let the team test a raised edge today.",
         "caption": "Three possible solutions are drawn. The tray is circled because cardboard and tape let the team test a raised edge today.",
         "title": "Finished example"
@@ -181,12 +181,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-plan-7.webp",
-      "alt": "A labeled plan shows the pencil space and raised edge. A short list identifies the cardboard base, edges and tape needed.",
-      "caption": "A labeled plan shows the pencil space and raised edge. A short list identifies the cardboard base, edges and tape needed.",
+      "src": "assets/steps/tank/tank-plan-7-share.webp",
+      "alt": "Point from the drawing to the matching items on the materials list and name what the edge must do.",
+      "caption": "Point from the drawing to the matching items on the materials list and name what the edge must do.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-plan-7.webp",
+        "src": "assets/steps/tank/tank-plan-1.webp",
         "alt": "A labeled plan shows the pencil space and raised edge. A short list identifies the cardboard base, edges and tape needed.",
         "caption": "A labeled plan shows the pencil space and raised edge. A short list identifies the cardboard base, edges and tape needed.",
         "title": "Finished example"
@@ -231,12 +231,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-joins-7.webp",
-      "alt": "The team’s scrap sample uses two folded tabs to hold the tray edge. Compare it to the one-tab version that lifted at the loose corner.",
-      "caption": "The team’s scrap sample uses two folded tabs to hold the tray edge. Compare it to the one-tab version that lifted at the loose corner.",
+      "src": "assets/steps/tank/tank-joins-7-share.webp",
+      "alt": "Show the first loose corner, fold the second tab onto the base, and point out what changed when you tested the corner again.",
+      "caption": "Show the first loose corner, fold the second tab onto the base, and point out what changed when you tested the corner again.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-joins-7.webp",
+        "src": "assets/steps/tank/tank-joins-1.webp",
         "alt": "The team’s scrap sample uses two folded tabs to hold the tray edge. Compare it to the one-tab version that lifted at the loose corner.",
         "caption": "The team’s scrap sample uses two folded tabs to hold the tray edge. Compare it to the one-tab version that lifted at the loose corner.",
         "title": "Finished example"
@@ -281,12 +281,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-prototype-7.webp",
-      "alt": "Version one has a base and an edge. The team puts it and its labeled sketch together in its crate cell for later testing.",
-      "caption": "Version one has a base and an edge. The team puts it and its labeled sketch together in its crate cell for later testing.",
+      "src": "assets/steps/tank/tank-prototype-7-share.webp",
+      "alt": "Put the pencil at the start, try one gentle desk bump and show exactly where the edge holds or lets it escape.",
+      "caption": "Put the pencil at the start, try one gentle desk bump and show exactly where the edge holds or lets it escape.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-prototype-7.webp",
+        "src": "assets/steps/tank/tank-prototype-1.webp",
         "alt": "Version one has a base and an edge. The team puts it and its labeled sketch together in its crate cell for later testing.",
         "caption": "Version one has a base and an edge. The team puts it and its labeled sketch together in its crate cell for later testing.",
         "title": "Finished example"
@@ -331,12 +331,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-test-plan-7.webp",
-      "alt": "Example test plan: use the same pencil, start mark and gentle bump three times. Count how many times the pencil stays inside.",
-      "caption": "Example test plan: use the same pencil, start mark and gentle bump three times. Count how many times the pencil stays inside.",
+      "src": "assets/steps/tank/tank-test-plan-7-share.webp",
+      "alt": "Walk a partner through the start mark, what stays the same and what counts as a successful trial.",
+      "caption": "Walk a partner through the start mark, what stays the same and what counts as a successful trial.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-test-plan-7.webp",
+        "src": "assets/steps/tank/tank-test-plan-1.webp",
         "alt": "Example test plan: use the same pencil, start mark and gentle bump three times. Count how many times the pencil stays inside.",
         "caption": "Example test plan: use the same pencil, start mark and gentle bump three times. Count how many times the pencil stays inside.",
         "title": "Finished example"
@@ -381,12 +381,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-testing-7.webp",
-      "alt": "The sample team recorded all three trials, including the failure on trial two. The low edge is one specific problem to fix.",
-      "caption": "The sample team recorded all three trials, including the failure on trial two. The low edge is one specific problem to fix.",
+      "src": "assets/steps/tank/tank-testing-7-share.webp",
+      "alt": "Point to the failure in trial two and show the part of the design you will change.",
+      "caption": "Point to the failure in trial two and show the part of the design you will change.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-testing-7.webp",
+        "src": "assets/steps/tank/tank-testing-1.webp",
         "alt": "The sample team recorded all three trials, including the failure on trial two. The low edge is one specific problem to fix.",
         "caption": "The sample team recorded all three trials, including the failure on trial two. The low edge is one specific problem to fix.",
         "title": "Finished example"
@@ -431,12 +431,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-revision-7.webp",
-      "alt": "In this worked example the edge height changed and the team reran the same three trials. The results went from two holds to three.",
-      "caption": "In this worked example the edge height changed and the team reran the same three trials. The results went from two holds to three.",
+      "src": "assets/steps/tank/tank-revision-7-share.webp",
+      "alt": "Point from the original edge to the taller one. Compare the two recorded counts out loud.",
+      "caption": "Point from the original edge to the taller one. Compare the two recorded counts out loud.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-revision-7.webp",
+        "src": "assets/steps/tank/tank-revision-1.webp",
         "alt": "In this worked example the edge height changed and the team reran the same three trials. The results went from two holds to three.",
         "caption": "In this worked example the edge height changed and the team reran the same three trials. The results went from two holds to three.",
         "title": "Finished example"
@@ -481,12 +481,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-user-test-7.webp",
-      "alt": "A partner had trouble finding where to lift the pencil. The team records that difficulty and tries a small paper tab as a possible change.",
-      "caption": "A partner had trouble finding where to lift the pencil. The team records that difficulty and tries a small paper tab as a possible change.",
+      "src": "assets/steps/tank/tank-user-test-7-share.webp",
+      "alt": "Show where a visitor hesitated, point to your proposed change and explain how a new visitor would test it.",
+      "caption": "Show where a visitor hesitated, point to your proposed change and explain how a new visitor would test it.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-user-test-7.webp",
+        "src": "assets/steps/tank/tank-user-test-1.webp",
         "alt": "A partner had trouble finding where to lift the pencil. The team records that difficulty and tries a small paper tab as a possible change.",
         "caption": "A partner had trouble finding where to lift the pencil. The team records that difficulty and tries a small paper tab as a possible change.",
         "title": "Finished example"
@@ -531,12 +531,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-materials-7.webp",
-      "alt": "A sample team trims an edge strip from 20 by 4 cm to 20 by 3 cm and saves the offcut. A new pencil test checks that the remaining edge still works.",
-      "caption": "A sample team trims an edge strip from 20 by 4 cm to 20 by 3 cm and saves the offcut. A new pencil test checks that the remaining edge still works.",
+      "src": "assets/steps/tank/tank-materials-7-share.webp",
+      "alt": "Show the shorter cut on the same strip and compare how much card the two versions use. Save the offcut for another part.",
+      "caption": "Show the shorter cut on the same strip and compare how much card the two versions use. Save the offcut for another part.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-materials-7.webp",
+        "src": "assets/steps/tank/tank-materials-1.webp",
         "alt": "A sample team trims an edge strip from 20 by 4 cm to 20 by 3 cm and saves the offcut. A new pencil test checks that the remaining edge still works.",
         "caption": "A sample team trims an edge strip from 20 by 4 cm to 20 by 3 cm and saves the offcut. A new pencil test checks that the remaining edge still works.",
         "title": "Finished example"
@@ -581,12 +581,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-brand-package-7.webp",
-      "alt": "A sample Pencil Dock sleeve has a plain product name and job on the front. Its flap opens so the tray can be taken out and protected again.",
-      "caption": "A sample Pencil Dock sleeve has a plain product name and job on the front. Its flap opens so the tray can be taken out and protected again.",
+      "src": "assets/steps/tank/tank-brand-package-7-share.webp",
+      "alt": "Read the label to your listener, open the flap, then show the tray fitting back inside the sleeve.",
+      "caption": "Read the label to your listener, open the flap, then show the tray fitting back inside the sleeve.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-brand-package-7.webp",
+        "src": "assets/steps/tank/tank-brand-package-1.webp",
         "alt": "A sample Pencil Dock sleeve has a plain product name and job on the front. Its flap opens so the tray can be taken out and protected again.",
         "caption": "A sample Pencil Dock sleeve has a plain product name and job on the front. Its flap opens so the tray can be taken out and protected again.",
         "title": "Finished example"
@@ -631,12 +631,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-pitch-7.webp",
-      "alt": "Four short cue cards give the problem, idea, proof and next test. The presenter holds up the working tray as they give the practice pitch.",
-      "caption": "Four short cue cards give the problem, idea, proof and next test. The presenter holds up the working tray as they give the practice pitch.",
+      "src": "assets/steps/tank/tank-pitch-7-share.webp",
+      "alt": "Hold up the sketch and say the problem, solution and evidence, pausing at the proof card to state the trial count.",
+      "caption": "Hold up the sketch and say the problem, solution and evidence, pausing at the proof card to state the trial count.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-pitch-7.webp",
+        "src": "assets/steps/tank/tank-pitch-1.webp",
         "alt": "Four short cue cards give the problem, idea, proof and next test. The presenter holds up the working tray as they give the practice pitch.",
         "caption": "Four short cue cards give the problem, idea, proof and next test. The presenter holds up the working tray as they give the practice pitch.",
         "title": "Finished example"
@@ -681,12 +681,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-rehearse-7.webp",
-      "alt": "In a timed rehearsal one speaker explains the problem and a teammate demonstrates the bump test. The team revises an unclear line and resets the pencil for the next visitor.",
-      "caption": "In a timed rehearsal one speaker explains the problem and a teammate demonstrates the bump test. The team revises an unclear line and resets the pencil for the next visitor.",
+      "src": "assets/steps/tank/tank-rehearse-7-share.webp",
+      "alt": "Hand the demonstration to your partner, make the test on cue, then reset the pencil on its mark for the next visitor.",
+      "caption": "Hand the demonstration to your partner, make the test on cue, then reset the pencil on its mark for the next visitor.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-rehearse-7.webp",
+        "src": "assets/steps/tank/tank-rehearse-1.webp",
         "alt": "In a timed rehearsal one speaker explains the problem and a teammate demonstrates the bump test. The team revises an unclear line and resets the pencil for the next visitor.",
         "caption": "In a timed rehearsal one speaker explains the problem and a teammate demonstrates the bump test. The team revises an unclear line and resets the pencil for the next visitor.",
         "title": "Finished example"
@@ -731,12 +731,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-showcase-7.webp",
-      "alt": "Present the first labeled sketch beside the latest model and trial evidence. Explain why the taller edge stayed, and identify a marker as a sensible next test.",
-      "caption": "Present the first labeled sketch beside the latest model and trial evidence. Explain why the taller edge stayed, and identify a marker as a sensible next test.",
+      "src": "assets/steps/tank/tank-showcase-7-share.webp",
+      "alt": "Display the first sketch beside the revised model. Use the results to explain your choice and describe the next test.",
+      "caption": "Display the first sketch beside the revised model. Use the results to explain your choice and describe the next test.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-showcase-7.webp",
+        "src": "assets/steps/tank/tank-showcase-1.webp",
         "alt": "Present the first labeled sketch beside the latest model and trial evidence. Explain why the taller edge stayed, and identify a marker as a sensible next test.",
         "caption": "Present the first labeled sketch beside the latest model and trial evidence. Explain why the taller edge stayed, and identify a marker as a sensible next test.",
         "title": "Finished example"
@@ -781,12 +781,12 @@ export const tankStepVisuals = {
       "title": "Reset together"
     },
     {
-      "src": "assets/steps/tank/tank-notice-7.webp",
-      "alt": "Example problem statement in the team folder: a student needs pencils to stay within reach when the desk gets bumped.",
-      "caption": "Example problem statement in the team folder: a student needs pencils to stay within reach when the desk gets bumped.",
+      "src": "assets/steps/tank/tank-notice-7-share.webp",
+      "alt": "Write who needs help and when. This example identifies a student, an out-of-reach pencil and the desk bump that causes it.",
+      "caption": "Write who needs help and when. This example identifies a student, an out-of-reach pencil and the desk bump that causes it.",
       "title": "Show your result",
       "finished": {
-        "src": "assets/steps/tank/tank-notice-7.webp",
+        "src": "assets/steps/tank/tank-notice-1.webp",
         "alt": "Example problem statement in the team folder: a student needs pencils to stay within reach when the desk gets bumped.",
         "caption": "Example problem statement in the team folder: a student needs pencils to stay within reach when the desk gets bumped.",
         "title": "Finished example"

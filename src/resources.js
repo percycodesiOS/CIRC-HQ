@@ -1,6 +1,7 @@
 // Handouts and guides. Curriculum only: like the student page, this module
 // and everything it imports never read browser storage, a schedule, a class
 // list or cloud data. Filters live in memory and in nothing else.
+import { browserPictureUrl, finishedVisualFor } from "./model/step-visuals.js";
 import { PLAYBOOKS, buildStudentLink, getPlaybook } from "./model/playbooks.js";
 import { listHandouts, searchHandouts } from "./model/lesson-finder.js";
 import { buildIcon, createBuilder } from "./ui/playbook-view.js";
@@ -10,7 +11,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Connect the dots: Ethernet lab",
     file: "assets/guides/CIRC-Network-Lab.pdf",
-    pages: 4,
+    pages: 5,
     audience: "Student and teacher",
     status: "current",
     statusLabel: "Current",
@@ -19,7 +20,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Classroom Toolkit",
     file: "assets/guides/CIRC-Classroom-Toolkit.pdf",
-    pages: 5,
+    pages: 23,
     audience: "Teacher",
     status: "current",
     statusLabel: "Current",
@@ -28,7 +29,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Full-year teacher guide",
     file: "assets/guides/CIRC-Teacher-Guide.pdf",
-    pages: 171,
+    pages: 201,
     audience: "Teacher",
     status: "current",
     statusLabel: "Updated November 28",
@@ -37,7 +38,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Classroom screen cards",
     file: "assets/guides/CIRC-Classroom-Cards.pdf",
-    pages: 748,
+    pages: 746,
     audience: "Projection",
     status: "current",
     statusLabel: "Updated November 28",
@@ -46,7 +47,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Build stations: student packet",
     file: "assets/guides/CIRC-Station-Week-Student-Packet.pdf",
-    pages: 6,
+    pages: 10,
     audience: "Student",
     status: "current",
     statusLabel: "Current",
@@ -55,7 +56,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Build stations: teacher guide",
     file: "assets/guides/CIRC-Station-Week-Teacher-Guide.pdf",
-    pages: 3,
+    pages: 7,
     audience: "Teacher",
     status: "current",
     statusLabel: "Current",
@@ -129,12 +130,14 @@ export function renderResourceHub(root, { location = globalThis.location, docume
       option: place.path === "on-track" ? "on-track" : null,
       lesson: place.supplementalId
     });
+    const finish = finishedVisualFor(entry);
     const showPdf = filters.format !== "docx";
     const showDocx = filters.format !== "pdf" && filters.format !== "paper";
     return h("li", { className: `resource-item${isNow ? " is-now" : ""}${isDone ? " is-done" : ""}` }, [
       h("span", { className: "resource-number", text: placeNumber(entry), attributes: { "aria-hidden": "true" } }),
       h("div", { className: "resource-copy" }, [
         h("strong", { text: entry.title }),
+        finish ? h("img", { className: "resource-example", attributes: { src: browserPictureUrl(finish), alt: finish.alt, loading: "lazy", decoding: "async" } }) : null,
         h("span", { className: "resource-where", text: `${entry.gradeLabel}. ${entry.places.map(item => item.label).join("; ")}.${isNow ? " Up next." : ""}` }),
         h("span", { className: "resource-file", text: `${fileName(entry.files.pdf)} and ${fileName(entry.files.docx)}` }),
         h("div", { className: "resource-actions" }, [

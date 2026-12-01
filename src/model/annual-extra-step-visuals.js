@@ -33,8 +33,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/circ-digitize/06.webp",
       "title": "RESET TOGETHER",
-      "alt": "A materials tray separates the labeled places for Device, Art, Tools. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
-      "caption": "Return reusable tools and the device. Label the artwork and clear your table and floor."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Show where the labeled artwork and reusable tools belong. A materials tray separates the labeled places for Device, Art, Tools. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
+      "caption": "Show where the labeled artwork and reusable tools belong. Return reusable tools and the device. Label the artwork and clear your table and floor."
     },
     {
       "src": "assets/steps/extra/circ-digitize/07.webp",
@@ -59,8 +59,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/circ-canva-original/02.webp",
       "title": "MAKE IT FROM BLANK",
-      "alt": "A simplified laptop screen shows Blank Canva design, Add one original symbol, Choose colors and font, Add a short slogan. A sample prompt card reads: Sample original slogan, Find your next summit..",
-      "caption": "Create your logo from blank using an interest, value or strength. Use a slogan of six words or fewer."
+      "alt": "A blue and green mountain mark and a four-word slogan appear on a sample logo. Study the original mountain mark and its four-word slogan. A simplified laptop screen shows Blank Canva design, Add one original symbol, Choose colors and font, Add a short slogan. A sample prompt card reads: Sample original slogan, Find your next summit..",
+      "caption": "Study the original mountain mark and its four-word slogan. Create your logo from blank using an interest, value or strength. Use a slogan of six words or fewer."
     },
     {
       "src": "assets/steps/extra/circ-canva-original/03.webp",
@@ -77,14 +77,14 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/circ-canva-original/05.webp",
       "title": "TWO SENTENCES",
-      "alt": "A worksheet headed “Example sentence 1” reads: I chose a mountain shape, because I like hiking.. A worksheet headed “Example sentence 2” reads: My slogan shows I like, trying a new challenge..",
-      "caption": "Explain why you chose colors, shapes or fonts. Explain how the slogan represents you."
+      "alt": "A blue and green mountain mark and a four-word slogan appear on a sample logo. Point to the shape and slogan that support both sentences. A worksheet headed “Example sentence 1” reads: I chose a mountain shape, because I like hiking.. A worksheet headed “Example sentence 2” reads: My slogan shows I like, trying a new challenge..",
+      "caption": "Point to the shape and slogan that support both sentences. Explain why you chose colors, shapes or fonts. Explain how the slogan represents you."
     },
     {
       "src": "assets/steps/extra/circ-canva-original/06.webp",
       "title": "SHARE WITH TEACHER",
-      "alt": "A simplified laptop screen shows Canva Share, Add your CIRC teacher, Use the school account, Send. Two partners talk across a table. A speech bubble reads “Can the teacher open it?.”",
-      "caption": "Choose Share and add your teacher’s school account. Verify the teacher can open the design."
+      "alt": "A blue and green mountain mark and a four-word slogan appear on a sample logo. Open Share on the original design before entering the teacher account. A simplified laptop screen shows Canva Share, Add your CIRC teacher, Use the school account, Send. Two partners talk across a table. A speech bubble reads “Can the teacher open it?.”",
+      "caption": "Open Share on the original design before entering the teacher account. Choose Share and add your teacher’s school account. Verify the teacher can open the design."
     },
     {
       "src": "assets/steps/extra/circ-canva-original/07.webp",
@@ -133,8 +133,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/circ-logo/06.webp",
       "title": "RESET TOGETHER",
-      "alt": "A materials tray separates the labeled places for Tools, Paper, Colors. A labeled class folder holds a sheet. Its label reads “Class code and logo.”",
-      "caption": "Return reusable pieces and tools. Label the design and clear the table and floor."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Put the labeled logo in its class tray and return the tools. A materials tray separates the labeled places for Tools, Paper, Colors. A labeled class folder holds a sheet. Its label reads “Class code and logo.”",
+      "caption": "Put the labeled logo in its class tray and return the tools. Return reusable pieces and tools. Label the design and clear the table and floor."
     },
     {
       "src": "assets/steps/extra/circ-logo/07.webp",
@@ -339,8 +339,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-sort/07.webp",
       "title": "LEAVE THE NEXT STEP",
-      "alt": "A worksheet headed “Example inventory handoff” reads: Counted 4 flat card strips., Possible use: roof edges., Question: which edge is longest?. A sample prompt card reads: Next crew, Measure the longest roof edge..",
-      "caption": "Show a count, its unit and a reason for its proposed use. Leave one question and a concrete next action.",
+      "alt": "A labeled tray holds four rectangular strips numbered one through four. Point to the counted strips while explaining the proposed use. A worksheet headed “Example inventory handoff” reads: Counted 4 flat card strips., Possible use: roof edges., Question: which edge is longest?. A sample prompt card reads: Next crew, Measure the longest roof edge..",
+      "caption": "Point to the counted strips while explaining the proposed use. Show a count, its unit and a reason for its proposed use. Leave one question and a concrete next action.",
       "finished": {
         "src": "assets/steps/extra/replica-sort/finished.webp",
         "title": "Finished example",
@@ -353,8 +353,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-layout/01.webp",
       "title": "READ THE HANDOFF",
-      "alt": "A materials tray separates the labeled places for Table code, Counted, Next job. A worksheet headed “Example count check” reads: Tray says 4 card strips., Partner counts 4..",
-      "caption": "Read the previous crew’s labels and next step. Confirm one inventory count before using the pieces."
+      "alt": "A labeled tray holds four rectangular strips numbered one through four. Recount the four separate pieces before using the sample inventory. A materials tray separates the labeled places for Table code, Counted, Next job. A worksheet headed “Example count check” reads: Tray says 4 card strips., Partner counts 4..",
+      "caption": "Recount the four separate pieces before using the sample inventory. Read the previous crew’s labels and next step. Confirm one inventory count before using the pieces."
     },
     {
       "src": "assets/steps/extra/replica-layout/02.webp",
@@ -383,8 +383,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-layout/06.webp",
       "title": "SAVE THE PLAN",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Class and team plan.” A materials tray separates the labeled places for Loose parts, Plan, Ruler.",
-      "caption": "Label and store the top view. Store loose pieces separately, return supplies and clear your space."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Put the top view in the coded tray and the loose supplies away. A labeled class folder holds a sheet. Its label reads “Class and team plan.” A materials tray separates the labeled places for Loose parts, Plan, Ruler.",
+      "caption": "Put the top view in the coded tray and the loose supplies away. Label and store the top view. Store loose pieces separately, return supplies and clear your space."
     },
     {
       "src": "assets/steps/extra/replica-layout/07.webp",
@@ -433,8 +433,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-cardboard/06.webp",
       "title": "LABEL AND STORE",
-      "alt": "A materials tray separates the labeled places for Team code, Part, Next action. A materials tray separates the labeled places for Ruler, Pieces, Tools.",
-      "caption": "Label the tray with your class or team code and next action. Count tools back and clear scraps. Leave the saw and adult tools for the teacher."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Put the school part in its marked tray and return the tools. A materials tray separates the labeled places for Team code, Part, Next action. A materials tray separates the labeled places for Ruler, Pieces, Tools.",
+      "caption": "Put the school part in its marked tray and return the tools. Label the tray with your class or team code and next action. Count tools back and clear scraps. Leave the saw and adult tools for the teacher."
     },
     {
       "src": "assets/steps/extra/replica-cardboard/07.webp",
@@ -483,8 +483,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-resin/06.webp",
       "title": "SAVE THE DESIGN",
-      "alt": "A materials tray separates the labeled places for Ruler, Empty mold, Dry plan. A worksheet headed “Example storage label” reads: Class • group • tile code, Estimate: 8 mL, Store: dry-plan tray, Next: teacher checks dimensions.",
-      "caption": "Return rulers and empty molds. Leave chemical equipment for the teacher. Record estimated volume, tray and next action."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. The clean, empty mold returns to its tray beside the dry plan. A materials tray separates the labeled places for Ruler, Empty mold, Dry plan. A worksheet headed “Example storage label” reads: Class • group • tile code, Estimate: 8 mL, Store: dry-plan tray, Next: teacher checks dimensions.",
+      "caption": "The clean, empty mold returns to its tray beside the dry plan. Return rulers and empty molds. Leave chemical equipment for the teacher. Record estimated volume, tray and next action."
     },
     {
       "src": "assets/steps/extra/replica-resin/07.webp",
@@ -509,8 +509,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-service/02.webp",
       "title": "REMEMBER SEPTEMBER 11",
-      "alt": "A sample prompt card reads: September 11 remembrance, Listen to the teacher’s account.. Two partners talk across a table. A speech bubble reads “Listen or ask one question.”",
-      "caption": "Listen to the short factual explanation. Choose to listen or ask a question."
+      "alt": "A living tree illustration represents a care and recovery discussion. A living tree is one concrete example of recovery the class can discuss. A sample prompt card reads: September 11 remembrance, Listen to the teacher’s account.. Two partners talk across a table. A speech bubble reads “Listen or ask one question.”",
+      "caption": "A living tree is one concrete example of recovery the class can discuss. Listen to the short factual explanation. Choose to listen or ask a question."
     },
     {
       "src": "assets/steps/extra/replica-service/03.webp",
@@ -533,8 +533,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/replica-service/06.webp",
       "title": "PROTECT THE IDEAS",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Proposed features.” A materials tray separates the labeled places for Paper, Tools, Pieces.",
-      "caption": "Store your concept separately from the shared model. Protect the other teams’ work and return materials."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Store the removable concept on its own before returning tools. A labeled class folder holds a sheet. Its label reads “Proposed features.” A materials tray separates the labeled places for Paper, Tools, Pieces.",
+      "caption": "Store the removable concept on its own before returning tools. Store your concept separately from the shared model. Protect the other teams’ work and return materials."
     },
     {
       "src": "assets/steps/extra/replica-service/07.webp",
@@ -669,8 +669,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/build-new/09.webp",
       "title": "EXIT CHECK",
-      "alt": "A sample prompt card reads: Our mode, BUILD NEW. A worksheet headed “Example preservation note” reads: Keep the stable rock border., Leave the marked planting space..",
-      "caption": "Say which mode your team used. Record one part for the next class to preserve.",
+      "alt": "A terrarium base holds its existing fixed features and open space for the project. Point to the rock border that the next team should preserve. A sample prompt card reads: Our mode, BUILD NEW. A worksheet headed “Example preservation note” reads: Keep the stable rock border., Leave the marked planting space..",
+      "caption": "Point to the rock border that the next team should preserve. Say which mode your team used. Record one part for the next class to preserve.",
       "finished": {
         "src": "assets/steps/extra/build-new/finished.webp",
         "title": "Finished example",
@@ -725,8 +725,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/refresh-existing/08.webp",
       "title": "RESET MATERIALS",
-      "alt": "A materials tray separates the labeled places for Tools, Pieces, Tray. A labeled class folder holds a sheet. Its label reads “Separate removable part.”",
-      "caption": "Return every tool to its assigned place. Store the new part by itself."
+      "alt": "A coded tray holds the work beside a separate tray containing a ruler and pencil. Keep the removable bench in its own tray while the tools return. A materials tray separates the labeled places for Tools, Pieces, Tray. A labeled class folder holds a sheet. Its label reads “Separate removable part.”",
+      "caption": "Keep the removable bench in its own tray while the tools return. Return every tool to its assigned place. Store the new part by itself."
     },
     {
       "src": "assets/steps/extra/refresh-existing/09.webp",
@@ -757,8 +757,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/alternate-shared-build/03.webp",
       "title": "CHECK SAFETY",
-      "alt": "A materials tray separates the labeled places for Card, Tape, Ruler. A sample prompt card reads: Stop and tell the teacher, Hot, sharp or unsafe part?.",
-      "caption": "Use only the tools on the job card. Stop the task and tell the teacher immediately if something feels unsafe."
+      "alt": "Card, a roll of tape and a ruler lie together on the job tray. Match these three example tools and materials to the assigned card. A materials tray separates the labeled places for Card, Tape, Ruler. A sample prompt card reads: Stop and tell the teacher, Hot, sharp or unsafe part?.",
+      "caption": "Match these three example tools and materials to the assigned card. Use only the tools on the job card. Stop the task and tell the teacher immediately if something feels unsafe."
     },
     {
       "src": "assets/steps/extra/alternate-shared-build/04.webp",
@@ -787,8 +787,8 @@ export const annualExtraStepVisuals = {
     {
       "src": "assets/steps/extra/alternate-shared-build/08.webp",
       "title": "EXIT CHECK",
-      "alt": "A team card hangs from a colored lanyard. Name your assigned team job. A worksheet headed “Example test result” reads: Job: entrance sign, Test: sign stayed upright, Check: fits the shared entrance.",
-      "caption": "Name your assigned team job. Report one real test result.",
+      "alt": "A proposed removable Entrance sign has a direction arrow. Show which sign you tested and where it stood during the trial. A team card hangs from a colored lanyard. Name your assigned team job. A worksheet headed “Example test result” reads: Job: entrance sign, Test: sign stayed upright, Check: fits the shared entrance.",
+      "caption": "Show which sign you tested and where it stood during the trial. Name your assigned team job. Report one real test result.",
       "finished": {
         "src": "assets/steps/extra/alternate-shared-build/finished.webp",
         "title": "Finished example",

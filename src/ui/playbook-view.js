@@ -16,7 +16,7 @@ import {
   pathLabel
 } from "../model/playbooks.js";
 import { runnerStepIconFile } from "./step-icons.js";
-import { finishedVisualFor, stepVisualsFor } from "../model/step-visuals.js";
+import { browserPictureUrl, finishedVisualFor, stepVisualsFor } from "../model/step-visuals.js";
 
 export function buildLessonFigure(h, visual, finished = false) {
   if (!visual) return null;
@@ -24,12 +24,12 @@ export function buildLessonFigure(h, visual, finished = false) {
     className: "lesson-example-zoom",
     attributes: { type: "button", "aria-label": `Enlarge picture: ${visual.title}`, "aria-haspopup": "dialog" }
   }, [
-    h("img", { attributes: { src: visual.src, alt: visual.alt, loading: "lazy", decoding: "async" } }),
+    h("img", { attributes: { src: browserPictureUrl(visual), alt: visual.alt, loading: "lazy", decoding: "async" } }),
     h("span", { text: "Enlarge", attributes: { "aria-hidden": "true" } })
   ]);
   zoom.addEventListener("click", () => {
       const close = h("button", { text: "Close picture", attributes: { type: "button" } });
-      const picture = h("img", { attributes: { src: visual.src, alt: visual.alt } });
+      const picture = h("img", { attributes: { src: browserPictureUrl(visual), alt: visual.alt } });
       const fullSize = h("button", { text: "View at full size", attributes: { type: "button", "aria-pressed": "false" } });
       fullSize.addEventListener("click", () => {
         const natural = picture.classList.toggle("natural-size");

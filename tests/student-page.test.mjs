@@ -9,7 +9,7 @@ import { studentRedirectTarget } from "../src/app.js";
 import { buildTeacherHome, buildTeacherAgenda } from "../src/ui/teacher-home.js";
 import { PLAYBOOKS, SUPPLEMENTAL_LESSONS, listMeetings, resolveClassLesson, resolveMeeting, resolveSupplementalLesson } from "../src/model/playbooks.js";
 import { buildLessonCard } from "../src/ui/playbook-view.js";
-import { finishedVisualFor, stepVisualsFor } from "../src/model/step-visuals.js";
+import { browserPictureUrl, finishedVisualFor, stepVisualsFor } from "../src/model/step-visuals.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -55,14 +55,14 @@ test("every teacher lesson has the exact student directions in order, with visib
     const teacher = buildLessonCard(item, { audience: "teacher", documentRef });
     const directions = node => findAll(node, child => child.className === "pb-step-directions").map(step => step.children.map(textOf));
     assert.deepEqual(directions(teacher), directions(student), ref);
-    const visualPaths = stepVisualsFor(item.lesson).map(visual => visual.src);
+    const visualPaths = stepVisualsFor(item.lesson).map(browserPictureUrl);
     assert.equal(visualPaths.length, item.lesson.steps.length, ref);
     for (const rendered of [student, teacher]) {
       const picturedSteps = findAll(rendered, node => node.getAttribute("aria-label") === "Step example");
       const picturedFinish = findAll(rendered, node => node.getAttribute("aria-label") === "Finished example");
       const src = figure => findAll(figure, node => node.tagName === "img")[0].getAttribute("src");
       assert.deepEqual(picturedSteps.map(src), visualPaths, ref);
-      assert.deepEqual(picturedFinish.map(src), [finishedVisualFor(item.lesson).src], ref);
+      assert.deepEqual(picturedFinish.map(src), [browserPictureUrl(finishedVisualFor(item.lesson))], ref);
     }
     const teacherActions = findAll(teacher, node => node.className === "pb-teacher-step");
     assert.ok(teacherActions.every(node => node.tagName === "section"), `${ref}: teacher actions are visible without opening another control`);

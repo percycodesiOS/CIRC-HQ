@@ -3,6 +3,7 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
+from classroom_picture_pages import guide_for, prompt_example, visual
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'guides'
@@ -61,6 +62,7 @@ def build_basket_card():
     text(c, 'Carry a tape roll across the table without dropping it.', 140, 241)
     text(c, 'Sign stand', 42, 222, bold=True)
     text(c, 'Hold a cardboard direction sign upright, hands-free.', 140, 222)
+    prompt_example(c,visual('classroom:basket-build',6),401,301,171,85)
 
     c.setFillColor(HexColor('#eaf3f5'))
     c.roundRect(42, 121, 528, 77, 6, fill=1, stroke=0)
@@ -69,7 +71,8 @@ def build_basket_card():
          55, 155, width=495, size=11, leading=15)
     text(c, 'At your demo', 42, 91, size=13, bold=True)
     text(c, '"It helps ___ do ___. Watch it work. After testing, we changed ___."', 42, 70)
-    footer(c, 'CIRC HQ  |  Grade 6 team challenge')
+    footer(c, 'Turn the page for pictures of each build step and one finished example.')
+    guide_for(c, 'classroom:basket-build', 'Basket Build | Study each step')
     c.save()
     return path
 
@@ -78,6 +81,7 @@ def build():
     c = canvas.Canvas(str(OUT/'CIRC-Tank-First-Idea.pdf'), pagesize=(612,792), invariant=1)
     c.setTitle('CIRC Tank - One sketch and a 30-second pitch')
     header(c, 6, 'CIRC Tank: your first idea', 'Today: brainstorm, make ONE labeled sketch, and pitch to Mr. Macek.')
+    prompt_example(c,visual('classroom:tank-kickoff',7),432,718,139,67)
     text(c, '1  WHO NEEDS HELP, AND WHAT IS THE PROBLEM?', 42, 613, bold=True)
     text(c, 'I want to help __________________ when _________________________.', 42, 589)
     text(c, '2  DRAW ONE IDEA. LABEL THE PARTS THAT HELP.', 42, 550, bold=True)
@@ -86,11 +90,14 @@ def build():
     for y, value in [(208,'My idea helps ______________________________________________.'),(179,'The problem is _____________________________________________.'),(150,'My idea works by ___________________________________________.'),(121,'__________________________________________________________.')]: text(c,value,42,y)
     text(c, 'Check: one labeled sketch + pitch to Mr. Macek before you leave.',42,83,bold=True)
     footer(c, 'No essay, second sketch, survey or finished build is due in this opening lesson.')
+    text(c,'Picture guide on the next page',42,16,size=9)
+    guide_for(c,'classroom:tank-kickoff','Your first idea | Sketch and pitch',[3,4,5,7])
     c.save()
 
     c = canvas.Canvas(str(OUT/'CIRC-Quick-Draw-Observations.pdf'), pagesize=(612,792), invariant=1)
     c.setTitle('CIRC Quick Draw - Notice a detail')
     header(c, 5, 'Quick Draw: notice a detail', 'Investigate the guesses. Specific observations matter more than a score.')
+    prompt_example(c,visual('classroom:quick-draw',7),432,718,139,67)
     text(c, 'ONE DRAWING IT RECOGNIZED',42,610,bold=True)
     text(c, 'Object: __________________  A detail that helped: _________________',42,583)
     line(c,557)
@@ -104,6 +111,8 @@ def build():
     text(c, 'NO WEBSITE? USE PAPER.',42,151,bold=True)
     text(c, 'Take turns drawing a simple object while a partner guesses. Add one detail and try again. Explain what changed. These are human guesses, not AI results.',42,130,size=10,leading=15)
     footer(c, 'Draw objects only. Leave out names and personal information. Written response only if assigned.')
+    text(c,'Picture guide on the next page',42,16,size=9)
+    guide_for(c,'classroom:quick-draw','Quick Draw | Watch, try and compare')
     c.save()
     return [OUT/'CIRC-Tank-First-Idea.pdf', OUT/'CIRC-Quick-Draw-Observations.pdf', build_basket_card()]
 

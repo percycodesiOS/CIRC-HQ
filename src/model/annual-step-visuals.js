@@ -76,14 +76,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-welcome/05.webp",
-      "alt": "Six folded card tents and four flat deck cards form a three-level tower with a wide base. A worksheet headed “Example improvement” reads: First test: bottom slid outward., Narrowed the tent spacing., Retested once..",
-      "caption": "Make a tower using ten cards and test it. Change one feature and retest.",
+      "alt": "Six folded card tents and four flat deck cards form a three-level tower with a wide base. A model tower with a loose bottom row leans; the same cards on a better-spaced footing stand vertically for the repeated test. A worksheet headed “Example improvement” reads: First test: bottom slid outward., Narrowed the tent spacing., Retested once..",
+      "caption": "Make a tower using ten cards and test it. Test the ten-card tower, change the base spacing and retest. Change one feature and retest.",
       "title": "Quick build"
     },
     {
       "src": "assets/steps/annual/year-b-welcome/06.webp",
-      "alt": "A materials tray separates the labeled places for Cards, Tools, Tray. A labeled class folder holds a sheet. Its label reads “Class tray.”",
-      "caption": "Return reusable pieces and tools. Store unfinished work and clear the table and floor.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Class tray.”",
+      "caption": "The card build goes in the class tray. Return tools and clear loose scraps. Store unfinished work and clear the table and floor.",
       "title": "Reset together"
     },
     {
@@ -108,8 +108,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-setup-devices/02.webp",
-      "alt": "A simplified laptop screen shows Power and battery, Right-click battery icon, Open Power and battery settings. A simplified laptop screen shows Power mode, On battery: Best performance, Plugged in: Best performance.",
-      "caption": "Open the settings from the battery icon. Set both modes and keep the window open.",
+      "alt": "A simplified laptop screen shows Power and battery, Right-click battery icon, Open Power and battery settings. A sample power and battery settings panel has two labeled selectors, on battery and plugged in, with Best performance shown in each.",
+      "caption": "Open the settings from the battery icon. Set both selectors to Best performance on the classroom laptop.",
       "title": "Best performance"
     },
     {
@@ -132,8 +132,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-setup-devices/06.webp",
-      "alt": "Night light is switched on. The strength slider is at 25 percent. A simplified laptop screen shows Power mode, On battery: Best performance, Plugged in: Best performance. A blue OneDrive cloud marks signed in; a grey cloud with a diagonal line marks sign-in needed.",
-      "caption": "Check your partner’s Night light at 25 percent. Check both power modes. Confirm the blue cloud before any optional class printer step.",
+      "alt": "Night light is switched on. The strength slider is at 25 percent. A sample power and battery settings panel has two labeled selectors, on battery and plugged in, with Best performance shown in each. A blue OneDrive cloud marks signed in; a grey cloud with a diagonal line marks sign-in needed.",
+      "caption": "Check your partner’s Night light at 25 percent. Check both selectors, then verify the blue cloud with your partner. Confirm the blue cloud before any optional class printer step.",
       "title": "Check each other"
     },
     {
@@ -182,8 +182,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-library-launch/06.webp",
-      "alt": "A row of books has spine labels from 550 to 555. A top-view classroom map marks the board, student tables, tools, class tray and door.",
-      "caption": "Return books you are not keeping. Leave the seating area ready.",
+      "alt": "A row of books has spine labels from 550 to 555. A hand returns the book to the marked return area, and a chair slides under the table with its back clear of the aisle.",
+      "caption": "Return books you are not keeping. Return books you are not keeping. Push the chair in so the aisle is clear.",
       "title": "Reset together"
     },
     {
@@ -270,14 +270,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-factcard-design/04.webp",
-      "alt": "A blue and white Moon card shows an illustrated cratered Moon, three checked facts, and the source NASA Science, Moon Facts. A worksheet headed “Partner check example” reads: Could read the facts., Source was too small., Increased source type size..",
-      "caption": "Ask a partner to read the card from one step back. Fix one problem the reader noticed.",
+      "alt": "A blue and white Moon card shows an illustrated cratered Moon, three checked facts, and the source NASA Science, Moon Facts. Two tablet-sized samples show the same fact card from across a desk; the revised card has a larger source line and stronger contrast. A worksheet headed “Partner check example” reads: Could read the facts., Source was too small., Increased source type size..",
+      "caption": "Ask a partner to read the card from one step back. Compare the cards at a distance. Revise one hard-to-read part. Fix one problem the reader noticed.",
       "title": "Partner check"
     },
     {
       "src": "assets/steps/annual/year-b-factcard-design/05.webp",
-      "alt": "A simplified laptop screen shows Canva Share, Add CIRC teacher, Choose school account, Send. Two partners talk across a table. A speech bubble reads “The teacher can open it.”",
-      "caption": "Share with your CIRC teacher’s school account. Verify that the teacher can access the design.",
+      "alt": "A practice teacher-sharing panel shows the named project, a school-account recipient and a check on the teacher’s opened copy. Two partners talk across a table. A speech bubble reads “The teacher can open it.”",
+      "caption": "Add your teacher in Share and verify the school account can open your card. Verify that the teacher can access the design.",
       "title": "Share with teacher"
     },
     {
@@ -382,8 +382,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-meter-voltage/06.webp",
-      "alt": "The meter face shows a selector at OFF and separate sockets marked COM and V/ohms. A materials tray separates the labeled places for Meter, Leads, Holder.",
-      "caption": "Lift both tips and turn the selector off. Return the cell holder and equipment.",
+      "alt": "A switched-off meter sits beside a cell marked 1.5 V, minus at the flat end and plus at the raised end. The meter face shows a selector at OFF and separate sockets marked COM and V/ohms. A materials tray separates the labeled places for Meter, Leads, Holder.",
+      "caption": "Lift the probes clear of both terminals and turn the meter off. Lift both tips and turn the selector off. Return the cell holder and equipment.",
       "title": "Return the meter"
     },
     {
@@ -432,8 +432,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-meter-path/06.webp",
-      "alt": "The meter face shows a selector at OFF and separate sockets marked COM and V/ohms. A materials tray separates the labeled places for Leads, Clips, Resistor.",
-      "caption": "Remove the tips and switch the meter off. Return loose parts to their places.",
+      "alt": "The meter face shows a selector at OFF and separate sockets marked COM and V/ohms. A meter selector is marked OFF. Its separated probes lie in the tray beside a loose clip and loose resistor. A materials tray separates the labeled places for Leads, Clips, Resistor.",
+      "caption": "Remove the tips and switch the meter off. With the meter off, lift the tips clear and return the loose parts. Return loose parts to their places.",
       "title": "Return loose parts"
     },
     {
@@ -452,8 +452,8 @@ export const annualStepVisuals = {
   "year:b-code-sequence": [
     {
       "src": "assets/steps/annual/year-b-code-sequence/01.webp",
-      "alt": "A simplified laptop screen shows Class link, MakeCode for micro:bit, New Project. A five-by-five LED display lights up a heart.",
-      "caption": "Open the teacher’s MakeCode link. Find the 5 × 5 light display in the simulator.",
+      "alt": "A simplified laptop screen shows Class link, MakeCode for micro:bit, New Project. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart.",
+      "caption": "Open the teacher’s MakeCode link. Locate the example program beside the simulator. Find the 5 × 5 light display in the simulator.",
       "title": "Open MakeCode"
     },
     {
@@ -464,20 +464,20 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-code-sequence/03.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: on start, show leds: heart, show leds: smile. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
-      "caption": "Watch blocks snap below one another. Watch the first image. Watch the second image.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
+      "caption": "Follow the real blocks. The heart block runs before the smile. Watch the first image. Watch the second image.",
       "title": "Watch the blocks"
     },
     {
       "src": "assets/steps/annual/year-b-code-sequence/04.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: on start, show leds: heart, show leds: smile. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
-      "caption": "Arrange two show leds blocks under on start. Draw the first pattern. Run the second pattern after the first.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
+      "caption": "Place the two show leds blocks in this order. Draw the first pattern. Run the second pattern after the first.",
       "title": "Draw with code"
     },
     {
       "src": "assets/steps/annual/year-b-code-sequence/05.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: on start, show leds: smile, show leds: heart. A five-by-five LED display lights up a smile. A five-by-five LED display lights up a heart.",
-      "caption": "Swap the two picture blocks. Observe which pattern now appears first. Check the new ending.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a smile. A five-by-five LED display lights up a heart.",
+      "caption": "Move the smile block before the heart, then run again. Observe which pattern now appears first. Check the new ending.",
       "title": "Check the order"
     },
     {
@@ -493,8 +493,8 @@ export const annualStepVisuals = {
       "title": "Show your result",
       "finished": {
         "src": "assets/steps/annual/year-b-code-sequence/finished.webp",
-        "alt": "Connected programming blocks in top-to-bottom order read: on start, show leds: heart, show leds: smile. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
-        "caption": "Show the saved example sequence. First planned picture. Second planned picture.",
+        "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
+        "caption": "Worked two-picture program from the official renderer. First planned picture. Second planned picture.",
         "title": "Finished example"
       }
     }
@@ -502,8 +502,8 @@ export const annualStepVisuals = {
   "year:b-code-loops": [
     {
       "src": "assets/steps/annual/year-b-code-loops/01.webp",
-      "alt": "A simplified laptop screen shows MakeCode, New Project, Micro:bit simulator. A five-by-five LED display lights up a dot at the left.",
-      "caption": "Open the MakeCode link. Locate the display to watch your loop.",
+      "alt": "A simplified laptop screen shows MakeCode, New Project, Micro:bit simulator. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left.",
+      "caption": "Open the MakeCode link. Locate the example program beside the simulator. Locate the display to watch your loop.",
       "title": "Open MakeCode"
     },
     {
@@ -514,20 +514,20 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/03.webp",
-      "alt": "A forever container holds left, center and right dot frames. Each frame is followed by a 200-millisecond pause and an arrow loops back to the beginning. A five-by-five LED display lights up a centered dot.",
-      "caption": "Trace all three frames and pauses inside forever. Watch the frames and notice the loop returning to the beginning.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a centered dot.",
+      "caption": "Read down the three pieces of one forever loop. Each frame has a pause. Watch the frames and notice the loop returning to the beginning.",
       "title": "Watch a loop"
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/04.webp",
-      "alt": "A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a centered dot. A five-by-five LED display lights up a dot at the right.",
-      "caption": "Draw frame one at the left. Draw frame two in the center. Draw frame three at the right, pausing between frames inside forever.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a centered dot. A five-by-five LED display lights up a dot at the right.",
+      "caption": "Put all three light patterns and their pauses inside the same forever loop. Draw frame one at the left. Draw frame two in the center. Draw frame three at the right, pausing between frames inside forever.",
       "title": "Make it move"
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/05.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: forever, show leds: left dot, pause 200 ms, show leds: center dot. Two partners talk across a table. A speech bubble reads “I can see each frame now.”",
-      "caption": "Add a missing pause or fix an incorrect frame. Run it again and show the animation to a partner.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a centered dot. Two partners talk across a table. A speech bubble reads “I can see each frame now.”",
+      "caption": "Compare the positions and pauses to find one missing or incorrect step. Run again and check the center frame. Run it again and show the animation to a partner.",
       "title": "Debug"
     },
     {
@@ -543,8 +543,8 @@ export const annualStepVisuals = {
       "title": "Tell what repeats",
       "finished": {
         "src": "assets/steps/annual/year-b-code-loops/finished.webp",
-        "alt": "A forever container holds left, center and right dot frames. Each frame is followed by a 200-millisecond pause and an arrow loops back to the beginning. A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a dot at the right.",
-        "caption": "Show the full repeating program with its pauses. First position in the example loop. Final position before the display cycles back.",
+        "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a dot at the right.",
+        "caption": "Actual example loop with three distinct frames and 200 ms pauses. First position in the example loop. Final position before the display cycles back.",
         "title": "Finished example"
       }
     }
@@ -552,8 +552,8 @@ export const annualStepVisuals = {
   "year:b-code-conditions": [
     {
       "src": "assets/steps/annual/year-b-code-conditions/01.webp",
-      "alt": "A simplified laptop screen shows MakeCode, New Project, Simulator buttons A and B. A five-by-five LED display lights up a heart. Button A is highlighted.",
-      "caption": "Open the MakeCode link. Find both input buttons beside the LED display.",
+      "alt": "A simplified laptop screen shows MakeCode, New Project, Simulator buttons A and B. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. Button A is highlighted.",
+      "caption": "Open the MakeCode link. Locate the example program beside the simulator. Find both input buttons beside the LED display.",
       "title": "Open MakeCode"
     },
     {
@@ -564,14 +564,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-code-conditions/03.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: on button A pressed, show leds: heart. A five-by-five LED display lights up a heart. Button A is highlighted.",
-      "caption": "Watch the button A event display a heart. Press A and check the simulator.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. Button A is highlighted.",
+      "caption": "Button A runs the actual heart block. Press A and check the simulator.",
       "title": "Watch a button"
     },
     {
       "src": "assets/steps/annual/year-b-code-conditions/04.webp",
-      "alt": "Connected programming blocks in top-to-bottom order read: on button A pressed, show leds: heart. Connected programming blocks in top-to-bottom order read: on button B pressed, show leds: smile. A five-by-five LED display lights up a smile. Button B is highlighted.",
-      "caption": "Program the A event. Program the B event with a different picture. Test both buttons independently.",
+      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. Button A is highlighted. A five-by-five LED display lights up a smile. Button B is highlighted.",
+      "caption": "Use the A event for the heart. Use the B event for the smile. Test A in the simulator. Test both buttons independently.",
       "title": "Make it react"
     },
     {
@@ -593,8 +593,8 @@ export const annualStepVisuals = {
       "title": "Show your result",
       "finished": {
         "src": "assets/steps/annual/year-b-code-conditions/finished.webp",
-        "alt": "Connected programming blocks in top-to-bottom order read: on button A pressed, show leds: heart. Connected programming blocks in top-to-bottom order read: on button B pressed, show leds: smile. A five-by-five LED display lights up a smile. Button B is highlighted.",
-        "caption": "Show the A event and its image. Show the different B event and image. Run both events in the simulator.",
+        "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. Button A is highlighted. A five-by-five LED display lights up a smile. Button B is highlighted.",
+        "caption": "A shows the heart. B shows the smile. Check button A. Run both events in the simulator.",
         "title": "Finished example"
       }
     }
@@ -608,14 +608,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/classroom-quick-draw/02.webp",
-      "alt": "One circle appears on the white drawing pad. Two partners talk across a table. A speech bubble reads “Maybe the second wheel will help.”",
-      "caption": "Watch the teacher draw a wheel and predict a next detail. Check if the next line changes the guess.",
+      "alt": "One circle appears on the white drawing pad. A line drawing of a bicycle shows two wheels joined by a triangular frame, with a seat and handlebars. Two partners talk across a table. A speech bubble reads “Maybe the second wheel will help.”",
+      "caption": "Watch the teacher draw a wheel and predict a next detail. A second wheel and frame are possible details to predict. Check if the next line changes the guess.",
       "title": "Watch and predict"
     },
     {
       "src": "assets/steps/annual/classroom-quick-draw/03.webp",
-      "alt": "A simplified laptop screen shows Quick, Draw!, Let’s Draw!, Read the prompted object. A line drawing of a bicycle shows two wheels joined by a triangular frame, with a seat and handlebars.",
-      "caption": "Begin the round on the class device. Sketch the prompted object and watch the guesses before time ends.",
+      "alt": "An actual Google Quick, Draw! screen shows the yellow start button or the timed object prompt. An actual Google Quick, Draw! screen shows the yellow start button or the timed object prompt. A sample drawing for the displayed steak prompt uses a rough rounded outline and two curved streaks for marbling.",
+      "caption": "Choose Let’s Draw! on the real website. Read your own timed prompt. It changes each round. Draw the prompted object and listen for changing guesses as you add details.",
       "title": "Try a round"
     },
     {
@@ -646,8 +646,8 @@ export const annualStepVisuals = {
   "classroom:basket-build": [
     {
       "src": "assets/steps/annual/classroom-basket-build/01.webp",
-      "alt": "A felt sling supports a tape roll in its center, between two handles. Two partners talk across a table. A speech bubble reads “We can help carry a tape roll.”",
-      "caption": "Look for a useful job for materials in your basket. Ask everyone for an idea and choose one job.",
+      "alt": "A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. Two partners talk across a table. A speech bubble reads “We can help carry a tape roll.”",
+      "caption": "One possible useful job is to carry a tape roll. Ask everyone for an idea and choose one job.",
       "title": "Choose one useful job"
     },
     {
@@ -658,25 +658,25 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/classroom-basket-build/03.webp",
-      "alt": "A felt sling supports a tape roll in its center, between two handles. Two partners talk across a table. A speech bubble reads “Switch maker and tester roles.”",
-      "caption": "Fit the felt and try the taped joint first. Rotate jobs and use the open glue station only as directed.",
+      "alt": "A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages.",
+      "caption": "Set one chopstick along each opposite edge of the felt. Fold the felt around a stick. Tape and check the joint. Switch builder and tester, then lift a tape roll by both handles.",
       "title": "Build it together"
     },
     {
       "src": "assets/steps/annual/classroom-basket-build/04.webp",
-      "alt": "A felt sling supports a tape roll in its center, between two handles. A worksheet headed “Example change” reads: First test: one handle slipped., Retaped the same handle., Retest: the roll stayed in..",
-      "caption": "Let a neighbor carry the roll. Change one weak joint and repeat the test.",
+      "alt": "A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. A numbered sample drawing shows a first weak tape overlap and a second complete wrap around the felt and handle, then the same tape roll lifted for comparison. A worksheet headed “Example change” reads: First test: one handle slipped., Retaped the same handle., Retest: the roll stayed in..",
+      "caption": "Give the sling to another team to carry the same roll. If a handle slips, retape that joint and repeat the same test. Change one weak joint and repeat the test.",
       "title": "Swap, test and improve"
     },
     {
       "src": "assets/steps/annual/classroom-basket-build/05.webp",
-      "alt": "A felt sling supports a tape roll in its center, between two handles. A materials tray separates the labeled places for Tools, Scraps, Build.",
-      "caption": "Demonstrate the job in thirty seconds and name a teammate’s contribution. File the build and return tools and scraps as directed.",
+      "alt": "A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. A materials tray separates the labeled places for Tools, Scraps, Build.",
+      "caption": "Demonstrate how the loaded sling stays together. File the build and return tools and scraps as directed.",
       "title": "Show it and reset",
       "finished": {
         "src": "assets/steps/annual/classroom-basket-build/finished.webp",
-        "alt": "A felt sling supports a tape roll in its center, between two handles. A worksheet headed “Example demo” reads: Help: carry a tape roll, Test: lift by the handles, Change: reinforce one handle.",
-        "caption": "Show a working build doing its chosen job. Explain the test and each teammate’s contribution.",
+        "alt": "A grade-school example photograph shows the same felt sling, parallel wooden handles and tape roll at three assembly stages. A worksheet headed “Example demo” reads: Help: carry a tape roll, Test: lift by the handles, Change: reinforce one handle.",
+        "caption": "Finished example: both sticks lift the tape roll in the felt. Explain the test and each teammate’s contribution.",
         "title": "Finished example"
       }
     }
@@ -720,8 +720,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-studio-retest/07.webp",
-      "alt": "A materials tray separates the labeled places for Tools, Scraps, Pieces. A labeled class folder holds a sheet. Its label reads “Class model tray.”",
-      "caption": "Return reusable materials. File the unfinished model and clear the table and floor.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Class model tray.”",
+      "caption": "File the marked work. Return the tools and remove loose scraps. File the unfinished model and clear the table and floor.",
       "title": "Reset together"
     },
     {
@@ -764,8 +764,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-innovation-share/05.webp",
-      "alt": "Two partners talk across a table. A speech bubble reads “Your label showed a fair test.” A model and evidence sheet stand on a display table, with labels for problem, process, evidence and next step.",
-      "caption": "Visit a first exhibit and give a specific kind comment. Visit a second exhibit and look for its evidence.",
+      "alt": "Two sample posters stand at opposite ends of the gallery. One carries a specific note about the evidence on that project. Two partners talk across a table. A speech bubble reads “Your label showed a fair test.”",
+      "caption": "Visit two actual exhibits in the example, then leave one specific comment. Visit a first exhibit and give a specific kind comment.",
       "title": "Gallery walk"
     },
     {
@@ -814,14 +814,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/05.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Class art tray.” An open illustrated book is marked “Library, Checkout.”",
-      "caption": "Cap the markers and store the artwork. Follow the checkout routine and read quietly with your book.",
+      "alt": "A capped marker and a student-coded drawing rest in the tray beside a book being scanned and a quiet reader. An open illustrated book is marked “Library, Checkout.”",
+      "caption": "Cap and store the markers. Follow the school checkout routine and read your book. Follow the checkout routine and read quietly with your book.",
       "title": "Choose your book"
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/06.webp",
-      "alt": "A materials tray separates the labeled places for Markers, Paper, Tools. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
-      "caption": "Return reusable materials. Label and store the artwork and clear the table and floor.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
+      "caption": "File the marked work. Return the tools and remove loose scraps. Label and store the artwork and clear the table and floor.",
       "title": "Reset together"
     },
     {
@@ -852,20 +852,20 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-canva-template/03.webp",
-      "alt": "A simplified laptop screen shows Canva logo template, Change colors, Change icon and font, Add a short slogan. The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible.",
-      "caption": "Customize the colors, icon and font of the template. Pair the logo with a slogan of six words or fewer.",
+      "alt": "A simplified laptop screen shows Canva logo template, Change colors, Change icon and font, Add a short slogan. A before card with a leaf icon and slender lettering sits beside a recolored, bolder mountain logo and four-word slogan.",
+      "caption": "Customize the colors, icon and font of the template. Compare the changed icon, colors, font and short slogan with the starting template.",
       "title": "Make your logo"
     },
     {
       "src": "assets/steps/annual/year-circ-canva-template/04.webp",
-      "alt": "The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible. A sample prompt card reads: One small-size fix, Enlarge the mountain shape., Keep the simple background..",
-      "caption": "Reduce the design to stamp size. Repair one detail that loses clarity.",
+      "alt": "The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible. A blue and green mountain mark and a four-word slogan appear on a sample logo. A sample prompt card reads: One small-size fix, Enlarge the mountain shape., Keep the simple background..",
+      "caption": "Reduce the design to stamp size. Check the finished logo and its slogan before testing at stamp size. Repair one detail that loses clarity.",
       "title": "Small size check"
     },
     {
       "src": "assets/steps/annual/year-circ-canva-template/05.webp",
-      "alt": "A simplified laptop screen shows Canva Share, Add your CIRC teacher, Choose the school account, Send. Two partners talk across a table. A speech bubble reads “Teacher opens the design.”",
-      "caption": "Share with the CIRC teacher’s school account. Check the teacher can open the design.",
+      "alt": "A practice teacher-sharing panel shows the named project, a school-account recipient and a check on the teacher’s opened copy. Two partners talk across a table. A speech bubble reads “Teacher opens the design.”",
+      "caption": "Share with the teacher’s school account and check that it opens. Check the teacher can open the design.",
       "title": "Share with teacher"
     },
     {
@@ -920,8 +920,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-logo-jingle/06.webp",
-      "alt": "A simplified laptop screen shows Canva Share, Select CIRC teacher, School account, Send. A labeled class folder holds a sheet. Its label reads “Logo, slogan and sound plan.”",
-      "caption": "Share the design with your teacher’s school account. Keep the logo, slogan, sound plan and available audio together.",
+      "alt": "A practice teacher-sharing panel shows the named project, a school-account recipient and a check on the teacher’s opened copy. A sound timeline under “Build bright. Think big.” shows a varying audio waveform. 12 seconds. A labeled class folder holds a sheet. Its label reads “Logo, slogan and sound plan.”",
+      "caption": "Share the design with the teacher’s school account. Keep the logo, exact slogan and available sound together. Keep the logo, slogan, sound plan and available audio together.",
       "title": "Share with teacher"
     },
     {
@@ -952,32 +952,32 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-packaging/03.webp",
-      "alt": "A loose model ball has space to shift inside a hinged box; an arrow marks its movement. An opened box reveals a reusable ball supported by padding on either side.",
-      "caption": "Watch the product shift inside a loose package. Compare its motion with a padded opening during the teacher-approved handling test.",
+      "alt": "A loose model ball has space to shift inside a hinged box; an arrow marks its movement. A finger tilts a loose package and the ball moves toward the far wall. In the repeated test two pads hold the same ball and the lid opens without ripping. An opened box reveals a reusable ball supported by padding on either side.",
+      "caption": "Watch the product shift inside a loose package. Watch the same gentle tilt. Identify what lets the model move or stay put. Compare its motion with a padded opening during the teacher-approved handling test.",
       "title": "Watch and try"
     },
     {
       "src": "assets/steps/annual/year-circ-packaging/04.webp",
-      "alt": "A loose model ball has space to shift inside a hinged box; an arrow marks its movement. An opened box reveals a reusable ball supported by padding on either side.",
-      "caption": "Sketch an opening around the reusable model product. Build the opening and support within the posted material limit.",
+      "alt": "A dimensioned flat package net shows the open lid, the fold line and an unglued tuck tab. The same tab slides into the finished box and lifts to reopen. An opened box reveals a reusable ball supported by padding on either side.",
+      "caption": "Sketch the box and its opening. Leave the tuck tab free. Build the opening and support within the posted material limit.",
       "title": "Make it work"
     },
     {
       "src": "assets/steps/annual/year-circ-packaging/05.webp",
-      "alt": "A loose model ball has space to shift inside a hinged box; an arrow marks its movement. An opened box reveals a reusable ball supported by padding on either side. A worksheet headed “Example handling record” reads: Before: model shifted, After: stayed inside padding, Opening remained usable.",
-      "caption": "Repeat the same gentle test and note movement and damage. Improve one weak spot and repeat without adding unnecessary material. Compare movement, damage and ease of opening.",
+      "alt": "A finger tilts a loose package and the ball moves toward the far wall. In the repeated test two pads hold the same ball and the lid opens without ripping. A dimensioned flat package net shows the open lid, the fold line and an unglued tuck tab. The same tab slides into the finished box and lifts to reopen. A worksheet headed “Example handling record” reads: Before: model shifted, After: stayed inside padding, Opening remained usable.",
+      "caption": "Repeat the gentle handling test with the revised padding. Check that the lid can open again without damage. Compare movement, damage and ease of opening.",
       "title": "Check one thing"
     },
     {
       "src": "assets/steps/annual/year-circ-packaging/06.webp",
-      "alt": "A materials tray separates the labeled places for Pieces, Model, Tools. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
-      "caption": "Return reusable materials. Label the package and clear the table and floor.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
+      "caption": "File the marked work. Return the tools and remove loose scraps. Label the package and clear the table and floor.",
       "title": "Reset together"
     },
     {
       "src": "assets/steps/annual/year-circ-packaging/07.webp",
-      "alt": "An opened box reveals a reusable ball supported by padding on either side. A worksheet headed “Example change” reads: Moved the loose insert inward., The model shifted less..",
-      "caption": "Open the package and show its support. Explain one improvement using your observation.",
+      "alt": "A finger tilts a loose package and the ball moves toward the far wall. In the repeated test two pads hold the same ball and the lid opens without ripping. A dimensioned flat package net shows the open lid, the fold line and an unglued tuck tab. The same tab slides into the finished box and lifts to reopen. A worksheet headed “Example change” reads: Moved the loose insert inward., The model shifted less..",
+      "caption": "Point to the padding that protects the model when tilted. Lift out the tuck tab to show how the package opens. Explain one improvement using your observation.",
       "title": "Show your result",
       "finished": {
         "src": "assets/steps/annual/year-circ-packaging/finished.webp",
@@ -1020,8 +1020,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-catch-up/06.webp",
-      "alt": "A materials tray separates the labeled places for Tools, Pieces, Tray. A labeled class folder holds a sheet. Its label reads “Finished work.”",
-      "caption": "Return tools and materials. File the finished piece and clear your table.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Finished work.”",
+      "caption": "File the marked work. Return the tools and remove loose scraps. File the finished piece and clear your table.",
       "title": "Reset together"
     },
     {
@@ -1052,8 +1052,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-resin-plan/03.webp",
-      "alt": "The dry mold has a rectangular hollow inside its top face. Dimension lines label a practice rectangular model 4 cm long, 2 cm wide and 1 cm deep.",
-      "caption": "Observe the dry mold or measured drawing. Compare a cardboard model with the teacher-cleared cured sample or picture.",
+      "alt": "The dry mold has a rectangular hollow inside its top face. Dimension lines label a practice rectangular model 4 cm long, 2 cm wide and 1 cm deep. A dry empty cavity sits beside two solid finished samples made to the same outline, a folded cardboard model and a teacher-cleared cured sample.",
+      "caption": "Observe the dry mold or measured drawing. Compare a cardboard model with the teacher-cleared cured sample or picture. Compare a cardboard sample with an already-cured teacher-cleared specimen.",
       "title": "Watch and try"
     },
     {
@@ -1064,14 +1064,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-resin-plan/05.webp",
-      "alt": "The dry mold has a rectangular hollow inside its top face. A worksheet headed “Example material choice” reads: Cardboard: easy to revise, Cured casting: durable, Chosen for test: cardboard.",
-      "caption": "Compare the two material choices against the teacher’s size limit. Give a reason for each and improve the size or shape.",
+      "alt": "A dry empty cavity sits beside two solid finished samples made to the same outline, a folded cardboard model and a teacher-cleared cured sample. A worksheet headed “Example material choice” reads: Cardboard: easy to revise, Cured casting: durable, Chosen for test: cardboard.",
+      "caption": "Compare the two finished model materials and the dry cavity. Give a reason for each and improve the size or shape.",
       "title": "Check one thing"
     },
     {
       "src": "assets/steps/annual/year-circ-resin-plan/06.webp",
-      "alt": "A materials tray separates the labeled places for Model, Ruler, Tools. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
-      "caption": "Return the dry models, rulers and reusable tools. Label the plan and clear the table and floor.",
+      "alt": "Three physical things from the lesson occupy the class work tray; the labeled scrap bin, returned scissors and cleared work surface sit beside it. A labeled class folder holds a sheet. Its label reads “Class storage code.”",
+      "caption": "File the marked work. Return the tools and remove loose scraps. Label the plan and clear the table and floor.",
       "title": "Reset together"
     },
     {
@@ -1102,8 +1102,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-makey-circuit-build/03.webp",
-      "alt": "The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. The tool lifts a large yellow token through the opening without touching the foil.",
-      "caption": "Attach foil around the adult-prepared opening. Place the large token inside and position the blunt tool.",
+      "alt": "A loose silver foil strip curves around the prepared opening; two blue tape tabs hold its outer edge away from the contact surface. The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. The tool lifts a large yellow token through the opening without touching the foil.",
+      "caption": "Shape foil around the prepared opening. Tape it without covering the metal contact. Attach foil around the adult-prepared opening. Place the large token inside and position the blunt tool.",
       "title": "Build one opening"
     },
     {
@@ -1114,8 +1114,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-makey-circuit-build/05.webp",
-      "alt": "The actual game screen shows Rim touch! and one registered rim touch. The actual game screen shows Clear. The count remains at one after the contact ends. A worksheet headed “Practice checks” reads: Touch   cue • cue • cue, Clear    none • none • none.",
-      "caption": "Make three deliberate rim touches, lifting clear between each. Make three clear checks. Record all six results and compare one with another team.",
+      "alt": "The blunt tool touches the foil rim, closing the path from SPACE through rim and tool to EARTH. The actual game screen shows Rim touch! and one registered rim touch. The actual game screen shows Clear. The count remains at one after the contact ends. A worksheet headed “Practice checks” reads: Touch   cue • cue • cue, Clear    none • none • none.",
+      "caption": "Make each deliberate touch, then lift fully clear before the next one. Make three deliberate rim touches, lifting clear between each. Make three clear checks. Record all six results and compare one with another team.",
       "title": "Check touch and no touch"
     },
     {
@@ -1126,8 +1126,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-makey-circuit-build/07.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Sketch and six checks.” A materials tray separates the labeled places for Board, Tool, Token.",
-      "caption": "File the board drawing and test sheet. Put away the game and return reusable parts.",
+      "alt": "A labeled class folder holds a sheet. Its label reads “Sketch and six checks.” A coded project tray contains the token, foil-rimmed board, folded player card and metal tool. Coiled clip leads sit in the return compartment.",
+      "caption": "File the board drawing and test sheet. Keep the sketch and board together. Return reusable leads and tool.",
       "title": "Store the game pieces",
       "finished": {
         "src": "assets/steps/annual/year-makey-circuit-build/finished.webp",
@@ -1140,8 +1140,8 @@ export const annualStepVisuals = {
   "year:makey-circuit-retest": [
     {
       "src": "assets/steps/annual/year-makey-circuit-retest/01.webp",
-      "alt": "The actual game screen shows Start station, Ready to start and zero rim touches. The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. A blunt metal retrieval tool has a plain metal handle.",
-      "caption": "Start the station and verify the cue. Lift clear so another touch can register. Choose a player need such as a grip that slips.",
+      "alt": "The actual game screen shows Start station, Ready to start and zero rim touches. The blunt tool touches the foil rim, closing the path from SPACE through rim and tool to EARTH. The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. A blunt metal retrieval tool has a plain metal handle.",
+      "caption": "Start the station and verify the cue. Touch the foil once to trigger the station cue. Lift clear so another touch can register. Choose a player need such as a grip that slips.",
       "title": "Check the cue"
     },
     {
@@ -1176,8 +1176,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-makey-circuit-retest/07.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Before and after.” A materials tray separates the labeled places for Token, Tool, Board.",
-      "caption": "Store both records with the board. Put the token and tool in their assigned places.",
+      "alt": "A labeled class folder holds a sheet. Its label reads “Before and after.” A coded project tray contains the token, foil-rimmed board, folded player card and metal tool. Coiled clip leads sit in the return compartment.",
+      "caption": "Store both records with the board. File both test records with the saved board. Return the reusable pieces.",
       "title": "Save the game",
       "finished": {
         "src": "assets/steps/annual/year-makey-circuit-retest/finished.webp",
@@ -1202,14 +1202,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-tank-operation-materials/03.webp",
-      "alt": "The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. The blunt tool touches the foil rim, closing the path from SPACE through rim and tool to EARTH.",
-      "caption": "Place the token in the foil-rimmed opening. Trace SPACE to foil, then tool to EARTH when they touch.",
+      "alt": "A loose silver foil strip curves around the prepared opening; two blue tape tabs hold its outer edge away from the contact surface. The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. The blunt tool touches the foil rim, closing the path from SPACE through rim and tool to EARTH.",
+      "caption": "Expose the bare foil rim, seat the token and lay out the blunt tool. Place the token in the foil-rimmed opening. Trace SPACE to foil, then tool to EARTH when they touch.",
       "title": "Build a retrieval board"
     },
     {
       "src": "assets/steps/annual/year-tank-operation-materials/04.webp",
-      "alt": "The actual game screen shows Rim touch! and one registered rim touch. The actual game screen shows Clear. The count remains at one after the contact ends. A worksheet headed “Six practice checks” reads: Touch   cue, cue, cue, Clear    none, none, none.",
-      "caption": "Touch deliberately three times and lift fully each time. Try three clear positions. Record the cue for each of the six tests.",
+      "alt": "The blunt tool touches the foil rim, closing the path from SPACE through rim and tool to EARTH. The actual game screen shows Rim touch! and one registered rim touch. The actual game screen shows Clear. The count remains at one after the contact ends. A worksheet headed “Six practice checks” reads: Touch   cue, cue, cue, Clear    none, none, none.",
+      "caption": "Touch the rim, then lift clear between attempts. Touch deliberately three times and lift fully each time. Try three clear positions. Record the cue for each of the six tests.",
       "title": "Check touch and clear"
     },
     {
@@ -1220,14 +1220,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-tank-operation-materials/06.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Drawing and test sheet.” A worksheet headed “Transfer to Tank” reads: Our handle could use felt., It helped the user grip the tool..",
-      "caption": "File the complete circuit drawing and six checks. Identify a material choice for your invention.",
+      "alt": "A labeled class folder holds a sheet. Its label reads “Drawing and test sheet.” A blunt metal retrieval tool has a mint felt wrap around the handle. A worksheet headed “Transfer to Tank” reads: Our handle could use felt., It helped the user grip the tool..",
+      "caption": "File the complete circuit drawing and six checks. Point to the material feature you want to transfer to your Tank idea. Identify a material choice for your invention.",
       "title": "Connect it to CIRC Tank"
     },
     {
       "src": "assets/steps/annual/year-tank-operation-materials/07.webp",
-      "alt": "A materials tray separates the labeled places for Board, Token, Leads. A materials tray separates the labeled places for Tool, Leads, Clips.",
-      "caption": "Store the labeled board and pieces. Return the metal tool and leads to the station.",
+      "alt": "A coded project tray contains the token, foil-rimmed board, folded player card and metal tool. Coiled clip leads sit in the return compartment. A materials tray separates the labeled places for Tool, Leads, Clips.",
+      "caption": "Keep the board in its coded tray. Return the metal tool and separate leads. Return the metal tool and leads to the station.",
       "title": "Store the board",
       "finished": {
         "src": "assets/steps/annual/year-tank-operation-materials/finished.webp",
@@ -1270,14 +1270,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-tank-operation-package/06.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Both player cards.” A sample prompt card reads: Tank invention label, Pencil dock, Slide pencil into the channel..",
-      "caption": "Save both cards and both results. Add the name of your own Tank invention and one use instruction.",
+      "alt": "A labeled class folder holds a sheet. Its label reads “Both player cards.” A Moon Rescue card pictures a tool lifting the token, plus grip, lift and reset instructions. A new arrow marks START. A sample prompt card reads: Tank invention label, Pencil dock, Slide pencil into the channel..",
+      "caption": "Save both cards and both results. Keep both player cards and their comparison results. Add the name of your own Tank invention and one use instruction.",
       "title": "Finish your Tank label"
     },
     {
       "src": "assets/steps/annual/year-tank-operation-package/07.webp",
-      "alt": "The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path. A materials tray separates the labeled places for Leads, Board, Token.",
-      "caption": "Gather the blunt tool and large token. Return leads, board and materials where the teacher directs.",
+      "alt": "A coded project tray contains the token, foil-rimmed board, folded player card and metal tool. Coiled clip leads sit in the return compartment. The board has a large token, foil rim and blunt tool. The tip stays clear of the foil, opening the SPACE-to-EARTH path.",
+      "caption": "Collect the tool and token, return the leads, and store the board. Gather the blunt tool and large token.",
       "title": "Reset the station",
       "finished": {
         "src": "assets/steps/annual/year-tank-operation-package/finished.webp",
@@ -1296,8 +1296,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-lift/02.webp",
-      "alt": "A sample prompt card reads: Wind on a playground, Flags stretch away from the pole. Two partners talk across a table. A speech bubble reads “A flag streams out at recess.”",
-      "caption": "Think of a familiar windy place. Tell your partner where you feel wind.",
+      "alt": "A labeled render shows a windsock extending horizontally in the wind and arrows indicating the airflow. Two partners talk across a table. A speech bubble reads “A flag streams out at recess.”",
+      "caption": "Notice how the moving air pulls the windsock horizontal. Tell your partner where you feel wind.",
       "title": "Tell your partner"
     },
     {
@@ -1320,8 +1320,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-lift/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. A labeled class folder holds a sheet. Its label reads “Flat rotor set.” A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. Store your blades flat. Return the cup and load to the tray.",
+      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
+      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load to the tray.",
       "title": "Reset the station"
     },
     {
@@ -1370,8 +1370,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-variable/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. A labeled class folder holds a sheet. Its label reads “Set A and Set B.” A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. Store the labeled rotors flat. Return the cup and load.",
+      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
+      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load.",
       "title": "Reset the station"
     },
     {
@@ -1390,8 +1390,8 @@ export const annualStepVisuals = {
   "year:kidwind-best": [
     {
       "src": "assets/steps/annual/year-kidwind-best/01.webp",
-      "alt": "Two partners talk across a table. A speech bubble reads “Which change has evidence?.” A labeled class folder holds a sheet. Its label reads “Sets A and B.”",
-      "caption": "Name the design goal with your team. Collect your earlier records.",
+      "alt": "Two partners talk across a table. A speech bubble reads “Which change has evidence?.” Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A labeled class folder holds a sheet. Its label reads “Sets A and B.”",
+      "caption": "Name the design goal with your team. Find the earlier blade sets and evidence before choosing a design. Collect your earlier records.",
       "title": "Get ready"
     },
     {
@@ -1420,8 +1420,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-best/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. A labeled class folder holds a sheet. Its label reads “Best set flat.” A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. File the rotor with your team label. Return the cup and load.",
+      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
+      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load.",
       "title": "Reset the station"
     },
     {
@@ -1464,14 +1464,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-share/05.webp",
-      "alt": "Two partners talk across a table. A speech bubble reads “Which condition stayed fixed?.” A sample prompt card reads: Listener asks, Was the fan in the same spot?.",
-      "caption": "Show your rotor and explain the result. Listen to another team and ask a question.",
+      "alt": "Set B has three blades. A side detail shows a steeper blade angle than Set A. Two partners talk across a table. A speech bubble reads “Which condition stayed fixed?.” A sample prompt card reads: Listener asks, Was the fan in the same spot?.",
+      "caption": "Show the tested blade angle alongside the measurement. Show your rotor and explain the result. Listen to another team and ask a question.",
       "title": "Share your talk"
     },
     {
       "src": "assets/steps/annual/year-kidwind-share/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. A labeled class folder holds a sheet. Its label reads “Team rotor.” A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. Store the labeled rotor flat. Return the cup and load.",
+      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
+      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load.",
       "title": "Reset the station"
     },
     {
@@ -1526,8 +1526,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-electric-baseline/07.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Energy sketch.” Beside the fan, an off-position switch is labeled zero.",
-      "caption": "File the team’s sketch. Leave the fan and test equipment for the teacher to reset.",
+      "alt": "Air travels from a fan to the blades. A shaft drives the generator, whose two wires connect across a load. A labeled class folder holds a sheet. Its label reads “Energy sketch.” Beside the fan, an off-position switch is labeled zero.",
+      "caption": "Keep the marked energy sketch as evidence. Leave the actual equipment for the teacher. File the team’s sketch. Leave the fan and test equipment for the teacher to reset.",
       "title": "Pack up the station",
       "finished": {
         "src": "assets/steps/annual/year-kidwind-electric-baseline/finished.webp",
@@ -1576,8 +1576,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-electric-change/07.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Sets A and B.” A materials tray separates the labeled places for Set A, Set B, Record.",
-      "caption": "Store both labeled blade sets flat. Keep the record sheet with the sets in your tray.",
+      "alt": "Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A materials tray separates the labeled places for Set A, Set B, Record.",
+      "caption": "Keep both flat labeled sets and the record in the team tray. Keep the record sheet with the sets in your tray.",
       "title": "Store both designs",
       "finished": {
         "src": "assets/steps/annual/year-kidwind-electric-change/finished.webp",
@@ -1590,8 +1590,8 @@ export const annualStepVisuals = {
   "year:kidwind-electric-final": [
     {
       "src": "assets/steps/annual/year-kidwind-electric-final/01.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Starting record.” A worksheet headed “Practice Set A • 10 Ω” reads: 1.00 V, 1.10 V, 0.90 V.",
-      "caption": "Retrieve the labeled original set. Check each starting reading.",
+      "alt": "Set A has three blades. A side detail shows the initial blade angle. A worksheet headed “Practice Set A • 10 Ω” reads: 1.00 V, 1.10 V, 0.90 V.",
+      "caption": "Find the labeled first design. Check each starting reading.",
       "title": "Get your starting record"
     },
     {
@@ -1626,8 +1626,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-electric-final/07.webp",
-      "alt": "A labeled class folder holds a sheet. Its label reads “Both sets and test sheet.” A worksheet headed “Before packing up” reads: Set A: 3 readings, Set B: 3 readings, Missing? Write pending..",
-      "caption": "File the two designs with the evidence. Mark any unfinished reading.",
+      "alt": "Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A worksheet headed “Before packing up” reads: Set A: 3 readings, Set B: 3 readings, Missing? Write pending..",
+      "caption": "Store both blade sets with the record sheet. Mark any unfinished reading.",
       "title": "Save the evidence",
       "finished": {
         "src": "assets/steps/annual/year-kidwind-electric-final/finished.webp",

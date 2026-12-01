@@ -21,7 +21,7 @@ export const openingStepVisuals = [
     {
       "src": "assets/steps/opening/rotation-1-4.webp",
       "title": "Practice borrowing and disagreeing",
-      "alt": "One teammate asks before borrowing a pencil. The other points to its return place.",
+      "alt": "One teammate asks before borrowing a pencil. The other names its return place. They switch roles to compare two designs.",
       "caption": "Swap roles and practice responding to a different design idea."
     },
     {

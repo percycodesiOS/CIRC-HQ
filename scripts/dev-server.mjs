@@ -61,6 +61,8 @@ const PUBLIC_STATIC_FILES = new Set([
   "assets/teaching/operation-feedback.webp",
   "assets/teaching/skate-park.webp",
   "assets/teaching/cardboard-class-screen.webp",
+  "assets/teaching/lesson-picker.webp",
+  "assets/teaching/cardboard-build-step.webp",
   "assets/teaching/student-controls.webp",
   "assets/teaching/tank-sketch.webp",
   "assets/teaching/wind-electric.webp",

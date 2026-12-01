@@ -497,6 +497,7 @@ a.student-grade-button:hover { background: var(--blue-dark); color: #ffffff; }
 .resource-item.is-now .resource-number { background: var(--blue); color: #ffffff; }
 .resource-item.is-done .resource-number { background: var(--green-soft); color: var(--green-ink); }
 .resource-copy { display: grid; gap: 2px; min-width: 0; }
+.resource-example { display: block; width: min(100%, 19rem); height: auto; margin: .35rem 0; border-radius: .5rem; }
 .resource-copy strong { font-size: 1.05rem; }
 .resource-copy .resource-where,
 .resource-copy .resource-file { color: var(--secondary); font-size: 0.88rem; font-weight: 700; }

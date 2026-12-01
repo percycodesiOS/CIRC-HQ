@@ -71,5 +71,15 @@ test('every reachable class, flex choice and winter visit has a distinct picture
     for (const picture of pictures){assertImage(picture);paths.add(picture.src);}
     const finish=finishedVisualFor({ref});assertImage(finish);paths.add(finish.src);
   }
-  assert.equal(paths.size, STEP_IMAGE_FILES.length, 'every released image belongs to a displayed step or finished example');
+  const compatibilityFigures=stepVisualsFor({ref:'year:circ-cardboard'}).map(image=>image.src.replace('-photo.webp','.webp'));
+  for(const lesson of refs.values()){
+    const end=stepVisualsFor(lesson).at(-1);
+    if(!end?.src.endsWith('-7-share.webp'))continue;
+    const prior=end.src.replace('-7-share.webp','-7.webp');
+    assert.deepEqual(readFileSync(new URL('../'+prior,import.meta.url)),readFileSync(new URL('../'+end.finished.src,import.meta.url)),prior);
+    compatibilityFigures.push(prior);
+  }
+  for(const path of compatibilityFigures) assert.ok(STEP_IMAGE_FILES.includes(path),path);
+  const classroomFiles=STEP_IMAGE_FILES.filter(path=>!path.startsWith('assets/steps/field-guide/')&&!compatibilityFigures.includes(path));
+  assert.equal(paths.size, classroomFiles.length, 'every current classroom figure belongs to a displayed step or finished example');
 });

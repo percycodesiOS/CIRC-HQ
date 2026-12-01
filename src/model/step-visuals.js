@@ -24,3 +24,8 @@ export function finishedVisualFor(lesson) {
   const last = stepVisualsFor(lesson).at(-1);
   return last?.finished ?? last;
 }
+
+// The same image paths are used by the print builders. Only browser requests need the release token.
+export function browserPictureUrl(visual) {
+  return visual.src + "?v=20261201-illustrated-2";
+}

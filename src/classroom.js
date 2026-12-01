@@ -1,7 +1,7 @@
 import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
   classroomPlaybookPath, classroomLessonPath, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
 import { buildStudentLink, getPlaybook } from './model/playbooks.js';
-import { stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
+import { browserPictureUrl, stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 import { openingStepVisuals } from './model/opening-step-visuals.js';
 import { paperStepVisuals } from './model/paper-step-visuals.js';
 
@@ -38,7 +38,7 @@ function outline(lesson, expanded = false) {
   return h('ol', {className:'outline'}, lesson.steps.map((item, index) => h('li', {},
     h('strong', {}, `${item.label} · ${item.minutes} min`),
     expanded && pictures[index] ? h('figure', {className:'paper-step-figure'},
-      h('img', {src:pictures[index].src, alt:pictures[index].alt, loading:'lazy'}),
+      h('img', {src:browserPictureUrl(pictures[index]), alt:pictures[index].alt, loading:'lazy'}),
       h('figcaption', {}, pictures[index].caption)) : actionFigure(pictures[index], 'outline-step-figure'),
     list(item.directions))));
 }
@@ -203,13 +203,13 @@ function actionFigure(visual, className = '', eager = false) {
   if (!visual) return null;
   const zoom = h('button', {type:'button', className:'picture-zoom',
     'aria-label':'Enlarge picture: '+visual.title, 'aria-haspopup':'dialog'},
-    h('img', {src:visual.src, alt:visual.alt, loading:eager?'eager':'lazy', decoding:'async'}),
+    h('img', {src:browserPictureUrl(visual), alt:visual.alt, loading:eager?'eager':'lazy', decoding:'async'}),
     h('span', {className:'zoom-label', 'aria-hidden':'true'}, 'Enlarge'));
   zoom.addEventListener('click', () => {
     const close = button('Close picture', 'close-step-picture');
     const scale = h('button', {type:'button', 'aria-pressed':'false'}, 'View at full size');
     const picture = h('div', {className:'picture-scroll', tabindex:'0', 'aria-label':visual.title},
-      h('img', {src:visual.src, alt:visual.alt}));
+      h('img', {src:browserPictureUrl(visual), alt:visual.alt}));
     const viewer = h('dialog', {className:'picture-viewer', 'aria-labelledby':'enlarged-title'},
       h('div', {className:'picture-viewer-header'}, h('h2', {id:'enlarged-title'}, visual.title), close),
       scale, picture, p(visual.caption));
