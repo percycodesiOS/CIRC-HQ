@@ -1,0 +1,19 @@
+:root {
+  --circ-navy: #102b50;
+  --circ-navy-light: #274b78;
+  --circ-blue: #175fb5;
+  --circ-sky: #a6eaff;
+  --circ-cream: #fffaf1;
+  --circ-orange: #ff4f22;
+  --circ-gold: #ffcb45;
+  --circ-rust: #a33115;
+  --circ-ink: #101c2d;
+  --circ-stripe: linear-gradient(90deg, var(--circ-orange) 0 72%, var(--circ-gold) 72%);
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/fredoka-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}

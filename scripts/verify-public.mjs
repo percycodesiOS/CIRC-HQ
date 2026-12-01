@@ -169,6 +169,8 @@ const GATE_NAMES = Object.freeze([
   "node-tests"
 ]);
 const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
+  "circ-brand.css",
+  "assets/icons/sv-interlock-transparent.png",
   "operation.html",
   "src/operation.js",
   "classroom.html",
@@ -502,6 +504,10 @@ const REVIEWED_BINARY_ASSETS = new Map([
   [
     "assets/icons/sv-interlock.png",
     "499429B4CB659489684D1CC93CDC48D13CFE9F8FAF445A41932439CFA765CCB6"
+  ],
+  [
+    "assets/icons/sv-interlock-transparent.png",
+    "0E2704C629373FF935B65561A44929B819570E8239C40FC9CAE832F71E91466C"
   ],
   [
     "assets/tech-terrarium-hero.webp",
@@ -1050,6 +1056,7 @@ function isPublicRuntimePath(relativePath) {
     relativePath === "ectv-scripts.html" ||
     relativePath === "ectv-scripts.css" ||
     relativePath === "theme.css" ||
+    relativePath === "circ-brand.css" ||
     relativePath === "walkthrough.html" ||
     relativePath === "fid.css" ||
     relativePath === "fid.html" ||

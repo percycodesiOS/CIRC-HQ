@@ -1,32 +1,25 @@
-/* CIRC HQ theme layer. Loads after app.css and reskins it: navy and blue with warm cream surfaces,
-   Fredoka for display type, Nunito Sans for body. Built for any CIRC room, not one teacher. */
+/* Full CIRC HQ uses the same colors as the classroom pages. */
 
 :root {
-  --canvas: #fffaf1;
+  --canvas: var(--circ-cream, #fffaf1);
   --surface: #ffffff;
-  --blue: #175fb5;
-  --blue-dark: #175fb5;
+  --blue: var(--circ-blue, #175fb5);
+  --blue-dark: var(--blue);
   --pale-blue: #eaf3ff;
-  --ink: #102b50;
-  --heading: #102b50;
+  --ink: var(--circ-navy, #102b50);
+  --heading: var(--ink);
   --secondary: #52618a;
   --border: rgba(18, 38, 73, 0.12);
   --warning: #fbeae6;
   --warning-border: rgba(206, 68, 51, 0.3);
   --radius-large: 22px;
   --radius: 16px;
-  --accent-grad: linear-gradient(180deg, #175fb5, #0b62cc);
   --shadow-card: 0 14px 34px rgba(18, 38, 73, 0.10);
-  --shadow-glow: 0 10px 24px rgba(14, 111, 214, 0.35);
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 }
 
 html, body {
-  background:
-    radial-gradient(circle at 8% 0%, rgba(30, 134, 240, 0.08), transparent 45%),
-    radial-gradient(circle at 100% 100%, rgba(206, 68, 51, 0.05), transparent 40%),
-    radial-gradient(rgba(18, 38, 73, 0.05) 1.4px, transparent 1.4px) 0 0 / 26px 26px,
-    var(--canvas);
+  background: var(--canvas);
 }
 
 h1, h2, h3, h4,
@@ -38,7 +31,7 @@ h1, h2, h3, h4,
 .project-library-title,
 .entrance-card h2,
 .student-waiting-card h2 {
-  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.2px;
   color: var(--heading);
@@ -46,38 +39,47 @@ h1, h2, h3, h4,
 
 /* Header and nav */
 .site-header {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid var(--border);
+  background: var(--circ-stripe) bottom / 100% 4px no-repeat, var(--circ-navy);
+  border-bottom: 0;
+  padding-bottom: 4px;
   box-shadow: 0 6px 20px rgba(18, 38, 73, 0.06);
 }
-.brand-lockup strong { font-size: 1.35rem; color: var(--blue-dark); }
+.circ-brand-icon { flex: none; width: 45px; height: 50px; }
+.brand-lockup strong { font-size: 1.55rem; color: #fff; }
 .brand-lockup strong + span {
   font-family: "Nunito Sans", system-ui, sans-serif;
   font-weight: 800;
   font-size: 0.68rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--circ-sky);
 }
 .primary-nav button,
 .primary-nav .nav-link {
   font-family: "Nunito Sans", system-ui, sans-serif;
   font-weight: 700;
-  color: var(--ink);
+  color: #fff;
   border-radius: 999px;
   text-decoration: none;
 }
 .primary-nav button:hover,
-.primary-nav .nav-link:hover { background: var(--pale-blue); }
+.primary-nav .nav-link:hover { background: var(--circ-navy-light); color: #fff; }
 .primary-nav button[aria-current="page"] {
-  background: var(--pale-blue);
-  color: var(--blue-dark);
-  box-shadow: inset 0 0 0 1.5px rgba(14, 111, 214, 0.25);
+  background: var(--circ-gold);
+  color: var(--circ-ink);
+  box-shadow: none;
 }
-.primary-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.primary-nav { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.primary-nav button img { filter: brightness(0) invert(1); opacity: 1; }
+.primary-nav button[aria-current="page"] img { filter: none; }
+.site-header :is(button, a):focus-visible { outline: 2px solid var(--circ-sky); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .primary-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .circ-brand-icon { width: 36px; height: 40px; }
+}
 @media (max-width: 430px) {
   .primary-nav button,
-  .primary-nav .nav-link { padding-inline: 2px; }
+  .primary-nav .nav-link { padding-inline: 2px; font-size: .69rem; }
 }
 .primary-nav button,
 .primary-nav .nav-link { border-bottom: 0 !important; border-radius: 12px; }
@@ -93,20 +95,16 @@ h1, h2, h3, h4,
   font-size: 0.78rem;
   font-weight: 800;
   line-height: 1.1;
+  text-align: center;
 }
-.primary-nav .nav-link svg { width: 22px; height: 22px; }
+.primary-nav .nav-link :is(img, svg) { width: 22px; height: 22px; flex: none; }
 .primary-nav .lesson-entry {
-  background: #ff4f22;
-  color: #101014;
-  box-shadow: inset 0 0 0 1px #101014;
+  background: var(--circ-orange);
+  color: var(--circ-ink);
 }
 .primary-nav .lesson-entry:is(:hover, :focus-visible, :active) {
-  background: #efff26;
-  color: #101014;
-}
-.primary-nav .lesson-entry:focus-visible {
-  outline: 3px solid #101014;
-  outline-offset: 3px;
+  background: var(--circ-gold);
+  color: var(--circ-ink);
 }
 
 /* Buttons */
@@ -116,13 +114,15 @@ h1, h2, h3, h4,
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.6px;
-  color: #fff;
-  background: var(--accent-grad);
+  color: var(--circ-ink);
+  background: var(--circ-orange);
   border: 0;
   border-radius: 14px;
-  box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.primary-action:hover { filter: brightness(1.05); }
+.primary-action:is(:hover, :focus-visible, :active),
+.entrance-cta.primary-action:is(:hover, :focus-visible, :active),
+.welcome-primary:is(:hover, :focus-visible, :active) { background: var(--circ-gold); color: var(--circ-ink); }
 .secondary-action,
 .entrance-cta.secondary-action {
   font-weight: 700;
@@ -151,8 +151,7 @@ img.welcome-maker { display: none !important; }
   font-size: clamp(3.4rem, 8vw, 5.4rem);
   line-height: 1;
   letter-spacing: 1px;
-  color: var(--blue-dark);
-  text-shadow: 3px 4px 0 rgba(18, 38, 73, 0.18), 0 18px 38px rgba(14, 111, 214, 0.28);
+  color: var(--circ-navy);
 }
 .welcome-copy .eyebrow {
   order: 2;
@@ -176,7 +175,8 @@ img.welcome-maker { display: none !important; }
   border-radius: var(--radius-large);
   box-shadow: var(--shadow-card);
 }
-.entrance-card.entrance-student { background: linear-gradient(0deg, var(--pale-blue), #fff); }
+.entrance-card.entrance-student { border-top: 5px solid var(--circ-orange); }
+.entrance-card.entrance-teacher { border-top: 5px solid var(--circ-gold); }
 .entrance-card h2 { font-size: 1.35rem; }
 .entrance-card p { color: var(--secondary); font-weight: 600; }
 .student-waiting-card {
@@ -258,32 +258,31 @@ img.welcome-maker { display: none !important; }
 .runner-teacher-help { max-width: none; }
 .runner-student-directions li::marker { color: var(--blue-dark); font-weight: 800; }
 
-/* Teacher home: quiet cream surfaces, navy hierarchy and teal actions. */
-.th-home { --th-teal: #176a62; --th-navy: #163246; --th-cream: #f7f5ed; gap: 24px; }
+/* Teacher home follows the classroom color hierarchy. */
+.th-home { --th-accent: var(--circ-rust); --th-navy: var(--circ-navy); --th-cream: var(--circ-cream); gap: 24px; }
 .th-welcome { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 12px 0 4px; }
 .th-welcome h2 { margin: 5px 0 8px; color: var(--th-navy); font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.04em; }
 .th-welcome p { margin: 0; max-width: 65ch; }
-.th-home .eyebrow { color: var(--th-teal); letter-spacing: .12em; font-size: .72rem; }
-.th-day-badge { flex-shrink: 0; padding: 12px 18px; border-radius: 12px; background: #e5efe9; color: #164f45; font-weight: 800; }
-.th-home .th-card { border: 1px solid #d7ddd8; border-radius: 18px; background: #fffef9; box-shadow: 0 5px 20px rgba(22,50,70,.04); padding: clamp(18px, 2.5vw, 30px); gap: 14px; }
-.th-home .th-class { border-top: 5px solid var(--th-teal); }
-.th-home .th-class > h2 { font-size: 1.15rem; color: #526765; font-weight: 700; }
-.th-class-handoff { padding: 16px; border-left: 4px solid #176a62; background: #edf3e7; border-radius: 0 10px 10px 0; display: grid; gap: 9px; }
+.th-home .eyebrow { color: var(--th-accent); letter-spacing: .12em; font-size: .72rem; }
+.th-day-badge { flex-shrink: 0; padding: 12px 18px; border-radius: 12px; background: var(--circ-gold); color: var(--circ-ink); font-weight: 800; }
+.th-home .th-card { border: 1px solid var(--border); border-radius: 18px; background: #fff; box-shadow: 0 5px 20px rgba(22,50,70,.04); padding: clamp(18px, 2.5vw, 30px); gap: 14px; }
+.th-home .th-class { border-top: 5px solid var(--circ-orange); }
+.th-home .th-class > h2 { font-size: 1.15rem; color: var(--th-navy); font-weight: 700; }
+.th-class-handoff { padding: 16px; border-left: 4px solid var(--circ-gold); background: var(--th-cream); border-radius: 0 10px 10px 0; display: grid; gap: 9px; }
 .th-home .th-lesson > h3 { font-size: clamp(1.6rem, 2.7vw, 2.35rem); line-height: 1.16; letter-spacing: -.035em; color: var(--th-navy); }
 .th-home .th-lesson > p { font-size: 1.08rem; max-width: 75ch; }
 .th-lesson-columns { display: grid; gap: 24px; margin: 16px 0; }
 .th-lesson-columns > div { min-width: 0; }
-.th-home .th-card h4 { color: var(--th-teal); margin-bottom: 10px; }
+.th-home .th-card h4 { color: var(--th-accent); margin-bottom: 10px; }
 .th-home .plain-list { line-height: 1.55; }
 .th-lesson-steps { list-style: decimal-leading-zero; padding-left: 28px; margin: 0; }
 .th-lesson-steps li { padding: 7px 0 7px 4px; border-bottom: 1px solid #e0e5df; }
-.th-lesson-steps li::marker { color: var(--th-teal); font-weight: 800; }
+.th-lesson-steps li::marker { color: var(--th-accent); font-weight: 800; }
 .th-lesson-steps span { float: right; font-variant-numeric: tabular-nums; color: #546966; padding-left: 12px; }
-.th-finish-check { padding: 14px; margin-top: 14px !important; background: #eef3e7; border-radius: 10px; color: #224d3f; font-weight: 700; line-height: 1.5; }
-.th-home .primary-action { background: var(--th-teal); border-color: var(--th-teal); color: white; box-shadow: none; border-radius: 10px; }
-.th-home .primary-action:hover { background: #11534d; }
-.th-home .secondary-action { background: #fffef9; color: var(--th-navy); border: 1px solid #aebfba; border-radius: 10px; box-shadow: none; }
-.th-home button:focus-visible, .th-home a:focus-visible, .th-home summary:focus-visible, .th-home input:focus-visible, .th-home select:focus-visible, .th-home textarea:focus-visible { outline: 3px solid #176a62; outline-offset: 3px; }
+.th-finish-check { padding: 14px; margin-top: 14px !important; background: var(--th-cream); border-left: 4px solid var(--circ-gold); border-radius: 10px; color: var(--circ-ink); font-weight: 700; line-height: 1.5; }
+.th-home .primary-action { box-shadow: none; border-radius: 10px; }
+.th-home .secondary-action { background: #fff; color: var(--th-navy); border: 1px solid var(--border); border-radius: 10px; box-shadow: none; }
+.th-home :is(button, a, summary, input, select, textarea):focus-visible { outline: 3px solid var(--th-accent); outline-offset: 3px; }
 .th-home button:disabled { opacity: .55; cursor: not-allowed; }
 .th-following-lesson { background: var(--th-cream); border: 1px solid #dae2d9; padding: 16px; border-radius: 12px; }
 .th-home summary { cursor: pointer; font-weight: 750; color: var(--th-navy); line-height: 1.5; }
@@ -297,7 +296,7 @@ img.welcome-maker { display: none !important; }
 .th-journal-form textarea { resize: vertical; }
 .th-journal-form .primary-action { justify-self: start; margin-top: 8px; }
 .th-visit-list { padding: 0; list-style: none; display: grid; gap: 14px; }
-.th-visit-list > li { border: 1px solid #d7e2dc; border-left: 4px solid var(--th-teal); background: #f5f7f0; border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.th-visit-list > li { border: 1px solid var(--border); border-left: 4px solid var(--circ-gold); background: var(--th-cream); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
 .th-home .th-visit-meta { font-size: .8rem; font-weight: 750; color: #49615c; }
 .th-home .th-visit-list h4 { font-size: 1rem; text-transform: none; letter-spacing: 0; margin: 0; color: var(--th-navy); }
 .th-note-text { white-space: pre-wrap; overflow-wrap: anywhere; }

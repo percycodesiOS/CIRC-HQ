@@ -105,7 +105,9 @@ test("public entrypoints are byte-identical local shells with only reviewed them
     "https://fonts.gstatic.com",
     "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
   ]);
-  assert.match(html, /<link rel="stylesheet" href="theme\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="circ-brand\.css\?v=20261201-brand">/);
+  assert.match(html, /<link rel="stylesheet" href="theme\.css\?v=20261201-brand">/);
+  assert.match(html, /<img class="circ-brand-icon" src="assets\/icons\/sv-interlock-transparent\.png"/);
 });
 
 test("public shell exposes the approved name and exact navigation", async () => {
