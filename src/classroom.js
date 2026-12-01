@@ -2,6 +2,8 @@ import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroom
   classroomPlaybookPath, classroomLessonPath, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
 import { buildStudentLink, getPlaybook } from './model/playbooks.js';
 import { stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
+import { openingStepVisuals } from './model/opening-step-visuals.js';
+import { paperStepVisuals } from './model/paper-step-visuals.js';
 
 // Insert all lesson content as text nodes, never HTML.
 function h(tag, attrs = {}, ...children) {
@@ -37,8 +39,8 @@ function outline(lesson, expanded = false) {
     h('strong', {}, `${item.label} · ${item.minutes} min`),
     expanded && pictures[index] ? h('figure', {className:'paper-step-figure'},
       h('img', {src:pictures[index].src, alt:pictures[index].alt, loading:'lazy'}),
-      h('figcaption', {}, pictures[index].caption)) : null,
-    expanded ? list(item.directions) : null)));
+      h('figcaption', {}, pictures[index].caption)) : actionFigure(pictures[index], 'outline-step-figure'),
+    list(item.directions))));
 }
 function gradeOptions(selected) {
   return [5,6].map(grade=>h('option',{value:grade,selected:grade===selected},`Grade ${grade} · CIRC`));
@@ -67,6 +69,7 @@ function yearEntry() {
   const open=h('button',{type:'submit',className:'lesson-action',disabled:true},teacher?'Open guide →':'Open lesson →');
   const fields=h('form',{className:'chooser year-entry-fields','aria-label':`Choose a ${selection.playbookName} lesson`},
     h('label',{},'Grade',grade),h('label',{className:'visit-label'},'Lesson',visit),open);
+  const preview=h('section',{className:'chooser-preview','aria-label':'Lesson preview'});
   // Keep the standalone Basket Build and the annual Tank kickoff within one tap.
   const tankStarts = playbook === 'a' ? h('nav', {className:'tank-starts', 'aria-label':'Grade 6 CIRC Tank'},
     h('strong', {}, 'Grade 6 CIRC Tank'),
@@ -74,22 +77,25 @@ function yearEntry() {
     link('Start Basket Build', classroomPath(6, basketVisit, teacher))) : null;
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
-    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,tankStarts,
+    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,preview,tankStarts,
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
   if (teacher) {
     const book = getPlaybook(playbook);
     const yearGuide = link(`Download ${book.name} · full teaching guide (PDF)`,
       `assets/guides/CIRC-Playbook-${playbook.toUpperCase()}.pdf`, {className:'resource-link'});
-    const opening = (book.openingRotations ?? []).map((rotation, index) =>
-      details(`Opening rotation ${index + 1} · ${rotation.title}`,
-        p(rotation.goal), p(rotation.materials),
-        h('ol', {}, rotation.blocks.map(([minutes, directions]) => h('li', {}, h('strong', {}, `${minutes} min · `), directions))),
-        p(rotation.evidence)));
     root.append(card(title(`${book.name} from first visit to final reflection`), yearGuide,
         ...(book.id === 'b' ? [p(book.summary)] : []),
-      ...(opening.length ? [p('Before A1, teach the two opening rotations. These 35-minute plans can be reused with a new group.'), ...opening] : []),
       ...(book.stationHold ? [details('October station rotation', p(book.stationHold),
         link('Station teaching guide (PDF)', 'assets/guides/CIRC-Station-Week-Teacher-Guide.pdf'))] : [])));
+  }
+  const book=getPlaybook(playbook);
+  if(book.openingRotations?.length){
+    root.append(card(title('Before A1: opening rotations'),
+      ...book.openingRotations.map((rotation,index)=>details(`Opening rotation ${index+1} · ${rotation.title}`,
+        smallTitle('Today’s goal'),p(rotation.goal),smallTitle('What to show your teacher'),p(rotation.evidence),
+        actionFigure(openingStepVisuals[index].at(-1),'opening-finish'),smallTitle('Materials'),p(rotation.materials),
+        h('ol',{className:'outline'},rotation.blocks.map(([minutes,directions],i)=>h('li',{},
+          h('strong',{},`${minutes} min · ${openingStepVisuals[index][i].title}`),p(directions),actionFigure(openingStepVisuals[index][i],'outline-step-figure'))))))));
   }
   document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:initialGrade},teacher?'classroom.html':'classroom-guide.html');
   function populateLessons(){
@@ -99,10 +105,19 @@ function yearEntry() {
     visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
     visit.disabled=!chosen;
     open.disabled=true;
+    showPreview();
+  }
+  function showPreview(){
+    const exampleNumber=playbook==='a'?4:1;
+    const chosen=Boolean(visit.value);
+    const lesson=classroomSelection(new URLSearchParams({playbook,grade:grade.value||5,meeting:visit.value||exampleNumber})).lesson;
+    preview.replaceChildren(h('div',{},h('h2',{},chosen?'Your lesson preview':'Inside a lesson'),
+      h('p',{},h('strong',{},lesson.title)),p(lesson.goal)),
+      actionFigure(finishedVisualFor(lesson),'chooser-preview-figure'));
   }
   populateLessons();
   grade.addEventListener('change',populateLessons);
-  visit.addEventListener('change',()=>{open.disabled=!visit.value;});
+  visit.addEventListener('change',()=>{open.disabled=!visit.value;showPreview();});
   fields.addEventListener('submit',event=>{
     event.preventDefault();
     if(grade.value&&visit.value)navigate(Number(grade.value),Number(visit.value));
@@ -239,7 +254,10 @@ function teacherView(lesson) {
 }
 function paperView(lesson) {
   const paper=lesson.paperPath;if(!paper)return null;
-  return h('div',{},smallTitle(paper.title??'Paper steps'),p(paper.note),list(paper.directions),p(paper.evidence),paper.data?h('div',{},p(paper.data.label),p(paper.data.unit),
+  const pictures=paperStepVisuals[lesson.ref]??[];
+  return h('div',{},smallTitle(paper.title??'Paper steps'),p(paper.note),p(paper.goal),
+    h('ol',{className:'paper-directions'},paper.directions.map((direction,i)=>h('li',{},p(direction),actionFigure(pictures[i],'paper-example')))),
+    smallTitle('What to show your teacher'),p(paper.evidence),paper.data?h('div',{},p(paper.data.label),p(paper.data.unit),
     h('div',{className:'table-wrap'},h('table',{},h('thead',{},h('tr',{},paper.data.columns.map(value=>h('th',{},value)))),h('tbody',{},paper.data.rows.map(row=>h('tr',{},row.map(value=>h('td',{},value)))))))):null);
 }
 function renderStep(focus=false) {

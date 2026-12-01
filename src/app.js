@@ -95,7 +95,8 @@ import {
   previewDatedUpdatesText,
   saveDatedUpdates
 } from "./model/dated-updates.js";
-import { buildCurrentWeekEntry, buildLessonCard, buildPlaybookBrowser, buildSupplementalLibrary } from "./ui/playbook-view.js";
+import { buildCurrentWeekEntry, buildLessonCard, buildLessonFigure, buildPlaybookBrowser, buildSupplementalLibrary } from "./ui/playbook-view.js";
+import { finishedVisualFor, stepVisualsFor } from "./model/step-visuals.js";
 import { buildTeacherAgenda, buildTeacherHome, formatSeconds } from "./ui/teacher-home.js";
 import { buildDatedUpdatesPanel } from "./ui/dated-updates-panel.js";
 
@@ -877,13 +878,20 @@ function sharedArtifactCard(context, actions) {
 }
 
 function replicaProjectContext(project, runner) {
-  const choice = project.number === 2 ? getReplicaLessonChoice(runner?.modeId) : null;
-  if (!choice) return project;
+  const active = runner?.projectNumber === project.number ? runner : null;
+  const modeId = active?.modeId ?? (project.number === 2 ? "build-new" : null);
+  const fallbackId = active?.selectedFallbackId;
+  const ref = modeId ? `year:${modeId}` : fallbackId
+    ? `catalog:${project.number}:${fallbackId}` : `catalog:${project.number}`;
+  const plan = getExperienceTimingPlan(project.number, modeId ? { modeId } : fallbackId ? { fallbackId } : undefined);
+  const lessonSteps = plan?.steps ?? [];
+  const choice = project.number === 2 && modeId ? getReplicaLessonChoice(modeId) : null;
+  if (!choice) return { ...project, ref, lessonSteps };
   // The teacher script and the student directions must both describe the lesson
   // that is actually selected, not the broader Tech Terrarium project.
-  const lessonSteps = getExperienceTimingPlan(2, { modeId: choice.id })?.steps ?? [];
   return {
     ...project,
+    ref,
     replicaLesson: true,
     yearMeeting: playbookPlaceLabel(`year:${choice.id}`),
     lessonSteps,
@@ -900,24 +908,25 @@ function replicaProjectContext(project, runner) {
   };
 }
 
-function lessonSequenceCard(project) {
+function lessonSequenceCard(project, audience = "teacher") {
   const steps = project.lessonSteps ?? [];
   if (!steps.length) return null;
   const totalMinutes = steps.reduce((sum, step) => sum + step.minutes, 0);
+  const visuals = stepVisualsFor(project);
   return element("section", { className: "project-detail-card wide lesson-sequence-card" }, [
     element("h2", { text: `Lesson sequence (${steps.length} steps, ${totalMinutes} minutes)` }),
     element("p", {
       className: "lesson-sequence-note",
       text: "This is the selected lesson. The student directions and the class timer use this same sequence."
     }),
-    element("ol", { className: "lesson-sequence" }, steps.map((step) => element("li", {
+    element("ol", { className: "lesson-sequence" }, steps.map((step, index) => element("li", {
       className: "lesson-sequence-step"
     }, [
       element("p", { className: "lesson-step-head" }, [
         element("strong", { text: step.label }),
         element("span", { className: "lesson-step-minutes", text: `${step.minutes} min` })
       ]),
-      step.teacherDirections.length
+      audience === "teacher" && step.teacherDirections?.length
         ? element("div", { className: "lesson-step-block" }, [
             element("p", { className: "lesson-step-label", text: "Teacher" }),
             textList(step.teacherDirections)
@@ -928,9 +937,29 @@ function lessonSequenceCard(project) {
             element("p", { className: "lesson-step-label", text: "Students" }),
             textList(step.directions)
           ])
-        : null
+        : null,
+      buildLessonFigure(element, visuals[index])
     ].filter(Boolean))))
   ]);
+}
+
+function runnerStepFigure(project, runner) {
+  const index = runner.timer.currentStepIndex;
+  const current = runner.steps[index];
+  const planned = project.lessonSteps[index];
+  // A runner saved before a curriculum revision can carry earlier directions.
+  // Only pair a picture with the action to which it belongs.
+  if (!planned || !current || planned.directions.length !== current.directions.length ||
+      !planned.directions.every((direction, i) => direction === current.directions[i])) return null;
+  return buildLessonFigure(element, stepVisualsFor(project)[index]);
+}
+
+function runnerFinishExample(project) {
+  const visual = finishedVisualFor(project);
+  return visual ? element("details", { className: "runner-more-context" }, [
+    element("summary", { text: "What yours could look like" }),
+    buildLessonFigure(element, visual, true)
+  ]) : null;
 }
 
 function replicaLessonChooser(actions) {
@@ -1014,6 +1043,7 @@ function experienceRunnerRoute(project, runner, actions, artifactContext = null)
         actionButton("Back to Today", "primary-action", () => actions.navigate("today"))
       ]),
       sharedArtifactCard(artifactContext, actions),
+      buildLessonFigure(element, finishedVisualFor(project), true),
       runnerStepRail(runner)
     ]);
   }
@@ -1050,7 +1080,8 @@ function experienceRunnerRoute(project, runner, actions, artifactContext = null)
     ? runnerCue("Teacher action", teacherDirections)
     : null;
   const studentDirections = step.directions;
-  const artwork = projectArtwork(project, "runner-focus-art");
+  const artwork = runnerStepFigure(project, runner)
+    ?? projectArtwork(project, "runner-focus-art");
   return element("section", {
     className: "experience-runner",
     attributes: { "data-view": "experience-runner" }
@@ -1105,6 +1136,7 @@ function experienceRunnerRoute(project, runner, actions, artifactContext = null)
       ]),
       artwork
     ].filter(Boolean)),
+    runnerFinishExample(project),
     supportControls.length
       ? element("div", { className: "runner-support-controls" }, supportControls)
       : null,
@@ -1139,7 +1171,9 @@ function studentRunnerRoute(project, runner, actions) {
       element("h2", { text: step.label }),
       runnerStudentDirections(step)
     ]),
-    projectArtwork(project, "runner-student-art"),
+    runnerStepFigure(project, runner)
+      ?? projectArtwork(project, "runner-student-art"),
+    timer.status === "complete" ? buildLessonFigure(element, finishedVisualFor(project), true) : runnerFinishExample(project),
     runnerStepRail(runner)
   ].filter(Boolean));
 }
@@ -1521,10 +1555,11 @@ function teacherProjectRoute(project, actions) {
         element("h2", { text: project.replicaLesson ? "Before you start" : "Teacher moves" }),
         textList(project.teacherDo)
       ]),
-      project.replicaLesson ? lessonSequenceCard(project) : element("section", { className: "project-detail-card wide" }, [
+      project.replicaLesson ? null : element("section", { className: "project-detail-card wide" }, [
         element("h2", { text: "Student build path" }),
         textList(project.studentSteps)
       ]),
+      lessonSequenceCard(project),
       element("section", { className: "project-detail-card" }, [
         element("h2", { text: "Materials" }),
         textList(project.materials)
@@ -1536,7 +1571,8 @@ function teacherProjectRoute(project, actions) {
       ]),
       element("section", { className: "project-detail-card" }, [
         element("h2", { text: "Exit evidence" }),
-        element("p", { text: project.exitEvidence })
+        element("p", { text: project.exitEvidence }),
+        buildLessonFigure(element, finishedVisualFor(project), true)
       ]),
       element("section", { className: "project-detail-card wide fast-finish-detail" }, [
         element("p", { className: "section-kicker", text: "Fast finish" }),
@@ -1552,6 +1588,7 @@ function studentProjectRoute(project, actions, runner) {
   if (runner?.projectNumber === project.number) {
     return studentRunnerRoute(project, runner, actions);
   }
+  project = replicaProjectContext(project, null);
   return element("section", {
     className: "board-view project-student-view",
     attributes: { "data-view": "project-student" }
@@ -1566,6 +1603,7 @@ function studentProjectRoute(project, actions, runner) {
       element("h2", { text: "Build path" }),
       textList(project.studentSteps)
     ]),
+    lessonSequenceCard(project, "student"),
     element("section", { className: "board-section" }, [
       element("h2", { text: "Materials" }),
       textList(project.materials)
@@ -1580,7 +1618,8 @@ function studentProjectRoute(project, actions, runner) {
     ]),
     element("section", { className: "board-section board-exit-card" }, [
       element("h2", { text: "Show your evidence" }),
-      element("p", { text: project.exitEvidence })
+      element("p", { text: project.exitEvidence }),
+      buildLessonFigure(element, finishedVisualFor(project), true)
     ]),
     element("section", { className: "board-section fast-finish-detail" }, [
       element("p", { className: "section-kicker", text: "Fast finish" }),

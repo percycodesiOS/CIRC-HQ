@@ -95,10 +95,10 @@ test("public entrypoints are byte-identical local shells with only reviewed them
   assert.deepEqual(indexBytes, missionBytes);
 
   const html = indexBytes.toString("utf8");
-  assert.match(html, /<link[^>]+href="app\.css"/);
+  assert.match(html, /<link[^>]+href="app\.css\?v=20261201-illustrated-2"/);
   assert.match(html, /<link[^>]+rel="icon"[^>]+type="image\/png"[^>]+href="assets\/icons\/sv-interlock.png"/);
   assert.doesNotMatch(html, /favicon\.(?:ico|svg)/i);
-  assert.match(html, /<script[^>]+type="module"[^>]+src="src\/app\.js"/);
+  assert.match(html, /<script[^>]+type="module"[^>]+src="src\/app\.js\?v=20261201-illustrated-2"/);
   assert.doesNotMatch(html, /<x-dc|<sc-if|<sc-for|support\.js|text\/x-dc/i);
   assert.deepEqual(html.match(/https?:\/\/[^\s"'<>]+/gi), [
     "https://fonts.googleapis.com",

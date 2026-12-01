@@ -5764,3 +5764,64 @@ a.secondary-action {
   .th-pacing-steps { flex-wrap: wrap; }
   .th-pacing-steps li { flex: 1 1 45% !important; white-space: normal; }
 }
+.lesson-example {
+  display: grid;
+  gap: .5rem;
+  margin: 1rem 0;
+  width: min(100%, 58rem);
+  min-width: 0;
+  align-self: start;
+  break-inside: avoid;
+}
+.lesson-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c4d5e8;
+  border-radius: .75rem;
+}
+.lesson-example figcaption {
+  display: grid;
+  gap: .2rem;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.lesson-example-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: .75rem;
+  background: transparent;
+  cursor: zoom-in;
+}
+.lesson-example-zoom > span {
+  position: absolute;
+  right: .6rem;
+  bottom: .6rem;
+  border-radius: .3rem;
+  padding: .16rem .46rem;
+  background: #173f74;
+  color: white;
+  font-size: .78rem;
+}
+.lesson-example-dialog {
+  box-sizing: border-box;
+  max-width: min(94vw, 80rem);
+  max-height: 94vh;
+  padding: 1rem;
+  border: 1px solid #9db6d3;
+  border-radius: 1rem;
+  color: #102e53;
+  background: white;
+}
+.lesson-example-dialog::backdrop { background: rgba(10, 31, 61, .72); }
+.lesson-dialog-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.lesson-dialog-controls strong { margin-right: auto; }
+.lesson-example-scroll { overflow: auto; max-height: 67vh; margin-top: .75rem; }
+.lesson-example-scroll img { display: block; max-width: 100%; height: auto; }
+.lesson-example-scroll img.natural-size { max-width: none; }
+@media print {
+  .lesson-example-zoom > span, .lesson-example-dialog { display: none; }
+}

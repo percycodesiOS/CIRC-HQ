@@ -178,7 +178,13 @@
 .picture-scroll { overflow: auto; max-height: 64dvh; }
 .picture-scroll.natural-size img { width: auto; min-width: 100%; max-width: none; }
 .picture-viewer-header { margin-bottom: .6rem; }
+.chooser-preview { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,.72fr); gap: 1.2rem; align-items: center; margin: 1rem 0; }
+.chooser-preview h2 { font-size: 1.15rem; }
+.chooser-preview .action-figure { margin: 0; }
+.chooser-preview figcaption { font-size: .9rem; }
+.outline-step-figure, .paper-example, .opening-finish { max-width: 640px; }
 @media (max-width:760px) {
+  .chooser-preview { grid-template-columns: 1fr; gap: .4rem; }
   .goal-and-example { grid-template-columns: 1fr; }
   .action-figure { margin-bottom: .75rem; }
 }

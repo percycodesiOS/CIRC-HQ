@@ -9,6 +9,7 @@ import { studentRedirectTarget } from "../src/app.js";
 import { buildTeacherHome, buildTeacherAgenda } from "../src/ui/teacher-home.js";
 import { PLAYBOOKS, SUPPLEMENTAL_LESSONS, listMeetings, resolveClassLesson, resolveMeeting, resolveSupplementalLesson } from "../src/model/playbooks.js";
 import { buildLessonCard } from "../src/ui/playbook-view.js";
+import { finishedVisualFor, stepVisualsFor } from "../src/model/step-visuals.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -54,6 +55,15 @@ test("every teacher lesson has the exact student directions in order, with visib
     const teacher = buildLessonCard(item, { audience: "teacher", documentRef });
     const directions = node => findAll(node, child => child.className === "pb-step-directions").map(step => step.children.map(textOf));
     assert.deepEqual(directions(teacher), directions(student), ref);
+    const visualPaths = stepVisualsFor(item.lesson).map(visual => visual.src);
+    assert.equal(visualPaths.length, item.lesson.steps.length, ref);
+    for (const rendered of [student, teacher]) {
+      const picturedSteps = findAll(rendered, node => node.getAttribute("aria-label") === "Step example");
+      const picturedFinish = findAll(rendered, node => node.getAttribute("aria-label") === "Finished example");
+      const src = figure => findAll(figure, node => node.tagName === "img")[0].getAttribute("src");
+      assert.deepEqual(picturedSteps.map(src), visualPaths, ref);
+      assert.deepEqual(picturedFinish.map(src), [finishedVisualFor(item.lesson).src], ref);
+    }
     const teacherActions = findAll(teacher, node => node.className === "pb-teacher-step");
     assert.ok(teacherActions.every(node => node.tagName === "section"), `${ref}: teacher actions are visible without opening another control`);
     assert.equal(findAll(student, node => node.className === "pb-teacher-step").length, 0, `${ref}: teacher actions do not leak onto the student page`);
@@ -122,7 +132,7 @@ test("the student page imports no storage, schedule, cloud or teacher record mod
     assert.doesNotMatch(source, /\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|document\.cookie|\bfetch\(|firebase/i, file);
   }
   const html = await readFile(path.join(ROOT, "student.html"), "utf8");
-  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/student.js"]);
+  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/student.js?v=20261201-illustrated-2"]);
   assert.doesNotMatch(html, /app\.js|firebase/);
   assert.match(html, /<link rel="stylesheet" href="student\.css">/);
   assert.equal(html.match(/https?:\/\/[^\s"'<>]+/gi), null, "the student page makes no third-party request");

@@ -2,7 +2,8 @@
 // later obligations, and plain links. Everything else stays in More tools.
 import { PLAYBOOKS, buildStudentLink, getPlaybook, listMeetings, meetingTitle, resolveMeeting } from "../model/playbooks.js";
 import { handoutForRef } from "../model/lesson-finder.js";
-import { buildCurrentWeekEntry, buildLessonSteps, buildStationGuideLinks, createBuilder } from "./playbook-view.js";
+import { buildCurrentWeekEntry, buildLessonFigure, buildLessonSteps, buildStationGuideLinks, createBuilder } from "./playbook-view.js";
+import { finishedVisualFor } from "../model/step-visuals.js";
 
 function clock(minutes) {
   if (!Number.isInteger(minutes)) return "";
@@ -343,6 +344,7 @@ function buildClassCard(h, classCard, actions, documentRef) {
             h("h4", { text: "3. Check the work before moving on" }),
             h("p", {}, [h("strong", { text: "Ask students to show: " }), h("span", { text: lesson.turnIn })]),
             h("p", {}, [h("strong", { text: "Look for: " }), h("span", { text: lesson.success || lesson.turnIn })]),
+            buildLessonFigure(h, finishedVisualFor(lesson), true),
             h("ol", { className: "plain-list" }, [
               "Ask each student to show or explain the work listed above.",
               "Compare it with the Look for check. If a part is missing, say one change to make. Let the student fix it. Check that part again.",

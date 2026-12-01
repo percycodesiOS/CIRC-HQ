@@ -2,8 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { classroomSelection, classroomLessons } from '../src/model/classroom-lessons.js';
-import { listMeetings } from '../src/model/playbooks.js';
+import { getPlaybook, listMeetings } from '../src/model/playbooks.js';
 import { stepVisualsFor, finishedVisualFor } from '../src/model/step-visuals.js';
+import { openingStepVisuals } from '../src/model/opening-step-visuals.js';
+import { paperStepVisuals } from '../src/model/paper-step-visuals.js';
+import { annualExtraStepVisuals } from '../src/model/annual-extra-step-visuals.js';
+import { catalogExtraStepVisuals } from '../src/model/catalog-extra-step-visuals.js';
 import { STEP_IMAGE_FILES } from '../scripts/step-image-manifest.mjs';
 
 function assertImage(image) {
@@ -53,6 +57,19 @@ test('every reachable class, flex choice and winter visit has a distinct picture
     const finish = finishedVisualFor(lesson);
     assertImage(finish);
     paths.add(finish.src);
+    const paper=paperStepVisuals[lesson.ref];
+    if(lesson.paperPath){
+      assert.equal(paper?.length, lesson.paperPath.directions.length, lesson.ref + ' paper alternative');
+      for(const image of paper){assertImage(image);paths.add(image.src);}
+    }
+  }
+  for(const [i,rotation] of getPlaybook('a').openingRotations.entries()){
+    assert.equal(openingStepVisuals[i].length, rotation.blocks.length);
+    for(const image of openingStepVisuals[i]){assertImage(image);paths.add(image.src);}
+  }
+  for(const [ref,pictures] of Object.entries({...annualExtraStepVisuals,...catalogExtraStepVisuals})){
+    for (const picture of pictures){assertImage(picture);paths.add(picture.src);}
+    const finish=finishedVisualFor({ref});assertImage(finish);paths.add(finish.src);
   }
   assert.equal(paths.size, STEP_IMAGE_FILES.length, 'every released image belongs to a displayed step or finished example');
 });

@@ -16,6 +16,47 @@ import {
   pathLabel
 } from "../model/playbooks.js";
 import { runnerStepIconFile } from "./step-icons.js";
+import { finishedVisualFor, stepVisualsFor } from "../model/step-visuals.js";
+
+export function buildLessonFigure(h, visual, finished = false) {
+  if (!visual) return null;
+  const zoom = h("button", {
+    className: "lesson-example-zoom",
+    attributes: { type: "button", "aria-label": `Enlarge picture: ${visual.title}`, "aria-haspopup": "dialog" }
+  }, [
+    h("img", { attributes: { src: visual.src, alt: visual.alt, loading: "lazy", decoding: "async" } }),
+    h("span", { text: "Enlarge", attributes: { "aria-hidden": "true" } })
+  ]);
+  zoom.addEventListener("click", () => {
+      const close = h("button", { text: "Close picture", attributes: { type: "button" } });
+      const picture = h("img", { attributes: { src: visual.src, alt: visual.alt } });
+      const fullSize = h("button", { text: "View at full size", attributes: { type: "button", "aria-pressed": "false" } });
+      fullSize.addEventListener("click", () => {
+        const natural = picture.classList.toggle("natural-size");
+        fullSize.setAttribute("aria-pressed", String(natural));
+        fullSize.textContent = natural ? "Fit to screen" : "View at full size";
+      });
+      const dialog = h("dialog", { className: "lesson-example-dialog", attributes: { "aria-label": visual.title } }, [
+        h("div", { className: "lesson-dialog-controls" }, [h("strong", { text: visual.title }), fullSize, close]),
+        h("div", { className: "lesson-example-scroll", attributes: { tabindex: "0", "aria-label": visual.title } }, [picture]),
+        h("p", { text: visual.caption })
+      ]);
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => { dialog.remove(); zoom.focus(); }, { once: true });
+      zoom.ownerDocument.body.append(dialog);
+      dialog.showModal();
+      close.focus();
+  });
+  return h("figure", { className: "lesson-example", attributes: {
+    "aria-label": finished ? "Finished example" : "Step example"
+  } }, [
+    zoom,
+    h("figcaption", {}, [
+      h("strong", { text: finished ? `Finished example. ${visual.title}` : visual.title }),
+      h("span", { text: visual.caption })
+    ])
+  ]);
+}
 
 export function createBuilder(documentRef = globalThis.document) {
   if (!documentRef?.createElement) throw new Error("playbook-view-document-required");
@@ -114,6 +155,7 @@ export function buildLessonSteps(lesson, { audience = "student", documentRef, su
   const h = createBuilder(documentRef);
   let elapsed = 0;
   const stepHeading = subHeading === "h2" ? "h3" : "h4";
+  const visuals = stepVisualsFor(lesson);
   return h("ol", { className: "pb-steps" }, lesson.steps.map((step, index) => {
     const start = elapsed;
     elapsed += step.minutes;
@@ -125,6 +167,7 @@ export function buildLessonSteps(lesson, { audience = "student", documentRef, su
         h("span", { className: "pb-step-time", text: `${step.minutes} min`, attributes: { title: `Minutes ${start} to ${elapsed}` } })
       ]),
       list(h, step.directions, "pb-step-directions", true),
+      buildLessonFigure(h, visuals[index]),
       audience === "teacher" && step.teacherDirections.length
         ? h("section", { className: "pb-teacher-step" }, [h("h5", { text: "Teacher: say and do" }), list(h, step.teacherDirections, "plain-list", true)])
         : null
@@ -273,6 +316,7 @@ export function buildLessonCard(resolved, { audience = "student", grade = null, 
       teacherActions
     ]),
     student ? doneWhen(h, lesson, sub) : null,
+    buildLessonFigure(h, finishedVisualFor(lesson), true),
     student ? gradeTarget(h, lesson, grade, sub) : null,
     audience === "teacher" && lesson.prepRequired ? h("section", { className: "pb-callout pb-prep-required", attributes: { role: "note" } }, [
       h(sub, { text: "Preparation required" }),

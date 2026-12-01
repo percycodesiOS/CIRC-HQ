@@ -77,7 +77,7 @@ test("the handouts page imports no storage, schedule, cloud or teacher record mo
     assert.doesNotMatch(source, /\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|document\.cookie|\bfetch\(|firebase/i, file);
   }
   const html = await readFile(path.join(ROOT, "resources.html"), "utf8");
-  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/resources.js"]);
+  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/resources.js?v=20261201-illustrated-2"]);
   assert.doesNotMatch(html, /app\.js|firebase/);
   assert.equal(html.match(/https?:\/\/[^\s"'<>]+/gi), null, "the handouts page makes no third-party request");
 });
