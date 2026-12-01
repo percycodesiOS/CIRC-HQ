@@ -32,7 +32,13 @@ function resources(lesson) {
   return lesson.resources.filter(item=>teacher || !item.teacherOnly).map(item=>h('a',{className:'resource-link',href:item.url,target:'_blank',rel:'noopener'},item.label,h('small',{},item.description ?? '')));
 }
 function outline(lesson, expanded = false) {
-  return h('ol', {className:'outline'}, lesson.steps.map(item=>h('li',{},h('strong',{},`${item.label} · ${item.minutes} min`),expanded?list(item.directions):null)));
+  const pictures = stepVisualsFor(lesson);
+  return h('ol', {className:'outline'}, lesson.steps.map((item, index) => h('li', {},
+    h('strong', {}, `${item.label} · ${item.minutes} min`),
+    expanded && pictures[index] ? h('figure', {className:'paper-step-figure'},
+      h('img', {src:pictures[index].src, alt:pictures[index].alt, loading:'lazy'}),
+      h('figcaption', {}, pictures[index].caption)) : null,
+    expanded ? list(item.directions) : null)));
 }
 function gradeOptions(selected) {
   return [5,6].map(grade=>h('option',{value:grade,selected:grade===selected},`Grade ${grade} · CIRC`));
@@ -131,15 +137,20 @@ function render() {
   currentStep=Number.isInteger(requested)&&requested>=1&&requested<=lesson.steps.length?requested-1:0;
   document.title=`CIRC HQ | ${teacher?'Teacher guide: ':''}${lesson.title}`;
   document.querySelector('#guide-link').href=classroomLessonPath(lesson,!teacher);
-  root.replaceChildren(chooser(),h('section',{className:'intro'},
+  root.replaceChildren(h('section',{className:'intro'},
     h('div',{className:'badges'},h('span',{className:'badge'},`Grade ${lesson.grade}`),h('span',{className:'badge teal'},`${annual?`${selection.playbookName} · ${lesson.playbook.toUpperCase()}${lesson.meeting}`:`Visit ${lesson.visit}`} · ${lesson.minutes} minutes`)),
     p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),lessonGoal(lesson)),
-    teacher?teacherView(lesson):studentView(lesson),route());
+    teacher?teacherView(lesson):studentView(lesson),chooser(),route());
   document.querySelector('#grade').addEventListener('change',event=>navigate(Number(event.target.value),annual?selection.visit:undefined,selection.option));
   document.querySelector('#visit').addEventListener('change',event=>navigate(selection.grade,Number(event.target.value)));
   document.querySelector('#flex-choice')?.addEventListener('change',event=>navigate(selection.grade,selection.visit,event.target.value));
   document.querySelector('.chooser').addEventListener('submit',event=>event.preventDefault());
-  document.querySelector('#print').addEventListener('click',()=>window.print());
+  document.querySelector('#print').addEventListener('click', async () => {
+    const images = [...root.querySelectorAll('img')];
+    images.forEach(image => { image.loading = 'eager'; });
+    await Promise.allSettled(images.map(image => image.decode()));
+    window.print();
+  });
   if(teacher){
     document.querySelector('#copy-post').addEventListener('click',()=>copyText(document.querySelector('#post-text').value,'Post copied. Choose the correct existing CIRC post/channel in Teams before using it.'));
     document.querySelector('#copy-link').addEventListener('click',()=>copyText(new URL(classroomLessonPath(lesson),location.href).href,'Student lesson link copied.'));
@@ -181,9 +192,18 @@ function actionFigure(visual, className = '', eager = false) {
     h('span', {className:'zoom-label', 'aria-hidden':'true'}, 'Enlarge'));
   zoom.addEventListener('click', () => {
     const close = button('Close picture', 'close-step-picture');
+    const scale = h('button', {type:'button', 'aria-pressed':'false'}, 'View at full size');
+    const picture = h('div', {className:'picture-scroll', tabindex:'0', 'aria-label':visual.title},
+      h('img', {src:visual.src, alt:visual.alt}));
     const viewer = h('dialog', {className:'picture-viewer', 'aria-labelledby':'enlarged-title'},
       h('div', {className:'picture-viewer-header'}, h('h2', {id:'enlarged-title'}, visual.title), close),
-      h('img', {src:visual.src, alt:visual.alt}), p(visual.caption));
+      scale, picture, p(visual.caption));
+    scale.addEventListener('click', () => {
+      const full = picture.classList.toggle('natural-size');
+      scale.setAttribute('aria-pressed', String(full));
+      scale.textContent = full ? 'Fit picture to screen' : 'View at full size';
+      if (!full) picture.scrollTo(0, 0);
+    });
     close.addEventListener('click', () => viewer.close());
     viewer.addEventListener('close', () => { viewer.remove(); zoom.focus(); }, {once:true});
     document.body.append(viewer);

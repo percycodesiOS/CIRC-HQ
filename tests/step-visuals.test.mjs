@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classroomSelection } from '../src/model/classroom-lessons.js';
+import { classroomSelection, classroomLessons } from '../src/model/classroom-lessons.js';
+import { listMeetings } from '../src/model/playbooks.js';
 import { stepVisualsFor, finishedVisualFor } from '../src/model/step-visuals.js';
 import { STEP_IMAGE_FILES } from '../scripts/step-image-manifest.mjs';
 
@@ -23,4 +24,35 @@ test('both grades can see every cardboard action and the finished example', () =
     assertImage(finishedVisualFor(lesson));
     assert.match(finishedVisualFor(lesson).alt, /tab/i);
   }
+});
+
+test('every reachable class, flex choice and winter visit has a distinct picture for each step', () => {
+  const refs = new Map();
+  for (const grade of [5, 6]) {
+    for (const lesson of classroomLessons(grade)) refs.set(lesson.ref, lesson);
+    for (const playbook of ['a', 'b']) {
+      for (const {number, kind} of listMeetings(playbook)) {
+        const choices = kind === 'flex' ? ['catch-up', 'on-track'] : [''];
+        for (const option of choices) {
+          const query = new URLSearchParams({playbook, grade, meeting:number, option});
+          const {lesson} = classroomSelection(query);
+          refs.set(lesson.ref, lesson);
+        }
+      }
+    }
+  }
+  const paths = new Set();
+  for (const lesson of refs.values()) {
+    const pictures = stepVisualsFor(lesson);
+    assert.equal(pictures.length, lesson.steps.length, lesson.ref);
+    for (const picture of pictures) {
+      assertImage(picture);
+      assert.ok(!paths.has(picture.src), lesson.ref + ' repeated step asset ' + picture.src);
+      paths.add(picture.src);
+    }
+    const finish = finishedVisualFor(lesson);
+    assertImage(finish);
+    paths.add(finish.src);
+  }
+  assert.equal(paths.size, STEP_IMAGE_FILES.length, 'every released image belongs to a displayed step or finished example');
 });

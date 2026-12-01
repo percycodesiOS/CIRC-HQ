@@ -175,6 +175,9 @@
 .picture-viewer-header h2 { font-size: clamp(16px, 3vw, 24px); margin: 0; }
 .picture-viewer-header button { white-space: nowrap; }
 .picture-viewer img { display: block; width: 100%; height: auto; margin: .65rem 0; }
+.picture-scroll { overflow: auto; max-height: 64dvh; }
+.picture-scroll.natural-size img { width: auto; min-width: 100%; max-width: none; }
+.picture-viewer-header { margin-bottom: .6rem; }
 @media (max-width:760px) {
   .goal-and-example { grid-template-columns: 1fr; }
   .action-figure { margin-bottom: .75rem; }
@@ -183,4 +186,6 @@
   .picture-viewer, .zoom-label { display: none; }
   .goal-and-example { grid-template-columns: 1fr 1fr; }
   .action-figure { break-inside: avoid; max-width: 95mm; }
+  .paper-step-figure { margin: .4em 0; break-inside: avoid; max-width: 105mm; }
+  .paper-step-figure img { display: block; width: 100%; }
 }
