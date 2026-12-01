@@ -78,13 +78,17 @@ export async function renderHandoutPdf(page, entry) {
     // Chromium embeds WebP as a much larger RGB image in print output.
     // Keep the source pixels and compress the print copy for a phone download.
     const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
+    // Figures print about four inches wide. Keep roughly 180 pixels per
+    // printed inch while staying within the student handout's mobile budget.
+    const scale = Math.min(1, 740 / image.naturalWidth, 560 / image.naturalHeight);
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
     const context = canvas.getContext("2d");
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0);
-    image.src = canvas.toDataURL("image/jpeg", 0.84);
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.src = canvas.toDataURL("image/jpeg", 0.8);
     await image.decode();
   })));
   await page.evaluate(() => document.fonts?.ready);
