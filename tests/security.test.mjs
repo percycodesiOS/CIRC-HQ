@@ -11,6 +11,7 @@ import { pathToFileURL } from "node:url";
 import * as access from "../src/model/access.js";
 import * as devServer from "../scripts/dev-server.mjs";
 import { HANDOUT_FILES } from "../scripts/handout-manifest.mjs";
+import { STEP_IMAGE_MODULES, STEP_IMAGE_FILES } from "../scripts/step-image-manifest.mjs";
 import { createClassroomProjection, createInitialState } from "../src/model/state.js";
 import { validateTeacherPlan } from "../src/model/teacher-plan.js";
 import { assertCloudDomainShape } from "../src/storage/cloud-domains.js";
@@ -500,7 +501,9 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "src/resources.js",
     "assets/fonts/fredoka-latin.woff2",
     "assets/fonts/nunito-sans-latin.woff2",
-    ...HANDOUT_FILES
+    ...STEP_IMAGE_MODULES,
+  ...STEP_IMAGE_FILES,
+  ...HANDOUT_FILES
   ].sort());
   assert.equal(HANDOUT_FILES.length, 174, "87 scheduled or optional lessons, one PDF and one response sheet each");
   assert.ok(HANDOUT_FILES.every(file => /^assets\/handouts\/CIRC-[A-Za-z0-9-]+-(?:Student\.pdf|Response\.docx)$/.test(file)));
@@ -587,7 +590,7 @@ test("public verifier has a recursive-safe sanitized gate contract", () => {
 
 test("reviewed visual assets are exact and opaque files fail closed", async (context) => {
   assert.equal(typeof verifier.inspectAssetLocks, "function");
-  const lockedAssets = 16 + 4 + 3 + 9 + HANDOUT_FILES.length;
+  const lockedAssets = 16 + 4 + 3 + 9 + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

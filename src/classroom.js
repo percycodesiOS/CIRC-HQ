@@ -1,6 +1,7 @@
 import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
   classroomPlaybookPath, classroomLessonPath, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
 import { buildStudentLink, getPlaybook } from './model/playbooks.js';
+import { stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 
 // Insert all lesson content as text nodes, never HTML.
 function h(tag, attrs = {}, ...children) {
@@ -132,7 +133,7 @@ function render() {
   document.querySelector('#guide-link').href=classroomLessonPath(lesson,!teacher);
   root.replaceChildren(chooser(),h('section',{className:'intro'},
     h('div',{className:'badges'},h('span',{className:'badge'},`Grade ${lesson.grade}`),h('span',{className:'badge teal'},`${annual?`${selection.playbookName} · ${lesson.playbook.toUpperCase()}${lesson.meeting}`:`Visit ${lesson.visit}`} · ${lesson.minutes} minutes`)),
-    p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),p(lesson.goal,'goal')),
+    p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),lessonGoal(lesson)),
     teacher?teacherView(lesson):studentView(lesson),route());
   document.querySelector('#grade').addEventListener('change',event=>navigate(Number(event.target.value),annual?selection.visit:undefined,selection.option));
   document.querySelector('#visit').addEventListener('change',event=>navigate(selection.grade,Number(event.target.value)));
@@ -163,9 +164,38 @@ function teachingFigure(visual) {
   return h('figure',{className:'teaching-figure'},h('a',{href:url,target:'_blank',rel:'noopener','aria-label':'Enlarge: '+visual.title},
     h('img',{src:url,alt:visual.title,loading:'lazy'})),h('figcaption',{},p(visual.caption),link('Enlarge image',url,{target:'_blank',rel:'noopener'})));
 }
+function lessonGoal(lesson) {
+  const example = finishedVisualFor(lesson);
+  const goal = h('div', {className:'goal-details'}, h('h2', {}, 'Today’s goal'),
+    p(lesson.goal, 'goal'), h('h3', {}, 'What to show your teacher'), p(lesson.turnIn));
+  return h('div', {className:'goal-and-example'}, goal,
+    example ? h('div', {className:'finish-example'}, h('h2', {}, 'What yours could look like'),
+      actionFigure(example, 'finished-figure', true)) : null);
+}
+
+function actionFigure(visual, className = '', eager = false) {
+  if (!visual) return null;
+  const zoom = h('button', {type:'button', className:'picture-zoom',
+    'aria-label':'Enlarge picture: '+visual.title, 'aria-haspopup':'dialog'},
+    h('img', {src:visual.src, alt:visual.alt, loading:eager?'eager':'lazy', decoding:'async'}),
+    h('span', {className:'zoom-label', 'aria-hidden':'true'}, 'Enlarge'));
+  zoom.addEventListener('click', () => {
+    const close = button('Close picture', 'close-step-picture');
+    const viewer = h('dialog', {className:'picture-viewer', 'aria-labelledby':'enlarged-title'},
+      h('div', {className:'picture-viewer-header'}, h('h2', {id:'enlarged-title'}, visual.title), close),
+      h('img', {src:visual.src, alt:visual.alt}), p(visual.caption));
+    close.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('close', () => { viewer.remove(); zoom.focus(); }, {once:true});
+    document.body.append(viewer);
+    viewer.showModal();
+    close.focus();
+  });
+  return h('figure', {className:'action-figure '+className}, zoom, h('figcaption', {}, visual.caption));
+}
 function teacherView(lesson) {
   const gradeTarget=lesson.adapt?.['grade'+lesson.grade];
   const skillVisual=classroomTeachingVisual(lesson.ref);
+  const stepVisuals = stepVisualsFor(lesson);
   return h('div',{},h('div',{className:'button-row'},link('Open class screen →',classroomLessonPath(lesson),{className:'primary-link'}),button('Copy student link','copy-link')),
     h('div',{className:'teacher-grid'},
       card(title('1. Prepare the room'),list(lesson.prep),smallTitle('Supplies'),list(lesson.materials),lesson.prepRequired?p(lesson.prepRequired,'notice'):null,smallTitle('Safety'),p(lesson.safety)),
@@ -174,7 +204,8 @@ function teacherView(lesson) {
         details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
       skillVisual?h('section',{className:'card wide'},title(skillVisual.title),teachingFigure(skillVisual)):null,
       h('section',{className:'card wide'},title(`3. Teach the ${lesson.minutes}-minute lesson`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},
-        h('h3',{},h('span',{},`${index+1}. ${item.label}`),h('span',{className:'timing'},`${item.minutes} min`)),list(item.directions),
+        h('h3',{},h('span',{},`${index+1}. ${item.label}`),h('span',{className:'timing'},`${item.minutes} min`)),
+        actionFigure(stepVisuals[index], 'teacher-step-figure'), list(item.directions),
         item.teacherDirections?.length?h('div',{className:'teacher-cue'},h('strong',{},'Your cue'),list(item.teacherDirections)):null))),
       h('section',{className:'card check wide'},title('4. Check the work and reset'),p(lesson.turnIn),p(lesson.success),
         lesson.cleanup?.length?details('Cleanup directions',list(lesson.cleanup)):null,details('If something does not work',p(lesson.fallback),paperView(lesson))),
@@ -196,8 +227,11 @@ function renderStep(focus=false) {
   document.querySelector('#step-card').replaceChildren(
     h('div',{className:'step-count'},h('strong',{},`STEP ${currentStep+1} OF ${lesson.steps.length}`),h('span',{},`${item.minutes} minutes · Follow your teacher`)),
     h('div',{className:'progress','aria-hidden':true},h('span',{style:`width:${(currentStep+1)/lesson.steps.length*100}%`})),
-    h('h2',{id:'step-title',tabindex:'-1'},item.label),h('ul',{className:'directions'},item.directions.map(value=>h('li',{},value))),
-    ...(lesson.ref==='classroom:tank-kickoff'&&currentStep===1?[exampleView()]:[]),
+    h('h2',{id:'step-title',tabindex:'-1'},item.label),
+    actionFigure(stepVisualsFor(lesson)[currentStep], 'student-step-figure', true),
+    h('ul',{className:'directions'},item.directions.map(value=>h('li',{},value))),
+    item.teacherDirections?.length ? details('What to demonstrate', list(item.teacherDirections)) : null,
+    ...(lesson.ref==='classroom:tank-kickoff'&&currentStep===1&&!stepVisualsFor(lesson)[currentStep]?[exampleView()]:[]),
     h('div',{className:'timer screen-only'},h('output',{id:'timer','aria-label':'Time remaining'},`${item.minutes}:00`),button('Start timer','timer-toggle'),h('span',{},'Optional timer on this screen')));
   remaining=item.minutes*60;
   const previous=document.querySelector('#previous'),next=document.querySelector('#next');

@@ -6,12 +6,17 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { getPublicStaticManifest } from "./dev-server.mjs";
 import { HANDOUT_ASSETS, HANDOUT_FILES } from "./handout-manifest.mjs";
+import { STEP_IMAGE_MODULES, STEP_IMAGE_FILES, STEP_IMAGE_LOCKS } from "./step-image-manifest.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const LEGACY_NORMALIZED_SHA256 =
   "6E7FF5AA3B15A57A44F0D3351C6C6A5A3B3D14813E9B5616AF3D138C5E41B69F";
 const EXPECTED_ROOT_GITIGNORE = "/.superpowers/\n/.worktrees/\n/.firebase/\n/.firebaserc\n/firebase-debug.log\n/firestore-debug.log\n/ui-debug.log\n/node_modules/\n";
 const ALLOWED_UNTRACKED = new Set([
+  "scripts/step-image-manifest.mjs",
+  "tests/step-visuals.test.mjs",
+  ...STEP_IMAGE_MODULES,
+  ...STEP_IMAGE_FILES,
   "operation.html",
   "src/operation.js",
   "classroom.html",
@@ -297,9 +302,13 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "src/resources.js",
   "assets/fonts/fredoka-latin.woff2",
   "assets/fonts/nunito-sans-latin.woff2",
+  ...STEP_IMAGE_MODULES,
+  ...STEP_IMAGE_FILES,
   ...HANDOUT_FILES
 ].sort());
 const REVIEWED_CANDIDATE_MANIFEST = new Set([
+  "scripts/step-image-manifest.mjs",
+  "tests/step-visuals.test.mjs",
   "tests/classroom.test.mjs",
   "scripts/build-classroom-sheets.py",
   ".gitattributes",
@@ -443,6 +452,7 @@ const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/guides/CIRC-Tank-First-Idea.pdf","CA77B3A8EC560418A1DCD808E6289A9DB5E95F9ADCB3C5E5175F0FC0D7ABE123"],
   ["assets/guides/CIRC-Basket-Build.pdf","5EEB55F5E8635AA877A6A36B3482236CB8B55A470BD5FF6C16CD0776B1EC48E6"],
   ["assets/guides/CIRC-Quick-Draw-Observations.pdf","8482BF54ACB21A6E30B02FD74CC6F2ABBACA762CD4DA0C682BC06B470102A3A0"],
+  ...STEP_IMAGE_LOCKS,
   ...HANDOUT_ASSETS,
   ["assets/fonts/fredoka-latin.woff2", "99D6C78E043710D4F83ED90716779798B7B04EB690F73E0AD0E8F32D1F0E98C2"],
   ["assets/fonts/nunito-sans-latin.woff2", "C9746AD68C8A1A94E9D8981AE5093FD4DF05B6809E8B5AFECD08DF1A3BDB7E62"],

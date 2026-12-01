@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { HANDOUT_FILES } from "./handout-manifest.mjs";
+import { STEP_IMAGE_MODULES, STEP_IMAGE_FILES } from "./step-image-manifest.mjs";
 
 export const DEV_SERVER_HOST = "127.0.0.1";
 export const DEFAULT_PORT = 4273;
@@ -161,6 +162,8 @@ const PUBLIC_STATIC_FILES = new Set([
   "src/resources.js",
   "assets/fonts/fredoka-latin.woff2",
   "assets/fonts/nunito-sans-latin.woff2",
+  ...STEP_IMAGE_MODULES,
+  ...STEP_IMAGE_FILES,
   ...HANDOUT_FILES
 ]);
 
