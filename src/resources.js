@@ -32,8 +32,8 @@ export const GUIDES = Object.freeze([
     pages: 201,
     audience: "Teacher",
     status: "current",
-    statusLabel: "Updated November 28",
-    note: "Teacher prompts, materials, safety, evidence and paper paths for scheduled lessons in Playbooks A and B. Grade 5 turbine lessons run alongside Grade 6 CIRC Tank. Both grades build and test an Operation-style Makey Makey game. Print only the lesson you need."
+    statusLabel: "Updated December 1",
+    note: "Illustrated teaching steps, finished examples, classroom routines and paper alternatives for both playbooks and the earlier grade links. Grade 5 turbine lessons run alongside Grade 6 CIRC Tank. Both grades build and test an Operation-style Makey Makey game. Print only the lesson you need."
   },
   {
     title: "Classroom screen cards",
@@ -41,8 +41,8 @@ export const GUIDES = Object.freeze([
     pages: 746,
     audience: "Projection",
     status: "current",
-    statusLabel: "Updated November 28",
-    note: "Landscape deck with one large step per page and a bookmark for each scheduled lesson. Includes the turbine and CIRC Tank lessons and both grades’ Makey Makey games. Project the lesson you need."
+    statusLabel: "Updated December 1",
+    note: "Project one illustrated step at a time. Bookmarks cover both playbooks, earlier grade links, the two opening rotations and the paper alternatives."
   },
   {
     title: "Build stations: student packet",
