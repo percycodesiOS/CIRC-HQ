@@ -2,6 +2,8 @@
 // render a tagged, bookmarked PDF with Chromium. Student content only: no
 // teacher moves, preparation notes, teacher-only links or class records.
 import { DESIGN_STAGES, STRANDS, buildStudentLink, getLessonForRef } from "../src/model/playbooks.js";
+import { stepVisualsFor, finishedVisualFor } from "../src/model/step-visuals.js";
+import { paperStepVisuals } from "../src/model/paper-step-visuals.js";
 
 // System fonts by default: the build then needs no network, and the PDF
 // embeds small TrueType subsets. CIRC_HANDOUT_WEB_FONTS=1 uses the site's
@@ -35,18 +37,22 @@ function stepKindClass(step) {
   return "step-work";
 }
 
-function paperPathSection(path) {
+function paperPathSection(path, pictures, figure) {
   if (!path) return "";
+  if (pictures?.length !== path.directions.length) throw new Error("Missing picture for a paper-path direction");
   const head = path.data.columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join("");
   const rows = path.data.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
   return `<section class="box paper" aria-labelledby="paper-path">
     <h2 id="paper-path">${escapeHtml(path.title ?? "No-fan paper path")}</h2>
     <p class="note">${escapeHtml(path.note)}</p>
     <p><strong>Goal:</strong> ${escapeHtml(path.goal)}</p>
-    ${list(path.directions, { ordered: true })}
+    <ol class="paper-directions">${path.directions.map((direction, i) => `<li>${escapeHtml(direction)}${figure(pictures[i])}</li>`).join("")}</ol>
+    <div class="paper-evidence"><h3>Check your paper evidence</h3>
+    ${figure(pictures.at(-1))}
     <p><strong>Keep:</strong> ${escapeHtml(path.evidence)}</p>
     <p class="note">${path.title ? "" : escapeHtml(path.data.label) + " "}Unit: ${escapeHtml(path.data.unit)}</p>
     <table><caption>${escapeHtml(path.data.label)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+    </div>
   </section>`;
 }
 
@@ -67,7 +73,7 @@ export function labPresentation(entry) {
   return {accent:colors[0], ink:colors[1], tint:colors[2], visit, guides:[guide(5),guide(6)]};
 }
 
-export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_WEB_FONTS === "1" } = {}) {
+export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_WEB_FONTS === "1", imageSource = src => src } = {}) {
   const lesson = getLessonForRef(entry.ref);
   if (!lesson) throw new Error(`No lesson for ${entry.ref}`);
   const bodyFont = webFonts ? WEB_BODY : SYSTEM_BODY;
@@ -79,8 +85,13 @@ export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_W
   const stages = DESIGN_STAGES.map(stage => `<li class="${lesson.stages.includes(stage.id) ? "on" : ""}">${escapeHtml(stage.label)}</li>`).join("");
   const places = entry.places.map(place => escapeHtml(place.label)).join("; ");
   const studentLinks = (lesson.resources ?? []).filter(resource => !resource.teacherOnly);
+  const pictures = stepVisualsFor(entry);
+  const finish = finishedVisualFor(entry);
+  if (pictures.length !== lesson.steps.length || !finish) throw new Error("Missing handout pictures for " + entry.ref);
+  const figure = picture => `<figure class="instruction-picture"><img src="${escapeHtml(imageSource(picture.src))}" alt="${escapeHtml(picture.alt)}"><figcaption>${escapeHtml(picture.caption)}</figcaption></figure>`;
   const steps = lesson.steps.map((step, index) => `<li class="step ${stepKindClass(step)}">
       <div class="step-head"><span class="num" aria-hidden="true">${index + 1}</span><h3>Step ${index + 1}: ${escapeHtml(step.label)}</h3><span class="min">${step.minutes} min</span></div>
+      ${figure(pictures[index])}
       ${list(step.directions)}
     </li>`).join("");
   const gradeTargets = lesson.adapt.grade5 !== undefined
@@ -95,7 +106,7 @@ export function renderHandoutHtml(entry, { webFonts = process.env.CIRC_HANDOUT_W
     : "";
   const linksWithPaperPath = lesson.paperPath?.title && otherLinks.length === 1;
   const links = linkList && !linksWithPaperPath
-    ? `<section class="box links" aria-labelledby="links"><h2 id="links">Links and examples</h2>${linkList}</section>`
+    ? `<section class="box links" aria-labelledby="links"><h2 id="links">Links and examples</h2>${figure(finish)}${linkList}</section>`
     : "";
   const fileName = `CIRC-${entry.stem}-Student.pdf`;
   return `<!doctype html>
@@ -134,8 +145,8 @@ ${fontLink}
   .turnin { background: #eaf3ff; border: 1.5pt solid ${accent}; }
   .paper { border-style: dashed; }
   .next { background: #f5ffd0; border-color: #c9d86a; }
-  .safe { background: #fff4e0; border-color: #e3b76b; color: #5a3600; }
-  .safe h2 { color: #5a3600; }
+  .safe { background: #fff8d6; border-color: #f5cf46; color: #102b50; }
+  .safe h2 { color: #102b50; }
   .grade { border-left: 4pt solid ${accent}; }
   .steps-head { display: flex; justify-content: space-between; align-items: baseline; margin: 2pt 0 6pt; }
   .steps-head span { font-size: 9pt; font-weight: 800; color: #52618a; }
@@ -143,17 +154,17 @@ ${fontLink}
   .step { padding: 7pt 9pt; border: 1pt solid #b9c3d2; border-left: 4pt solid ${accent}; border-radius: 6pt; break-inside: avoid; }
   .step-exit { border-left-color: #2e8f5b; }
   .step-quiet { border-left-color: #8a97ab; }
-  .step-safety { border-left-color: #d89b2b; }
+  .step-safety { border-left-color: #f5cf46; }
   .step-head { display: grid; grid-template-columns: auto 1fr auto; gap: 6pt; align-items: center; margin-bottom: 3pt; }
   .num { display: inline-grid; place-items: center; width: 18pt; height: 18pt; border-radius: 50%; background: ${accent}; color: #fff; font-weight: 800; font-size: 10pt; }
   .step-exit .num { background: #2e8f5b; }
   .step-quiet .num { background: #52618a; }
-  .step-safety .num { background: #b4600f; }
+  .step-safety .num { background: #f5cf46; color: #102b50; }
   .min { font-size: 9pt; font-weight: 800; color: #52618a; white-space: nowrap; }
   .step ul { font-size: 10.5pt; }
   .after { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt; margin-top: 8pt; }
   .after .box p, .after .box li { font-size: 10.5pt; }
-  .note { font-weight: 700; color: #5a3600; font-size: 9.5pt; }
+  .note { font-weight: 700; color: #102b50; font-size: 9.5pt; }
   table { width: 100%; border-collapse: collapse; margin-top: 4pt; font-size: 9.5pt; }
   caption { text-align: left; font-weight: 800; padding-bottom: 2pt; }
   th, td { border: 0.75pt solid #b9c3d2; padding: 2pt 5pt; text-align: left; }
@@ -175,6 +186,25 @@ ${lab ? `header { background:${HQ_BLUE}; border:0; border-right:18pt solid ${lab
   .grade,.turnin { border-color:${lab.accent};background:${lab.tint}; }
   .teacher-links { border-top:2pt solid ${HQ_BLUE};padding-top:6pt;margin-top:8pt;color:#102B50;font-size:9pt; }
   .teacher-links a { color:#174784;text-decoration:underline;font-weight:700; }` : ""}
+  .instruction-picture { margin: 5pt 0 7pt; break-inside: avoid; }
+  .instruction-picture img { display: block; width: 100%; height: auto; }
+  .instruction-picture figcaption { margin-top: 3pt; color: #26475e; font-size: 9pt; line-height: 1.25; }
+  .finished-work { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 12pt; }
+  .finished-work .instruction-picture { margin: 0; }
+  .steps { display: block; }
+  .step { display: grid; grid-template-columns: 1fr 1.4fr; grid-template-rows: auto 1fr; align-items: start; column-gap: 12pt; margin-bottom: 7pt; }
+  .step-head { grid-column: 1; grid-row: 1; }
+  .step .instruction-picture { grid-column: 2; grid-row: 1 / 3; }
+  .step ul { grid-column: 1; grid-row: 2; }
+  .paper { break-inside: auto; }
+  .paper-directions li { break-inside: avoid; }
+  .paper-directions .instruction-picture { max-width: 330pt; }
+  .paper-evidence { break-inside: avoid; }
+  .paper-evidence .instruction-picture, .links .instruction-picture { width: 270pt; }
+  .after { break-before: page; align-content: start; }
+  .after .turnin { grid-column: 1 / -1; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 12pt; }
+  .after .turnin .instruction-picture { margin: 0; }
+  .paper-directions li, .paper-evidence table { break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -188,6 +218,7 @@ ${lab ? `header { background:${HQ_BLUE}; border:0; border-right:18pt solid ${lab
   </div>
 </header>
 <main>
+  <section class="box finished-work"><div><h2>What yours could look like</h2><p>${escapeHtml(lesson.turnIn)}</p></div>${figure(finish)}</section>
   <div class="top">
     <section class="box done" aria-labelledby="done-when"><h2 id="done-when">You are done when</h2><p>${escapeHtml(lesson.success)}</p></section>
     <section class="box" aria-labelledby="you-will-use"><h2 id="you-will-use">You will use</h2>${list(lesson.materials)}</section>
@@ -197,14 +228,14 @@ ${lab ? `header { background:${HQ_BLUE}; border:0; border-right:18pt solid ${lab
     <ol class="steps">${steps}</ol>
   </section>
   <div class="after">
-    <section class="box turnin" aria-labelledby="turn-in"><h2 id="turn-in">What to turn in</h2><p>${escapeHtml(lesson.turnIn)}</p></section>
+    <section class="box turnin" aria-labelledby="turn-in"><div><h2 id="turn-in">What to turn in</h2><p>${escapeHtml(lesson.turnIn)}</p></div>${figure(finish)}</section>
     <section class="box paper" aria-labelledby="another-way"><h2 id="another-way">No computer? Another way to do it</h2><p>${escapeHtml(lesson.fallback)}</p>${linksWithPaperPath ? linkList : ""}</section>
     <section class="box next" aria-labelledby="next-challenge"><h2 id="next-challenge">Finished early? Next challenge</h2><p>${escapeHtml(lesson.extension)}</p></section>
     <section class="box safe" aria-labelledby="stay-safe"><h2 id="stay-safe">Stay safe</h2><p>${escapeHtml(lesson.safety)}</p></section>
     ${gradeTargets}
     <section class="box" aria-labelledby="help"><h2 id="help">Stuck? Try this order</h2><ol><li>Read the step again, out loud if you can.</li><li>Ask a partner at your table.</li><li>Raise your hand. Keep working on the next part while you wait.</li></ol></section>
   </div>
-  ${paperPathSection(lesson.paperPath)}
+  ${paperPathSection(lesson.paperPath, paperStepVisuals[entry.ref], figure)}
   ${links}
   ${lab ? `<p class="teacher-links"><strong>Step-by-step teacher guide · Playbook B, visit ${lab.visit}</strong> &nbsp; <a href="${escapeHtml(lab.guides[0])}">Grade 5</a> &nbsp; <a href="${escapeHtml(lab.guides[1])}">Grade 6</a></p>` : ""}
 </main>

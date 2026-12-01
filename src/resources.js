@@ -29,7 +29,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Full-year teacher guide",
     file: "assets/guides/CIRC-Teacher-Guide.pdf",
-    pages: 201,
+    pages: 402,
     audience: "Teacher",
     status: "current",
     statusLabel: "Updated December 1",
@@ -38,7 +38,7 @@ export const GUIDES = Object.freeze([
   {
     title: "Classroom screen cards",
     file: "assets/guides/CIRC-Classroom-Cards.pdf",
-    pages: 746,
+    pages: 849,
     audience: "Projection",
     status: "current",
     statusLabel: "Updated December 1",

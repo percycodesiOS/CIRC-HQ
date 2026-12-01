@@ -1,16 +1,18 @@
 // Build one editable Word response sheet per unique lesson, for Teams
-// assignments where students type their answers. Pure Node: the .docx is a
+// assignments where students type their answers. Pillow prepares the pictures; the .docx is a
 // small stored (uncompressed) zip with fixed timestamps, so a rebuild from
 // unchanged lesson data produces identical bytes and the asset lock holds.
 //
 //   node scripts/build-response-sheets.mjs
 //   node scripts/build-response-sheets.mjs --only Logo-to-Jingle
 import { mkdir, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { HANDOUT_FOLDER, listHandouts } from "../src/model/lesson-finder.js";
 import { getLessonForRef } from "../src/model/playbooks.js";
+import { stepVisualsFor, finishedVisualFor } from "../src/model/step-visuals.js";
 import { HQ_BLUE, labPresentation } from "./handout-template.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -88,14 +90,55 @@ export function buildZip(entries) {
 }
 
 const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const DRAW = "http://schemas.openxmlformats.org/drawingml/2006";
+const WORD_PICTURE_NAMESPACES = `xmlns:r="${REL}" xmlns:wp="${DRAW}/wordprocessingDrawing" xmlns:a="${DRAW}/main" xmlns:pic="${DRAW}/picture"`;
+const converted = new Map();
+
+function picturesFor(entry) {
+  const lesson = getLessonForRef(entry.ref);
+  const steps = stepVisualsFor(entry);
+  const final = finishedVisualFor(entry);
+  if (steps.length !== lesson.steps.length || !final?.src) throw new Error("Pictures incomplete for " + entry.ref);
+  if (labForms[entry.stem]) return [{ ...final, tag: "sample" }];
+  const prompts = lesson.steps.map((step, index) => ({ step, index }))
+    .filter(({step}) => step.kind === "work" || step.kind === "exit").slice(0, 3);
+  const sample = entry.ref === "year:circ-cardboard" ? steps[0] : final;
+  return [...prompts.map(({index}) => ({...steps[index], tag:"step" + (index + 1)})), {...sample, tag:"sample"}];
+}
+
+function loadPictures(visuals) {
+  const paths = [...new Set(visuals.map(v => v.src))].filter(src => !converted.has(src));
+  if (!paths.length) return;
+  const python = process.env.CIRC_PYTHON || (process.platform === "win32" ? "python" : "python3");
+  const result = execFileSync(python, [path.join(ROOT, "scripts", "word-picture.py")], {
+    input: JSON.stringify(paths.map(src => path.join(ROOT, ...src.split("/")))), maxBuffer: 128 * 1024 * 1024
+  });
+  JSON.parse(result).forEach(([width, height, encoded], i) => converted.set(paths[i], {width, height, bytes:Buffer.from(encoded, "base64")}));
+}
+
+function drawing(visual, position, inches, maxHeight = 4) {
+  const image = converted.get(visual.src);
+  const scale = Math.min(inches / image.width, maxHeight / image.height) * 914400;
+  const width = Math.round(image.width * scale), height = Math.round(image.height * scale);
+  const attributes = `name="${xml(visual.title)}" descr="${xml(visual.alt)}"`;
+  return `<w:p><w:pPr><w:keepNext/><w:spacing w:before="20" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${width}" cy="${height}"/><wp:docPr id="${position}" ${attributes}/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="${DRAW}/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${position}" ${attributes}/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="image${position}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${width}" cy="${height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+}
+
+function illustratedPrompt(text, visual) {
+  const column = (width, content) => `<w:tc><w:tcPr><w:tcW w:w="${width}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${content}</w:tc>`;
+  return '<w:tbl><w:tblPr><w:tblW w:w="10080" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="4920"/><w:gridCol w:w="5160"/></w:tblGrid><w:tr>' +
+    column(4920, paragraph(run(text, {size:21}), {after:30})) +
+    column(5160, drawing(visual, 1, 3.5, 1.07) + paragraph(run("Worked example", {size:16,color:"175FB5"}), {after:16})) + '</w:tr></w:tbl>';
+}
 
 function run(text, { bold = false, color = null, size = null } = {}) {
   const props = [bold ? "<w:b/>" : "", color ? `<w:color w:val="${color}"/>` : "", size ? `<w:sz w:val="${size}"/>` : ""].join("");
   return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ""}<w:t xml:space="preserve">${xml(text)}</w:t></w:r>`;
 }
 
-function paragraph(runs, { style = null, after = 120 } = {}) {
-  const props = `<w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}<w:spacing w:after="${after}"/></w:pPr>`;
+function paragraph(runs, { style = null, after = 120, keepNext = false } = {}) {
+  const props = `<w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}${keepNext ? "<w:keepNext/>" : ""}<w:spacing w:after="${after}"/></w:pPr>`;
   return `<w:p>${props}${Array.isArray(runs) ? runs.join("") : runs}</w:p>`;
 }
 
@@ -103,8 +146,8 @@ function heading(text, level = 1) {
   return paragraph(run(text), { style: `Heading${level}`, after: 80 });
 }
 
-function bullet(text) {
-  return `<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="60"/></w:pPr>${run(text)}</w:p>`;
+function bullet(text, keepNext = false) {
+  return `<w:p><w:pPr><w:pStyle w:val="ListParagraph"/>${keepNext ? "<w:keepNext/>" : ""}<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="60"/></w:pPr>${run(text)}</w:p>`;
 }
 
 // A one-cell table with a minimum height is the answer box students type in.
@@ -169,7 +212,7 @@ function labEvidenceTable(form, theme) {
     '</w:tblBorders><w:tblCellMar><w:left w:w="125" w:type="dxa"/><w:right w:w="125" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + rows + '</w:tbl>';
 }
 
-function labResponseSheet(lesson, form, theme) {
+function labResponseSheet(lesson, form, theme, visual) {
   const label = text => run(text, { bold: true, color: "102B50" });
   const guideLink = grade => '<w:hyperlink r:id="guide' + grade + '"><w:r><w:rPr><w:b/><w:color w:val="174784"/><w:u w:val="single"/><w:sz w:val="18"/></w:rPr><w:t>Grade ' + grade + '</w:t></w:r></w:hyperlink>';
   const banner = '<w:p><w:pPr><w:shd w:val="clear" w:fill="' + HQ_BLUE.slice(1) + '"/><w:spacing w:before="70" w:after="70"/><w:ind w:left="80"/></w:pPr>' + run("CIRC HQ  /  PLAYBOOK B  /  VISIT " + theme.visit, { bold:true, color:"102B50", size:20 }) + "</w:p>";
@@ -179,7 +222,7 @@ function labResponseSheet(lesson, form, theme) {
     paragraph(run(lesson.title, { color: "101820" }), { style: "Title", after: 85 }),
     paragraph(run(lesson.goal), { after: 100 }),
     paragraph(run("Name or team  ____________________     Class  ______________     Grade  5  /  6"), { after: 130 }),
-    paragraph(run(form.instructions), { after: 140 }),
+    illustratedPrompt(form.instructions, visual),
     labEvidenceTable(form, theme),
     paragraph(run(" "), { after: 25 }),
     paragraph(label(form.prompt), { after: 15 }),
@@ -191,13 +234,14 @@ function labResponseSheet(lesson, form, theme) {
     paragraph([label("Turn in   "), run(lesson.turnIn)], { after: 55 }),
     paragraph([run("Step-by-step teacher guide  /  B" + theme.visit + "   ", { bold:true, color:"102B50", size:18 }),guideLink(5),run("   /   ",{size:18}),guideLink(6)], {after:0})
   ].join("");
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + body +
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + ' ' + WORD_PICTURE_NAMESPACES + '><w:body>' + body +
     '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="830" w:right="1080" w:bottom="830" w:left="1080" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>';
 }
 
-export function responseSheetXml(entry) {
+export function responseSheetXml(entry, pictures = picturesFor(entry)) {
   const lesson = getLessonForRef(entry.ref);
-  if (labForms[entry.stem]) return labResponseSheet(lesson, labForms[entry.stem], labPresentation(entry));
+  loadPictures(pictures);
+  if (labForms[entry.stem]) return labResponseSheet(lesson, labForms[entry.stem], labPresentation(entry), pictures[0]);
   const workSteps = lesson.steps.filter(step => step.kind === "work" || step.kind === "exit");
   const body = [
     paragraph(run("CIRC HQ response sheet", { bold: true, color: "175FB5", size: 18 }), { after: 40 }),
@@ -209,12 +253,16 @@ export function responseSheetXml(entry) {
     answerBox("My plan, in one or two sentences", 3),
     heading("While you work"),
     ...workSteps.slice(0, 3).flatMap((step, index) => [
-      paragraph([run(`Step ${lesson.steps.indexOf(step) + 1}: ${step.label}`, { bold: true }), run(` (${step.minutes} min)`, { color: "52618A" })], { after: 60 }),
-      ...step.directions.map(direction => bullet(direction)),
+      paragraph([run(`Step ${lesson.steps.indexOf(step) + 1}: ${step.label}`, { bold: true }), run(` (${step.minutes} min)`, { color: "52618A" })], { after: 60, keepNext: true }),
+      ...step.directions.map(direction => bullet(direction, true)),
+      drawing(pictures[index], index + 1, 6.65, 2.4),
+      paragraph(run(pictures[index].caption, {color:"175FB5",size:19}), {after:70}),
       answerBox(index === 0 ? "What I did or decided" : index === 1 ? "What I noticed or measured" : "What I changed and why", 3)
     ]),
-    heading("What to turn in"),
-    paragraph(run(lesson.turnIn)),
+    paragraph(run("What to turn in"), { style: "Heading1", after: 80, keepNext: true }),
+    paragraph(run(lesson.turnIn), { keepNext: true }),
+    drawing(pictures.at(-1), pictures.length, 6.65, 2.4),
+    paragraph(run("Worked example. " + pictures.at(-1).caption, {color:"175FB5",size:19}), {after:70}),
     answerBox("Where my work is, or what I shared with my teacher", 2),
     heading("You are done when"),
     ...sentences(lesson.success).map(line => bullet(`[ ]  ${line}`)),
@@ -229,7 +277,7 @@ export function responseSheetXml(entry) {
     paragraph(run(`Made from the live lesson on CIRC HQ. Companion file: CIRC-${entry.stem}-Student.pdf.`, { color: "52618A", size: 16 }), { after: 0 })
   ].join("");
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+<w:document ${W} ${WORD_PICTURE_NAMESPACES}><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
 }
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -261,16 +309,19 @@ function coreProperties(title) {
 
 export function buildResponseSheet(entry) {
   const theme = labPresentation(entry);
+  const pictures = picturesFor(entry);
+  loadPictures(pictures);
   const relationships = theme ? DOCUMENT_RELS.replace("</Relationships>", theme.guides.map((url,index) =>
     '<Relationship Id="guide' + (index+5) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(url) + '" TargetMode="External"/>').join("") + "</Relationships>") : DOCUMENT_RELS;
   return buildZip([
-    ["[Content_Types].xml", CONTENT_TYPES],
+    ["[Content_Types].xml", CONTENT_TYPES.replace("</Types>", '<Default Extension="jpg" ContentType="image/jpeg"/></Types>')],
     ["_rels/.rels", ROOT_RELS],
     ["docProps/core.xml", coreProperties(entry.title)],
-    ["word/document.xml", responseSheetXml(entry)],
+    ["word/document.xml", responseSheetXml(entry, pictures)],
     ["word/styles.xml", STYLES],
     ["word/numbering.xml", NUMBERING],
-    ["word/_rels/document.xml.rels", relationships]
+    ["word/_rels/document.xml.rels", relationships.replace("</Relationships>", pictures.map((v,i) => `<Relationship Id="image${i+1}" Type="${REL}/image" Target="media/${v.tag}.jpg"/>`).join("") + "</Relationships>")],
+    ...pictures.map(v => ["word/media/" + v.tag + ".jpg", converted.get(v.src).bytes])
   ]);
 }
 
@@ -279,6 +330,7 @@ export async function buildResponseSheets({ only = null, out = HANDOUT_FOLDER, l
   if (!entries.length) throw new Error(`No lesson matches ${only}`);
   await mkdir(path.join(ROOT, ...out.split("/")), { recursive: true });
   const results = [];
+  loadPictures(entries.flatMap(picturesFor));
   for (const entry of entries) {
     const bytes = buildResponseSheet(entry);
     await writeFile(path.join(ROOT, ...entry.files.docx.split("/")), bytes);

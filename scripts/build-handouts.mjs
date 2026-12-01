@@ -14,6 +14,8 @@
 // data produces identical bytes and the asset lock still matches.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { stepVisualsFor, finishedVisualFor } from "../src/model/step-visuals.js";
+import { paperStepVisuals } from "../src/model/paper-step-visuals.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -64,8 +66,27 @@ export function footerTemplate(fileName) {
 }
 
 export async function renderHandoutPdf(page, entry) {
-  const html = renderHandoutHtml(entry);
+  const pictures = [...stepVisualsFor(entry), finishedVisualFor(entry), ...(paperStepVisuals[entry.ref] ?? [])];
+  const sources = new Map(await Promise.all([...new Set(pictures.map(picture => picture.src))].map(async src => {
+    const bytes = await readFile(path.join(ROOT, src));
+    return [src, "data:image/webp;base64," + bytes.toString("base64")];
+  })));
+  const html = renderHandoutHtml(entry, { imageSource: src => sources.get(src) });
   await page.setContent(html, { waitUntil: "networkidle" });
+  await page.evaluate(() => Promise.all([...document.images].map(async image => {
+    await image.decode();
+    // Chromium embeds WebP as a much larger RGB image in print output.
+    // Keep the source pixels and compress the print copy for a phone download.
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0);
+    image.src = canvas.toDataURL("image/jpeg", 0.84);
+    await image.decode();
+  })));
   await page.evaluate(() => document.fonts?.ready);
   const bytes = await page.pdf({
     format: "Letter",
