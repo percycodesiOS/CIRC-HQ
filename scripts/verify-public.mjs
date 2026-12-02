@@ -18,6 +18,12 @@ const ALLOWED_UNTRACKED = new Set([
   ...STEP_IMAGE_MODULES,
   ...STEP_IMAGE_FILES,
   "operation.html",
+  "wright-flyer.html",
+  "wright-flyer.css",
+  "assets/teaching/wright-first-flight.webp",
+  "assets/teaching/wright-layout.webp",
+  "assets/teaching/wright-stack.webp",
+  "assets/teaching/wright-finished.webp",
   "src/operation.js",
   "classroom.html",
   "classroom-guide.html",
@@ -37,6 +43,12 @@ const ALLOWED_UNTRACKED = new Set([
   "scripts/classroom_picture_pages.py",
   "scripts/word-picture.py",
   "network-lab.html",
+  "real-or-fake.html",
+  "real-or-fake.css",
+  "src/real-or-fake.js",
+  "src/chooser-return.js",
+  "assets/real-or-fake/lunar-field-a.jpg",
+  "assets/real-or-fake/lunar-field-b.webp",
   "network-lab.css",
   "assets/guides/CIRC-Network-Lab.pdf",
   "tests/network-lab.test.mjs",
@@ -177,6 +189,12 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "circ-brand.css",
   "assets/icons/sv-interlock-transparent.png",
   "operation.html",
+  "wright-flyer.html",
+  "wright-flyer.css",
+  "assets/teaching/wright-first-flight.webp",
+  "assets/teaching/wright-layout.webp",
+  "assets/teaching/wright-stack.webp",
+  "assets/teaching/wright-finished.webp",
   "src/operation.js",
   "classroom.html",
   "classroom-guide.html",
@@ -264,6 +282,12 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "index.html",
   "mission-control.html",
   "network-lab.css",
+  "real-or-fake.html",
+  "real-or-fake.css",
+  "src/real-or-fake.js",
+  "src/chooser-return.js",
+  "assets/real-or-fake/lunar-field-a.jpg",
+  "assets/real-or-fake/lunar-field-b.webp",
   "network-lab.html",
   "src/app.js",
   "src/ectv-scripts.js",
@@ -471,6 +495,8 @@ const TEXT_EXTENSIONS = new Set([
   ".txt"
 ]);
 const REVIEWED_BINARY_ASSETS = new Map([
+  ["assets/real-or-fake/lunar-field-a.jpg", "3E31813F8D043593256A6FEE8A01DFC05250BBFA28D485219D64CDD5AE6D2300"],
+  ["assets/real-or-fake/lunar-field-b.webp", "05CF40CDCCC8B0A65FD4F94AAD6C6AE4B05E6E3D9B719E3FAE275FEB070089CE"],
   ["assets/guides/CIRC-Tank-First-Idea.pdf","52275F395E942E9FD1606783B180CBE98897EE786A6E960C7D0794D272432D61"],
   ["assets/guides/CIRC-Basket-Build.pdf","C65CAD9C4B19BACB8CF6D7E642B21E204CDF47B4042BC069B81AB8D435E2651E"],
   ["assets/guides/CIRC-Quick-Draw-Observations.pdf","12ECCCAD79DCA19930830F62DDF255A00BE9F0BB8E55646549137F2168963BC9"],
@@ -488,6 +514,10 @@ const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/guides/CIRC-Playbook-A.pdf","3C7E8FD77B4DEF58DE53C2AEA8BFA18B1B9B2BE664E1BD0EF43C57D6DEFBE299"],
   ["assets/teaching/arcade-gate.webp","0245945209DD3507408CF18AE404438A0983DB60F3009524DA970CEF44C191E9"],
   ["assets/teaching/meter-continuity.webp","E4290FA0F15CEE4CDB125D6FEA18601B6989F7EF664925AFEED6F532AD941882"],
+  ["assets/teaching/wright-first-flight.webp","B45A2A15CCAFE357A17F1E9811103F9B2CC64776BE61D0A4F7364FF661429F41"],
+  ["assets/teaching/wright-layout.webp","E32834034501F55BD43F60B914DD83C2A5207CA44ECE18A1FE6296AB69A69D83"],
+  ["assets/teaching/wright-stack.webp","822E2A0A42F5CF440C4B83F708D343EE39072A3598F6FE374DA0E9DDC512F7FA"],
+  ["assets/teaching/wright-finished.webp","F383BAAB7DF5D577F54143CC654066159788DE9359E2CEA7D532F34788926432"],
   ["assets/teaching/meter-voltage.webp","418542F31CEE584A56600C8B21EA4DE2ECA31B89A066707014B7AFB952E7FB2C"],
   ["assets/teaching/operation-feedback.webp","567F32849798DCDC2795BE2090D4B3C501A92B8B651FA70B64D4CA21EB37D7A2"],
   ["assets/teaching/skate-park.webp","41C86AA7DC2647F0714C0CF949B76177163728111EE5826EFBCC482FCCC3A408"],
@@ -998,6 +1028,10 @@ export async function inspectLocalPaths(root = ROOT) {
 export function countUnsafeRuntimeLinks(text) {
   const links = text.match(/https?:\/\/[^\s"'`<>)]+/gi) ?? [];
   const reviewedStudentLinks = new Set([
+    "https://images.nasa.gov/details/as11-40-5878",
+    "https://www.canva.com/help/using-magic-edit/",
+    "https://www.magicschool.ai/blog-posts/new-magicstudent-experience",
+    "https://www.loc.gov/item/00652085/",
     "https://quickdraw.withgoogle.com/",
     "https://percycodesios.github.io/CIRC-HQ/",
     "https://percycodesios.github.io/CyberGrader.io/game/mynecraft.html",
@@ -1062,6 +1096,10 @@ export function countUnsafeRuntimeLinks(text) {
 
 function isPublicRuntimePath(relativePath) {
   return relativePath === "app.css" ||
+    relativePath === "real-or-fake.html" ||
+    relativePath === "real-or-fake.css" ||
+    relativePath === "wright-flyer.html" ||
+    relativePath === "wright-flyer.css" ||
     relativePath === "operation.html" ||
     relativePath === "student.css" ||
     relativePath === "resources.html" ||

@@ -366,6 +366,12 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "app.css",
     "classroom.html",
     "operation.html",
+    "wright-flyer.html",
+    "wright-flyer.css",
+    "assets/teaching/wright-first-flight.webp",
+    "assets/teaching/wright-layout.webp",
+    "assets/teaching/wright-stack.webp",
+    "assets/teaching/wright-finished.webp",
     "src/operation.js",
     "classroom-guide.html",
     "classroom.css",
@@ -453,6 +459,12 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "index.html",
     "mission-control.html",
     "network-lab.css",
+    "real-or-fake.html",
+    "real-or-fake.css",
+    "src/real-or-fake.js",
+    "src/chooser-return.js",
+    "assets/real-or-fake/lunar-field-a.jpg",
+    "assets/real-or-fake/lunar-field-b.webp",
     "network-lab.html",
     "src/app.js",
   "src/ectv-scripts.js",
@@ -600,7 +612,9 @@ test("public verifier has a recursive-safe sanitized gate contract", () => {
 
 test("reviewed visual assets are exact and opaque files fail closed", async (context) => {
   assert.equal(typeof verifier.inspectAssetLocks, "function");
-  const lockedAssets = 16 + 4 + 3 + 13 + 4 + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
+  const realOrFakeImageCount = 2;
+  const wrightAirplaneImageCount = 4;
+  const lockedAssets = 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

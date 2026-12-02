@@ -38,9 +38,10 @@ function outline(lesson, expanded = false) {
   const pictures = stepVisualsFor(lesson);
   return h('ol', {className:'outline'}, lesson.steps.map((item, index) => h('li', {},
     h('strong', {}, `${item.label} · ${item.minutes} min`),
-    expanded && pictures[index] ? h('figure', {className:'paper-step-figure'},
-      h('img', {src:browserPictureUrl(pictures[index]), alt:pictures[index].alt, loading:'lazy'}),
-      h('figcaption', {}, pictures[index].caption)) : actionFigure(pictures[index], 'outline-step-figure'),
+    expanded ? [pictures[index], pictures[index]?.reference].filter(Boolean).map(visual =>
+      h('figure', {className:'paper-step-figure'},
+        h('img', {src:browserPictureUrl(visual), alt:visual.alt, loading:'lazy'}),
+        h('figcaption', {}, visual.caption))) : actionFigure(pictures[index], 'outline-step-figure'),
     list(item.directions))));
 }
 function gradeOptions(selected) {
@@ -65,6 +66,16 @@ function yearEntry() {
   const page = teacher ? 'classroom-guide.html' : 'classroom.html';
   const requested=Number(new URLSearchParams(location.search).get('grade'));
   const initialGrade=[5,6].includes(requested)?requested:null;
+  const replayOrigin = teacher ? '?from=guide' : '';
+  const lastClass = playbook === 'a' ? h('section', {className:'last-class', 'aria-labelledby':'last-class-heading'},
+    h('h2', {id:'last-class-heading'}, 'Last class with Mr. Macek'),
+    h('div', {className:'last-class-links'},
+      h('article', {'data-last-grade':'5'}, h('h3', {},
+        link('Grade 5 · AI: Real or Fake?', 'real-or-fake.html'+replayOrigin)),
+        p('We looked for clues in pictures and could try the optional “Fool the teacher” challenge.')),
+      h('article', {'data-last-grade':'6'}, h('h3', {},
+        link('Grade 6 · Wright brothers airplane basket challenge', 'wright-flyer.html'+replayOrigin)),
+        p('Last week, teams built a Wright brothers airplane or tried their own design. The baskets held craft sticks, chopsticks, cardboard, foil and felt. Teams joined parts with pipe cleaners or used the supervised hot-glue station.')))) : null;
   const grade=h('select',{id:'grade',required:true},h('option',{value:'',selected:initialGrade===null},'Choose a grade'),gradeOptions(initialGrade));
   const visit=h('select',{id:'visit',required:true,disabled:true},h('option',{value:''},'Choose your grade first'));
   const open=h('button',{type:'submit',className:'lesson-action',disabled:true},teacher?'Open guide →':'Open lesson →');
@@ -83,6 +94,7 @@ function yearEntry() {
     p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,preview,tankStarts,
     h('nav', {className:'table-quick-links', 'aria-label':'Table projects'}, link('3D tic-tac-toe table', boardPath()), link('Table walkthrough', 'walkthrough.html#table-computers')),
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
+  if (lastClass) fields.before(lastClass);
   if (teacher) {
     const book = getPlaybook(playbook);
     const yearGuide = link(`Download ${book.name} · full teaching guide (PDF)`,
@@ -101,10 +113,13 @@ function yearEntry() {
         h('ol',{className:'outline'},rotation.blocks.map(([minutes,directions],i)=>h('li',{},
           h('strong',{},`${minutes} min · ${openingStepVisuals[index][i].title}`),p(directions),actionFigure(openingStepVisuals[index][i],'outline-step-figure'))))))));
   }
-  document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:initialGrade},teacher?'classroom.html':'classroom-guide.html');
   function populateLessons(){
     const chosen=Number(grade.value);
-    if (tankStarts) tankStarts.hidden = chosen === 5;
+    document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:chosen||null},teacher?'classroom.html':'classroom-guide.html');
+    for (const recent of lastClass?.querySelectorAll('[data-last-grade]') ?? []) {
+      recent.hidden = Boolean(chosen) && Number(recent.dataset.lastGrade) !== chosen;
+    }
+    if (tankStarts) tankStarts.hidden = chosen !== 6;
     const choices=chosen?classroomSelection(new URLSearchParams({playbook,grade:chosen})).lessons:[];
     visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
     visit.disabled=!chosen;
@@ -113,6 +128,8 @@ function yearEntry() {
     showPreview();
   }
   function showPreview(){
+    preview.hidden = !grade.value;
+    if (preview.hidden) { preview.replaceChildren(); return; }
     const exampleNumber=playbook==='a'?4:1;
     const chosen=Boolean(visit.value);
     const lesson=classroomSelection(new URLSearchParams({playbook,grade:grade.value||5,meeting:visit.value||exampleNumber})).lesson;
@@ -291,7 +308,9 @@ function actionFigure(visual, className = '', eager = false) {
     viewer.showModal();
     close.focus();
   });
-  return h('figure', {className:'action-figure '+className}, zoom, h('figcaption', {}, visual.caption));
+  const figure = h('figure', {className:'action-figure '+className}, zoom, h('figcaption', {}, visual.caption));
+  if (!visual.reference) return figure;
+  return h('div', {className:'step-examples'}, figure, actionFigure(visual.reference, className, eager));
 }
 function teacherView(lesson) {
   const gradeTarget=lesson.adapt?.['grade'+lesson.grade];
@@ -339,7 +358,7 @@ function renderStep(focus=false) {
     h('div',{className:'timer screen-only'},h('output',{id:'timer','aria-label':'Time remaining'},`${item.minutes}:00`),button('Start timer','timer-toggle'),h('span',{},'Optional timer on this screen')));
   remaining=item.minutes*60;
   const previous=document.querySelector('#previous'),next=document.querySelector('#next');
-  previous.disabled=currentStep===0;next.disabled=currentStep===lesson.steps.length-1;next.textContent=next.disabled?'Last step ✓':'Next step →';
+  previous.disabled=currentStep===0;next.disabled=currentStep===lesson.steps.length-1;next.textContent=next.disabled?'Last step':'Next step →';
   previous.onclick=()=>moveStep(-1);next.onclick=()=>moveStep(1);document.querySelector('#timer-toggle').onclick=toggleTimer;
   if(focus)document.querySelector('#step-title').focus();
 }

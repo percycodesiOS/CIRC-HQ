@@ -1,3 +1,15 @@
+const doyleMeterPhoto = {
+  src: "assets/steps/annual/year-b-meter-voltage/02.webp",
+  title: "Meet our DOYLE DM900",
+  alt: "Mr. Macek’s red DOYLE DM900 in its case. Black plugs into COM at lower right; red plugs into V/Ω above it. The dial points to Ω/CAP and the screen has no number.",
+  caption: "Find the black COM plug and red V/Ω plug. For a battery voltage reading, turn the dial from Ω/CAP to V with a solid line over a dashed line."
+};
+const seriesCurrentDemo = {
+  src: "assets/steps/annual/year-b-meter-path/07.webp",
+  title: "Trace the current",
+  alt: "A single AA cell, the DM900 in DC mA mode and a 1 kΩ resistor form one loop. Cell positive goes to the fused red µA/mA input. Black COM goes through the resistor to cell negative.",
+  caption: "Teacher demo: remove the AA before wiring. Keep the resistor in series with the meter. About 1.5 mA is a prediction; read the actual display aloud. Remove the cell before returning red to V/Ω."
+};
 export const annualStepVisuals = {
   "year:reflect-reset": [
     {
@@ -356,12 +368,7 @@ export const annualStepVisuals = {
       "caption": "Find the plus and minus ends on the cell holder. Label your prediction before measuring.",
       "title": "Name the quantity"
     },
-    {
-      "src": "assets/steps/annual/year-b-meter-voltage/02.webp",
-      "alt": "The meter face shows a selector at V DC and separate sockets marked COM and V/ohms. The black lead from COM touches the negative end of a cell. Red from V touches the positive end. The sample display reads 1.48 volts.",
-      "caption": "Point to COM, V and DC volts. Match those marks to the physical meter.",
-      "title": "Find the meter settings"
-    },
+    doyleMeterPhoto,
     {
       "src": "assets/steps/annual/year-b-meter-voltage/03.webp",
       "alt": "The meter face shows a selector at V DC and separate sockets marked COM and V/ohms. The black lead from COM touches the negative end of a cell. Red from V touches the positive end. The sample display reads 1.48 volts.",
@@ -416,7 +423,7 @@ export const annualStepVisuals = {
       "src": "assets/steps/annual/year-b-meter-path/03.webp",
       "alt": "A clip joins the unpowered wire. Leads touch its ends and the example meter shows a low resistance. The wire path has a visible gap, and the sample meter reads OL.",
       "caption": "Watch the meter on the teacher’s joined test wire. Watch the display change when the clip opens the path.",
-      "title": "Watch the comparison"
+      "title": "Listen for continuity"
     },
     {
       "src": "assets/steps/annual/year-b-meter-path/04.webp",
@@ -426,6 +433,7 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-meter-path/05.webp",
+      "reference": seriesCurrentDemo,
       "alt": "The meter face shows a selector at Ω and separate sockets marked COM and V/ohms. The probes touch separate ends of a detached 100-ohm resistor. The sample display reads 99 ohms. A worksheet headed “Practice resistor” reads: Label      100 Ω, Reading    99 Ω, Difference    1 Ω below.",
       "caption": "With your teacher, select ohms. Touch the two ends of one detached resistor. Grade 5 gives the unit and grade 6 compares with the label.",
       "title": "Measure a loose part"
@@ -437,10 +445,7 @@ export const annualStepVisuals = {
       "title": "Return loose parts"
     },
     {
-      "src": "assets/steps/annual/year-b-meter-path/07.webp",
-      "alt": "The wire path has a visible gap, and the sample meter reads OL. A worksheet headed “Paper practice sample” reads: Clip removed: open, Resistor: 99 Ω, Real test still needed..",
-      "caption": "Point to the actual break on the marked path. Show the resistor result and identify any pending real test.",
-      "title": "Show your evidence",
+      ...seriesCurrentDemo,
       "finished": {
         "src": "assets/steps/annual/year-b-meter-path/finished.webp",
         "alt": "A clip joins the unpowered wire. Leads touch its ends and the example meter shows a low resistance. The wire path has a visible gap, and the sample meter reads OL. A worksheet headed “Practice test sheet” reads: Joined: connected, Clip removed: open, Loose resistor: 99 Ω.",
@@ -1508,6 +1513,7 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-electric-baseline/04.webp",
+      "reference": doyleMeterPhoto,
       "alt": "The meter face shows a selector at V DC and separate sockets marked COM and V/ohms. Black and red tips touch opposite ends of a 10-ohm resistor connected to the generator. The sample meter reads 1.00 V.",
       "caption": "Find DC volts and the black COM and red V sockets. Find the two points across the load before touching them.",
       "title": "Find the meter settings"

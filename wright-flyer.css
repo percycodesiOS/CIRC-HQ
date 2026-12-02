@@ -1,0 +1,52 @@
+@font-face {
+  font-family: Fredoka;
+  src: url("assets/fonts/fredoka-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("assets/fonts/nunito-sans-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html { color: #173846; background: #faf8f1; }
+body { margin: 0; font: 1.1rem/1.5 "Nunito Sans", system-ui, sans-serif; }
+a { color: #08616c; text-underline-offset: .18em; }
+a:focus-visible { outline: 4px solid #e79125; outline-offset: 4px; }
+.skip { position: absolute; left: .8rem; top: -8rem; padding: .6rem; background: white; z-index: 2; }
+.skip:focus { top: .5rem; }
+header { color: #fff; background: #112f40; }
+nav, main { width: min(94%, 1380px); margin: 0 auto; }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 66px; gap: 1rem; }
+nav a { color: white; font-weight: 750; }
+.school { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.school img { object-fit: contain; }
+.intro, .stage { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.14fr); align-items: center; gap: clamp(1.5rem, 4vw, 4.75rem); }
+.intro { padding: clamp(2rem, 5vw, 4.75rem) 0; }
+.stage { padding: clamp(2rem, 4vw, 3.75rem) 0; border-top: 2px solid #c2cfc8; scroll-margin-top: .75rem; }
+h1, h2 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; letter-spacing: -.025em; line-height: 1.08; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); }
+h2 { font-size: clamp(1.85rem, 3vw, 3rem); }
+p { margin: 0 0 .85rem; }
+.goal { font-size: 1.18em; }
+.goal strong { display: block; color: #08616c; margin-bottom: .25rem; }
+ul { padding-left: 1.2em; margin: 1rem 0; }
+li + li { margin-top: .45rem; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #becbc4; }
+#look figure img { max-height: 68vh; object-fit: contain; background: #e0e0db; }
+figcaption { margin: .55rem .1rem 0; color: #39545f; font-size: .95rem; }
+.next, .action { display: inline-block; padding: .5rem 0; font-weight: 800; }
+.action { background: #11616a; color: white; padding: .65rem 1.15rem; border-radius: 28px; text-decoration: none; }
+.safety { padding: .85rem 1rem; background: #fff1cc; border-left: 4px solid #b46a12; border-radius: 5px; }
+@media (max-width: 790px) {
+  .intro, .stage { grid-template-columns: 1fr; gap: .9rem; }
+  .school { gap: .3rem; }
+  nav { font-size: .92rem; }
+}
+@media print {
+  header, .skip, .next, .action { display: none; }
+  .stage, .intro { break-inside: avoid; padding: 1rem 0; }
+}

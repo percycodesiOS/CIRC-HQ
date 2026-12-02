@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>Real or Fake? | CIRC HQ Grade 5</title>
+  <link rel="icon" href="assets/icons/sv-interlock.png">
+  <link rel="stylesheet" href="circ-brand.css">
+  <link rel="stylesheet" href="real-or-fake.css">
+</head>
+<body>
+  <a class="skip" href="#activity">Skip to the photo challenge</a>
+  <header>
+    <a data-chooser-return href="classroom.html?playbook=a&amp;grade=5">← Grade 5 lessons</a>
+    <span>CIRC HQ</span>
+  </header>
+  <main id="activity">
+    <h1>Real or Fake?</h1>
+    <p class="goal"><strong>Our goal</strong> Compare a photograph with an AI edit, explain a clue, and check where the original came from.</p>
+    <section aria-labelledby="round">
+      <h2 id="round">Which is the original Moon photo?</h2>
+      <p>Look at the tread marks, shadows, and soil. Point to one detail that changed. Tell a partner which picture you think the photographer took, and why.</p>
+      <div class="pair">
+        <figure data-photo="edit">
+          <figcaption>Photo <span class="letter">A</span></figcaption>
+          <img src="assets/real-or-fake/lunar-field-b.webp" alt="Gray lunar soil with a large ridged bootprint and a smaller three-toed impression to its left." width="637" height="640">
+        </figure>
+        <figure data-photo="original">
+          <figcaption>Photo <span class="letter">B</span></figcaption>
+          <img src="assets/real-or-fake/lunar-field-a.jpg" alt="Gray lunar soil with a large ridged bootprint and uneven patches of soil to its left." width="637" height="640">
+        </figure>
+      </div>
+      <fieldset>
+        <legend>Our guess before the reveal</legend>
+        <label><input type="radio" name="guess" value="A"> Photo A</label>
+        <label><input type="radio" name="guess" value="B"> Photo B</label>
+        <label><input type="radio" name="guess" value="unsure"> Unsure</label>
+      </fieldset>
+      <details id="reveal">
+        <summary>Reveal the original and check the source</summary>
+        <p><strong>Photo <span id="original-letter">B</span> is the original.</strong> Buzz Aldrin photographed the bootprint during Apollo 11 on July 20, 1969. NASA identifies the frame as AS11-40-5878.</p>
+        <p><strong>Photo <span id="edited-letter">A</span> is the AI edit.</strong> For this classroom round, we asked an image editor powered by AI to add a smaller three-toed print to the left of the large bootprint. Compare that spot in both pictures. A strange shape can suggest a question. The original NASA image lets us check what changed.</p>
+        <p id="feedback" role="status"></p>
+        <div class="actions">
+          <a href="https://images.nasa.gov/details/as11-40-5878" target="_blank" rel="noopener noreferrer">See NASA's original photograph</a>
+          <button type="button" id="replay" hidden>Swap the photos for another table</button>
+        </div>
+      </details>
+    </section>
+    <section class="challenge" aria-labelledby="bonus">
+      <h2 id="bonus">Optional bonus challenge · Fool the Teacher</h2>
+      <ol>
+        <li>Choose or take a photo of a classroom object, such as a block tower or a pencil cup. Keep a copy of the original. Use a picture with no people, names, or school information.</li>
+        <li>Choose one believable change, such as adding a blue pencil to the cup. If your teacher has enabled an approved AI photo editor, edit a copy. If student AI is blocked, describe your change and let the teacher make it on the approved classroom device.</li>
+        <li>Show Mr. Macek or your teacher the pair labeled A and B, in either order. Use the class sharing location your teacher already uses, or show the pictures at your table. Keep the answer hidden until the teacher guesses.</li>
+        <li>Reveal your original, name the change, and explain how you know which picture came first.</li>
+      </ol>
+      <details>
+        <summary>Teacher setup for creating an edit</summary>
+        <p>In a school-approved Canva for Education account, copy the real photo, choose Edit → Magic Edit, brush over the area to change, then describe one change. Check the result before sharing it with the class. Student access depends on district settings.</p>
+        <p>MagicStudent offers image generation from a description in teacher-managed rooms. For this original-photo challenge, use an editor that can actually change the uploaded photo. The comparison round above uses saved images and runs without a student AI account.</p>
+        <p><a href="https://www.canva.com/help/using-magic-edit/" target="_blank" rel="noopener noreferrer">Canva's Magic Edit instructions</a> · <a href="https://www.magicschool.ai/blog-posts/new-magicstudent-experience" target="_blank" rel="noopener noreferrer">MagicSchool's student room guide</a></p>
+      </details>
+    </section>
+  </main>
+  <script src="src/real-or-fake.js" defer></script>
+  <script src="src/chooser-return.js" defer></script>
+</body>
+</html>
