@@ -469,14 +469,14 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-code-sequence/03.webp",
-      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
-      "caption": "Follow the real blocks. The heart block runs before the smile. Watch the first image. Watch the second image.",
+      "alt": "A captured MakeCode on start block holds two joined show leds blocks. The first draws a heart and the second a smile. The two 5-by-5 displays show the same patterns in order.",
+      "caption": "Point to the seam between the blocks. Follow the stack from the heart to the smile, then watch the simulator.",
       "title": "Watch the blocks"
     },
     {
       "src": "assets/steps/annual/year-b-code-sequence/04.webp",
-      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a heart. A five-by-five LED display lights up a smile.",
-      "caption": "Place the two show leds blocks in this order. Draw the first pattern. Run the second pattern after the first.",
+      "alt": "A full MakeCode stack shows two show leds blocks inside on start. A close-up shows the notch where the second joins the first.",
+      "caption": "Snap a second show leds block below the first. Draw a pattern in each, then run both in the simulator.",
       "title": "Draw with code"
     },
     {
