@@ -4,6 +4,7 @@ import { buildStudentLink, getPlaybook } from './model/playbooks.js';
 import { browserPictureUrl, stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 import { openingStepVisuals } from './model/opening-step-visuals.js';
 import { paperStepVisuals } from './model/paper-step-visuals.js';
+import { boardChallenge, tableCheckpoints } from './model/table-projects.js';
 
 // Insert all lesson content as text nodes, never HTML.
 function h(tag, attrs = {}, ...children) {
@@ -69,6 +70,8 @@ function yearEntry() {
   const open=h('button',{type:'submit',className:'lesson-action',disabled:true},teacher?'Open guide →':'Open lesson →');
   const fields=h('form',{className:'chooser year-entry-fields','aria-label':`Choose a ${selection.playbookName} lesson`},
     h('label',{},'Grade',grade),h('label',{className:'visit-label'},'Lesson',visit),open);
+  const tableOpen = h('button', {type:'submit', className:'table-choice', value:'table', disabled:true}, 'Open table view');
+  if (!teacher) fields.append(tableOpen);
   const preview=h('section',{className:'chooser-preview','aria-label':'Lesson preview'});
   // Keep the standalone Basket Build and the annual Tank kickoff within one tap.
   const tankStarts = playbook === 'a' ? h('nav', {className:'tank-starts', 'aria-label':'Grade 6 CIRC Tank'},
@@ -78,6 +81,7 @@ function yearEntry() {
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
     p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,preview,tankStarts,
+    h('nav', {className:'table-quick-links', 'aria-label':'Table projects'}, link('3D tic-tac-toe table', boardPath()), link('Table walkthrough', 'walkthrough.html#table-computers')),
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
   if (teacher) {
     const book = getPlaybook(playbook);
@@ -105,6 +109,7 @@ function yearEntry() {
     visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
     visit.disabled=!chosen;
     open.disabled=true;
+    tableOpen.disabled=true;
     showPreview();
   }
   function showPreview(){
@@ -117,10 +122,13 @@ function yearEntry() {
   }
   populateLessons();
   grade.addEventListener('change',populateLessons);
-  visit.addEventListener('change',()=>{open.disabled=!visit.value;showPreview();});
+  visit.addEventListener('change',()=>{open.disabled=!visit.value;tableOpen.disabled=!visit.value;showPreview();});
   fields.addEventListener('submit',event=>{
     event.preventDefault();
-    if(grade.value&&visit.value)navigate(Number(grade.value),Number(visit.value));
+    if (!grade.value || !visit.value) return;
+    if (event.submitter === tableOpen) {
+      location.href = classroomPlaybookPath(Number(grade.value), Number(visit.value), false, null, playbook) + '&table=1';
+    } else navigate(Number(grade.value), Number(visit.value));
   });
 }
 function chooser() {
@@ -144,17 +152,21 @@ function route() {
 }
 function render() {
   stopTimer();selection=classroomSelection(location.search);
+  const params = new URLSearchParams(location.search);
+  if (!teacher && params.get('project') === 'tic-tac-toe') { renderTable(); return; }
   const annual=Boolean(selection.playbook);
   document.querySelector('.brand').href=buildStudentLink({playbook:selection.playbook},'classroom.html');
   const requestedGrade=new URLSearchParams(location.search).get('grade');
   if(annual&&(!['5','6'].includes(requestedGrade)||!selection.explicitMeeting)){yearEntry();return;}
   const lesson=selection.lesson, requested=Number(new URLSearchParams(location.hash.slice(1)).get('step')??1);
+  if (!teacher && params.get('table') === '1') { renderTable(lesson); return; }
   currentStep=Number.isInteger(requested)&&requested>=1&&requested<=lesson.steps.length?requested-1:0;
   document.title=`CIRC HQ | ${teacher?'Teacher guide: ':''}${lesson.title}`;
   document.querySelector('#guide-link').href=classroomLessonPath(lesson,!teacher);
   root.replaceChildren(h('section',{className:'intro'},
     h('div',{className:'badges'},h('span',{className:'badge'},`Grade ${lesson.grade}`),h('span',{className:'badge teal'},`${annual?`${selection.playbookName} · ${lesson.playbook.toUpperCase()}${lesson.meeting}`:`Visit ${lesson.visit}`} · ${lesson.minutes} minutes`)),
-    p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),lessonGoal(lesson)),
+    p(teacher?'Ready to teach':'Learn together','eyebrow'),h('h1',{},lesson.title),
+    h('div',{className:'table-quick-links screen-only'},link('Open table view',tablePath(lesson))),lessonGoal(lesson)),
     teacher?teacherView(lesson):studentView(lesson),chooser(),route());
   document.querySelector('#grade').addEventListener('change',event=>navigate(Number(event.target.value),annual?selection.visit:undefined,selection.option));
   document.querySelector('#visit').addEventListener('change',event=>navigate(selection.grade,Number(event.target.value)));
@@ -171,6 +183,60 @@ function render() {
     document.querySelector('#copy-link').addEventListener('click',()=>copyText(new URL(classroomLessonPath(lesson),location.href).href,'Student lesson link copied.'));
   }else renderStep();
 }
+function boardPath() {
+  return 'classroom.html?project=tic-tac-toe';
+}
+
+function tablePath(lesson) {
+  return classroomLessonPath(lesson) + '&table=1';
+}
+
+function renderTable(lesson = null) {
+  const checkpoints = lesson ? tableCheckpoints(lesson, stepVisualsFor(lesson)) : boardChallenge.checkpoints;
+  const name = lesson?.title ?? boardChallenge.title;
+  const address = lesson ? tablePath(lesson) : boardPath();
+  const chooserUrl = buildStudentLink({playbook:lesson?.playbook ?? 'a', grade:lesson?.grade}, 'classroom.html');
+  const number = Number(new URLSearchParams(location.hash.slice(1)).get('check')) || 1;
+  const index = Math.max(0, Math.min(checkpoints.length - 1, Math.trunc(number) - 1));
+  const task = checkpoints[index];
+  const first = index === 0, last = index === checkpoints.length - 1;
+  const heading = task.title ?? (first ? 'Try it together' : 'Test it together');
+  const activeTitle = h('h2', {id:'table-task', tabindex:'-1'}, heading);
+  const guideLink = document.querySelector('#guide-link');
+  guideLink.href = lesson ? classroomLessonPath(lesson,true) : 'walkthrough.html#table-computers';
+  guideLink.textContent = lesson ? 'Teacher guide' : 'Table walkthrough';
+  document.querySelector('.brand').href = chooserUrl;
+  document.title = `CIRC HQ | Table · ${name}`;
+  const back = button('← Back', 'table-back');
+  back.disabled = first;
+  const next = button('Next checkpoint →', 'table-next', 'lesson-action');
+  function move(to) {
+    history.replaceState(null, '', address + '#check=' + (to + 1));
+    renderTable(lesson);
+    document.querySelector('#table-task').focus();
+  }
+  back.addEventListener('click', () => move(index - 1));
+  next.addEventListener('click', () => move(index + 1));
+  const tools = (lesson?.resources ?? []).filter(item => !item.teacherOnly
+    && !/\.(pdf|docx?|xlsx?|pptx?)(?:[?#]|$)/i.test(item.url)
+    && !/form|worksheet|response sheet|handout/i.test(item.label));
+  const example = {...task.picture, caption: lesson ? 'Lesson illustration' : task.picture.caption};
+  root.replaceChildren(h('article', {className:'table-project'},
+    h('header', {className:'table-heading'}, p('CIRC HQ · Table view','eyebrow'), h('h1',{},name),
+      h('nav', {className:'table-links','aria-label':'Project views'}, link('Choose another lesson',chooserUrl),
+        lesson ? link('Full lesson',classroomLessonPath(lesson)) : link('Teacher walkthrough','walkthrough.html#table-computers'))),
+    h('aside',{className:'table-safety'},h('strong',{},'Before you start'),p(lesson?.safety ?? boardChallenge.safety)),
+    h('section', {className:'card table-task', 'aria-labelledby':'table-task'},
+      h('div', {className:'table-copy'}, p(`Checkpoint ${index + 1} of ${checkpoints.length}`,'badge teal'), activeTitle,
+        p(task.action,'table-action'),
+        h('div', {className:'table-check'}, h('h3',{},'Ready when…'),p(task.check)),
+        h('div', {className:'step-actions table-controls'}, back, last ? null : next)),
+      actionFigure(example,'table-picture',true)),
+    details('Optional before you leave',p('Show a teammate one thing that worked or one thing you would try next.')),
+    tools.length ? h('nav',{className:'table-links','aria-label':'Project tools'},tools.map(item => link(item.label,item.url,{target:'_blank',rel:'noopener'}))) : null,
+    p('When class ends, return the shared materials and leave the table ready for the next group.','muted')));
+}
+
 function studentView(lesson) {
   return h('div',{},h('div',{className:'layout'},h('div',{},
     h('section',{id:'step-card',className:'card step-card','aria-label':'Current lesson step'}),

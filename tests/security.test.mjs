@@ -372,6 +372,11 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "circ-brand.css",
     "src/classroom.js",
     "src/model/classroom-lessons.js",
+    "src/model/table-projects.js",
+    "assets/teaching/table-board.webp",
+    "assets/teaching/table-pieces.webp",
+    "assets/teaching/table-play.webp",
+    "assets/teaching/table-screen.webp",
     "assets/guides/CIRC-Tank-First-Idea.pdf",
     "assets/guides/CIRC-Basket-Build.pdf",
     "assets/guides/CIRC-Quick-Draw-Observations.pdf",
@@ -595,7 +600,7 @@ test("public verifier has a recursive-safe sanitized gate contract", () => {
 
 test("reviewed visual assets are exact and opaque files fail closed", async (context) => {
   assert.equal(typeof verifier.inspectAssetLocks, "function");
-  const lockedAssets = 16 + 4 + 3 + 13 + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
+  const lockedAssets = 16 + 4 + 3 + 13 + 4 + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

@@ -4,6 +4,36 @@ import { existsSync, readFileSync } from 'node:fs';
 import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost } from '../src/model/classroom-lessons.js';
 import { getLessonForRef, getPlaybook, resolveMeeting } from '../src/model/playbooks.js';
 import { countUnsafeRuntimeLinks } from '../scripts/verify-public.mjs';
+import { boardChallenge, tableCheckpoints } from '../src/model/table-projects.js';
+import { stepVisualsFor } from '../src/model/step-visuals.js';
+
+test('every selectable table project has two illustrated hands-on checkpoints', () => {
+  function check(lesson) {
+    const steps = tableCheckpoints(lesson, stepVisualsFor(lesson));
+    assert.equal(steps.length, 2, lesson.ref);
+    for (const step of steps) {
+      assert.ok(step.action && step.check && step.picture?.alt, lesson.ref);
+      assert.ok(existsSync(new URL('../' + step.picture.src, import.meta.url)), lesson.ref);
+    }
+  }
+  for (const grade of [5, 6]) {
+    classroomLessons(grade).forEach(check);
+    for (const playbook of ['a', 'b']) {
+      const lessons = classroomSelection(new URLSearchParams({grade, playbook})).lessons;
+      for (const lesson of lessons) {
+        check(lesson);
+        for (const choice of lesson.choices) {
+          check(classroomSelection(new URLSearchParams({grade, playbook, meeting:lesson.meeting, option:choice.id})).lesson);
+        }
+      }
+    }
+  }
+  assert.equal(boardChallenge.checkpoints.length, 3);
+  for (const step of boardChallenge.checkpoints) {
+    assert.ok(step.picture.alt);
+    assert.ok(existsSync(new URL('../' + step.picture.src, import.meta.url)));
+  }
+});
 
 test('every classroom visit has a complete 35-minute route and existing local documents',()=>{
   for(const grade of [5,6]) for(const lesson of classroomLessons(grade)) {
