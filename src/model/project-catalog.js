@@ -305,17 +305,17 @@ const PROJECT_BLUEPRINTS = [
       "The light is not decoration today. It must communicate something to a user."
     ],
     teacherDo: [
-      "Demonstrate LED polarity, a copper-tape path, and the switched 2xAA battery holder.",
+      "Demonstrate one loop with the switched 2xAA holder, LED, and a current-limiting resistor suited to the class LED.",
       "Show the safe response to a warm battery, short circuit, torn tape, or unlit LED.",
       "Approve the paper plan before distributing battery holders."
     ],
     studentSteps: [
       "Choose a signal such as ready, stop, welcome, warning, or success and sketch the circuit path.",
-      "Place copper tape with smooth corners and insert the LED with the correct polarity.",
-      "Connect the switched battery holder, turn it on, and troubleshoot the first failure point.",
+      "Leave separate breaks in the copper tape. Bridge one with the LED and the other with the supplied resistor.",
+      "Connect the approved holder, switch on to test, then switch off before checking a loose contact.",
       "Finish the message only after the light works three times."
     ],
-    materials: ["Cardstock", "Copper tape", "LEDs", "Switched 2xAA battery holders", "AA batteries", "Clear tape", "Pencils", "Circuit planning cards"],
+    materials: ["Cardstock", "Copper tape", "LEDs", "Matching series resistors", "Switched 2xAA battery holders", "AA batteries", "Clear tape", "Pencils", "Circuit planning cards"],
     fastFinish: {
       title: "Switch Upgrade",
       directions: "Design a paper press switch that turns the signal on only when a user intentionally activates it."

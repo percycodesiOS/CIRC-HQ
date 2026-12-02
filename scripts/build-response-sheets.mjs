@@ -243,14 +243,15 @@ export function responseSheetXml(entry, pictures = picturesFor(entry)) {
   loadPictures(pictures);
   if (labForms[entry.stem]) return labResponseSheet(lesson, labForms[entry.stem], labPresentation(entry), pictures[0]);
   const workSteps = lesson.steps.filter(step => step.kind === "work" || step.kind === "exit");
+  const optionalReflection = entry.ref === "year:reflect-reset";
   const body = [
-    paragraph(run("CIRC HQ response sheet", { bold: true, color: "175FB5", size: 18 }), { after: 40 }),
+    paragraph(run(optionalReflection ? "CIRC HQ optional sketch and reflection sheet" : "CIRC HQ response sheet", { bold: true, color: "175FB5", size: 18 }), { after: 40 }),
     paragraph(run(lesson.title), { style: "Title", after: 60 }),
     paragraph([run("Goal: ", { bold: true, color: "175FB5" }), run(lesson.goal)], { after: 160 }),
     paragraph([run("Name: ", { bold: true }), run("______________________    "), run("Class: ", { bold: true }), run("____________    "), run("Grade: ", { bold: true }), run("5  or  6")], { after: 200 }),
     heading("Before you start"),
-    paragraph(run("Read the goal. In your own words, what are you making or finding out today?")),
-    answerBox("My plan, in one or two sentences", 3),
+    paragraph(run(optionalReflection ? "Choose a project you enjoyed. You may use any space on this page to sketch or write, or simply point to your model or talk about it." : "Read the goal. In your own words, what are you making or finding out today?")),
+    answerBox(optionalReflection ? "My project or favorite part (optional)" : "My plan, in one or two sentences", 3),
     heading("While you work"),
     ...workSteps.slice(0, 3).flatMap((step, index) => [
       paragraph([run(`Step ${lesson.steps.indexOf(step) + 1}: ${step.label}`, { bold: true }), run(` (${step.minutes} min)`, { color: "52618A" })], { after: 60, keepNext: true }),
@@ -259,7 +260,7 @@ export function responseSheetXml(entry, pictures = picturesFor(entry)) {
       paragraph(run(pictures[index].caption, {color:"175FB5",size:19}), {after:70}),
       answerBox(index === 0 ? "What I did or decided" : index === 1 ? "What I noticed or measured" : "What I changed and why", 3)
     ]),
-    paragraph(run("What to turn in"), { style: "Heading1", after: 80, keepNext: true }),
+    paragraph(run(optionalReflection ? "Optional checkout" : "What to turn in"), { style: "Heading1", after: 80, keepNext: true }),
     paragraph(run(lesson.turnIn), { keepNext: true }),
     drawing(pictures.at(-1), pictures.length, 6.65, 2.4),
     paragraph(run("Worked example. " + pictures.at(-1).caption, {color:"175FB5",size:19}), {after:70}),

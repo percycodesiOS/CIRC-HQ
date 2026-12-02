@@ -27,7 +27,7 @@ export const cadStepVisuals = {
     {
       "src": "assets/steps/cad/tinker-move-5.webp",
       "title": "Check from the side",
-      "alt": "Check from the side. The three panels show A gap means the letters float, Move down to the workplane, Compare the side view.",
+      "alt": "Check from the side. The three panels show A gap means the letters float, Lower to touch the base top, Compare the side view.",
       "caption": "Check from the side. Orbit to the side view. Look at the letter bottoms. Lower or lift to meet the base."
     },
     {

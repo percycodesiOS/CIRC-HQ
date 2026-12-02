@@ -209,32 +209,32 @@ export const catalogStepVisuals = {
     },
     {
       "src": "assets/steps/catalog/09-03.webp",
-      "alt": "Draw a complete path and mark polarity. Plan labels. Signal GO. Long LED leg Toward positive lead.",
-      "caption": "Long LED leg. Toward positive lead.",
+      "alt": "Draw a complete path and mark polarity. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Signal: GO. Long LED leg: Toward positive lead. Series resistor: Use the class resistor.",
+      "caption": "Mark the LED direction and leave a gap for the resistor.",
       "title": "Draw a complete path and mark polarity"
     },
     {
       "src": "assets/steps/catalog/09-04.webp",
-      "alt": "Show the paper plan first. Teacher check. Show LED direction and both paths. Wait Get approval before holder.",
-      "caption": "Wait. Get approval before holder.",
+      "alt": "Show the paper plan first. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Show: LED direction and resistor. Wait: Get approval before holder.",
+      "caption": "Trace the LED and resistor together before the teacher gives you the holder.",
       "title": "Show the paper plan first"
     },
     {
       "src": "assets/steps/catalog/09-05.webp",
-      "alt": "Lay smooth copper-tape corners. Build check. Copper tape Press along pencil path. LED legs On separate marked pads.",
-      "caption": "LED legs. On separate marked pads.",
+      "alt": "Lay smooth copper-tape corners. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Copper tape: Press along pencil path. LED legs: On separate marked pads. Resistor: Between two pads in series.",
+      "caption": "Bridge the separate tape pads with the LED and class resistor.",
       "title": "Lay smooth copper-tape corners"
     },
     {
       "src": "assets/steps/catalog/09-06.webp",
-      "alt": "Connect the holder and check the path. Troubleshoot. Unlit LED Switch off to inspect. Check Lifted tape corner.",
-      "caption": "Check. Lifted tape corner.",
+      "alt": "Connect the holder and check the path. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Unlit LED: Switch off to inspect. Check: Lifted tape corner.",
+      "caption": "The LED and resistor form one complete loop with the switched holder.",
       "title": "Connect the holder and check the path"
     },
     {
       "src": "assets/steps/catalog/09-07.webp",
-      "alt": "Test the same signal three times. Example signal record. Trial 1 Light on. Trial 2 Light on. Trial 3 Light on.",
-      "caption": "Trial 3. Light on.",
+      "alt": "Test the same signal three times. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Trial 1: Light on. Trial 2: Light on. Trial 3: Light on.",
+      "caption": "Test the signal three times with the resistor in the loop.",
       "title": "Test the same signal three times"
     },
     {
@@ -245,8 +245,8 @@ export const catalogStepVisuals = {
     },
     {
       "src": "assets/steps/catalog/09-09.webp",
-      "alt": "Trace the loop and identify the repair. Example explanation. Path Positive to LED, back to negative. Repair Pressed lifted corner flat.",
-      "caption": "Repair. Pressed lifted corner flat.",
+      "alt": "Trace the loop and identify the repair. The longer LED leg faces the positive connection. The resistor sits in series on the other side. Path: Positive, LED, resistor, negative. Repair: Pressed lifted corner flat.",
+      "caption": "Trace the path through the LED and resistor back to the holder.",
       "title": "Trace the loop and identify the repair"
     }
   ],
@@ -509,8 +509,8 @@ export const catalogStepVisuals = {
     },
     {
       "src": "assets/steps/catalog/19-02.webp",
-      "alt": "Feed one item from outside the path. Feed check. Item count One at a time. Optional magnets Away from electronics.",
-      "caption": "Optional magnets. Away from electronics.",
+      "alt": "One cargo piece sits at the ramp entrance. The small and large bins are below separate exits. Hands stay outside the ramp.",
+      "caption": "Feed the next piece after the first piece lands in its bin.",
       "title": "Feed one item from outside the path"
     },
     {
@@ -777,8 +777,8 @@ export const catalogStepVisuals = {
     },
     {
       "src": "assets/steps/catalog/25-05.webp",
-      "alt": "Try one pencil and one marker. Example observation. Pencil Stayed on its side. Marker Pushed divider over.",
-      "caption": "Marker. Pushed divider over.",
+      "alt": "The divider in the pencil cup leans sideways under the marker. An arrow marks the tilted upper edge.",
+      "caption": "Watch which item makes the divider tilt.",
       "title": "Try one pencil and one marker"
     },
     {

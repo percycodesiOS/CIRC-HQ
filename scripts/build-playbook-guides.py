@@ -23,7 +23,7 @@ args=parser.parse_args()
 HQ=Path(__file__).resolve().parents[1]
 WORK=(args.out or HQ/'assets'/'guides').resolve()
 WORK.mkdir(parents=True,exist_ok=True)
-EDITION='December 1, 2026'
+EDITION='December 2, 2026'
 NAVY=colors.HexColor('#123348'); BLUE=colors.HexColor('#1768a2'); LIGHT=colors.HexColor('#eef5f8'); GREEN=colors.HexColor('#26704d')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
@@ -261,7 +261,7 @@ def card(title, lines, visual, kicker='', tail=''):
     assert image_height>=135,(title,lines,image_height)
     c.drawImage(picture,35,43,W-70,image_height,preserveAspectRatio=True,anchor='c')
     c.setFont('Helvetica',11);c.setFillColor(NAVY);c.drawString(35,25,clean(tail)[:115]);c.drawRightString(W-35,25,str(c.getPageNumber()));c.showPage()
-card('One step at a time',['Open the lesson from the PDF bookmarks.','Your teacher starts and advances the timer.','Grade 5 tests wind turbines while Grade 6 works on CIRC Tank. Both grades will build and test a Makey Makey retrieval game.'],{'src':'assets/teaching/'+data['classScreen']['file']},'CIRC | Current Playbooks A and B',EDITION+' | Same lesson directions as CIRC HQ')
+card('One step at a time',['Open the lesson from the PDF bookmarks.','Move to the next pictured step when your table is ready.','Grade 5 tests wind turbines while Grade 6 works on CIRC Tank. Both grades will build and test a Makey Makey retrieval game.'],{'src':'assets/teaching/'+data['classScreen']['file']},'CIRC | Current Playbooks A and B',EDITION+' | Same lesson directions as CIRC HQ')
 for i,l in enumerate(data['lessons'],1):
     key=f'lesson-{i}';c.bookmarkPage(key);c.addOutlineEntry(f'L{i:02d} '+clean(l['title']),key,level=0)
     card(l['title'],[l['goal'], l['turnIn']],l['finished'],f'L{i:02d} | Goal | 35 minutes','Teacher guide lesson '+f'L{i:02d}')

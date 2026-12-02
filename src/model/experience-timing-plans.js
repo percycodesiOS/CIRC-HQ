@@ -1430,22 +1430,22 @@ const PLAN_DEFINITIONS = [
       ["plan", "PLAN THE SIGNAL", "work", 5, [
         "Choose one clear signal word.",
         "Draw one complete circuit path.",
-        "Mark which way the long light leg faces.",
+        "Mark the long LED leg toward positive. Draw the class resistor in the same loop.",
       ]],
       ["approval", "TEACHER CHECK", "safety", 2, [
-        "Hold up your paper plan.",
+        "Point to the LED and resistor on your paper plan.",
         "Wait until the teacher says yes.",
         "Do not take a battery box yet.",
       ]],
       ["build", "BUILD THE CIRCUIT", "work", 7, [
         "Press copper tape along the path.",
         "Make each corner smooth.",
-        "Place the LED in the marked direction.",
+        "Place the LED in the marked direction. Bridge the other gap with the class resistor.",
       ]],
       ["test", "POWER THE SIGNAL", "work", 5, [
         "Connect the holder leads to the marked points.",
         "Turn on the switch.",
-        "Check the first place where the path breaks.",
+        "Switch off before checking a loose contact.",
       ]],
       ["message", "FINISH THE MESSAGE", "work", 4, [
         "Test the light three times.",

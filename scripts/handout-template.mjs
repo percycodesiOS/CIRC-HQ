@@ -228,7 +228,7 @@ ${lab ? `header { background:${HQ_BLUE}; border:0; border-right:18pt solid ${lab
     <ol class="steps">${steps}</ol>
   </section>
   <div class="after">
-    <section class="box turnin" aria-labelledby="turn-in"><div><h2 id="turn-in">What to turn in</h2><p>${escapeHtml(lesson.turnIn)}</p></div>${figure(finish)}</section>
+    <section class="box turnin" aria-labelledby="turn-in"><div><h2 id="turn-in">${entry.ref === "year:reflect-reset" ? "Optional checkout" : "What to turn in"}</h2><p>${escapeHtml(lesson.turnIn)}</p></div>${figure(finish)}</section>
     <section class="box paper" aria-labelledby="another-way"><h2 id="another-way">No computer? Another way to do it</h2><p>${escapeHtml(lesson.fallback)}</p>${linksWithPaperPath ? linkList : ""}</section>
     <section class="box next" aria-labelledby="next-challenge"><h2 id="next-challenge">Finished early? Next challenge</h2><p>${escapeHtml(lesson.extension)}</p></section>
     <section class="box safe" aria-labelledby="stay-safe"><h2 id="stay-safe">Stay safe</h2><p>${escapeHtml(lesson.safety)}</p></section>

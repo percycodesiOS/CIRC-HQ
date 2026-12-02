@@ -757,23 +757,23 @@ export const PLAYBOOK_LESSONS = freeze([
     id: "reflect-reset",
     title: "Reflect, reset, take home",
     objective: "I can look back at my year of work, name what I learned, and take my work home.",
-    materials: ["Student work and records from the year", "Reflection half sheets", "Pencils", "Inventory sheet for reusable sets", "Bags or folders for take home"],
+    materials: ["Student work and records from the year", "Optional scrap paper and pencils for sketching", "Teacher inventory sheet for reusable sets", "Bags or folders for take home"],
     safety: "Carry models with two hands. Keep walkways clear.",
     teacherContext: [
       "Last meeting of the year. Everything goes home or gets recycled. Reusable sets get counted.",
-      "Grade 5: draw or write one thing learned and one thing to change.",
-      "Grade 6: write one evidence-backed tip for next year's class.",
-      "No-tech or quiet path: students can draw, point to work, or tell the teacher one sentence."
+      "Grade 5: invite students to point out something learned and one change they would try.",
+      "Grade 6: invite students to give the next class a tip and show the part that supports it.",
+      "Students may point, talk, or sketch. The closing share is optional."
     ],
     fastFinish: "Help count one reusable set on the inventory sheet.",
     steps: [
       ["ready", "Get ready", "ready", 2, ["Find your work from this year.", "Read the goal: look back and take it home."], ["Have work trays out before class."]],
       ["connect", "Tell your partner", "transition", 1, ["Tell a partner your favorite CIRC day."], ["Take one or two answers."]],
       ["layout", "Lay out your year", "work", 8, ["Lay out your records, models and files.", "Find one piece you are proud of."], ["Help students find missing pieces."]],
-      ["reflect", "Write your reflection", "work", 10, ["Draw or write one thing you learned.", "Write one thing you would change."], ["Read reflections over shoulders. Ask one follow up."]],
+      ["reflect", "Look back at your work", "work", 10, ["Point to a part that taught you something.", "Think of one change you would try. You can say it, point, or sketch."], ["Invite students to show the feature or explain it in their own words."]],
       ["share", "Share one thing", "work", 6, ["Share your proud piece with a partner."], ["Pair students who have not talked yet."]],
       ["cleanup", "Take it home", "cleanup", 6, ["Pack your work to take home.", "Help count the reusable sets."], ["Collect the inventory sheet."]],
-      ["exit", "Show your result", "exit", 2, ["Hand in your reflection sheet."], ["Collect sheets at the door."]]
+      ["exit", "If you want to share", "exit", 2, ["If you want, show your teacher the part you picked or say one thing you would try next."], ["Invite a short spoken or pointing checkout. Students may finish packing instead."]]
     ]
   }),
   lesson({

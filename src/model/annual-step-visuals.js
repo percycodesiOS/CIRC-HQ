@@ -32,9 +32,9 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-reflect-reset/04.webp",
-      "alt": "A worksheet headed “Example reflection” reads: I learned a wider base can help., Next I would change the joint.. A tabletop sign stand holds a Welcome sign with a wider supporting foot.",
-      "caption": "Write one learning and one change. Draw the feature if a sketch makes your learning clearer.",
-      "title": "Write your reflection"
+      "alt": "A tabletop sign stand holds a Welcome sign with a wider supporting foot. Two partners talk across a table. A speech bubble reads “A wider base helped mine stand.” Two partners talk across a table. A speech bubble reads “Next I would try a stronger joint.”",
+      "caption": "Point to the part that helped your model stay up. Say what you learned or show the part. Think of one change you would try.",
+      "title": "Look back at your work"
     },
     {
       "src": "assets/steps/annual/year-reflect-reset/05.webp",
@@ -50,13 +50,13 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-reflect-reset/07.webp",
-      "alt": "A worksheet headed “Completed reflection” reads: One thing I learned: ______, One change I would try: ______. A labeled class folder holds a sheet. Its label reads “Reflection hand-in.”",
-      "caption": "Check both parts of your reflection. Hand your reflection sheet to the teacher.",
-      "title": "Show your result",
+      "alt": "A tabletop sign stand holds a Welcome sign with a wider supporting foot. Two partners talk across a table. A speech bubble reads “Next I would try a stronger joint.”",
+      "caption": "If you want to share, show the part you picked. Or say one thing you would try next.",
+      "title": "If you want to share",
       "finished": {
         "src": "assets/steps/annual/year-reflect-reset/finished.webp",
-        "alt": "A tabletop sign stand holds a Welcome sign with a wider supporting foot. A worksheet headed “Sample reflection” reads: A wide foot supported our sign., I would test a stronger joint..",
-        "caption": "Identify the work you chose. Hand in your own learning and proposed change.",
+        "alt": "A tabletop sign stand holds a Welcome sign with a wider supporting foot. Two partners talk across a table. A speech bubble reads “A wide foot supported our sign.” Two partners talk across a table. A speech bubble reads “I would test a stronger joint.”",
+        "caption": "Here is one project a student chose. Here is how you could explain a feature. Here is one change you could try.",
         "title": "Finished example"
       }
     }
@@ -64,8 +64,8 @@ export const annualStepVisuals = {
   "year:b-welcome": [
     {
       "src": "assets/steps/annual/year-b-welcome/01.webp",
-      "alt": "A top-view classroom map marks the board, student tables, tools, class tray and door. A sample prompt card reads: Read the board, Today we build trust, and test a quick tower..",
-      "caption": "Locate your seat on the classroom map. Read the day’s goal on the board.",
+      "alt": "An example room map highlights a chair at the fourth table. An arrow from the door points toward that chair. A board lists the tower goal.",
+      "caption": "Find the seat your teacher assigned. Then read the goal on the board.",
       "title": "Find your seat"
     },
     {
@@ -188,8 +188,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-library-launch/05.webp",
-      "alt": "An open illustrated book is marked “Weather, Question.” A worksheet headed “Example question” reads: How can clouds help us, predict a coming storm?.",
-      "caption": "Look for a question your book could answer. Write the question and follow teacher-directed checkout.",
+      "alt": "An open weather book and a written question appear beside a checkout example. A scanner points to the barcode on the book cover.",
+      "caption": "Write a question the book could answer. If checkout is open today, follow your teacher's routine.",
       "title": "Ask a question"
     },
     {
@@ -507,8 +507,8 @@ export const annualStepVisuals = {
   "year:b-code-loops": [
     {
       "src": "assets/steps/annual/year-b-code-loops/01.webp",
-      "alt": "A simplified laptop screen shows MakeCode, New Project, Micro:bit simulator. The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left.",
-      "caption": "Open the MakeCode link. Locate the example program beside the simulator. Locate the display to watch your loop.",
+      "alt": "A laptop opens MakeCode beside the three-frame program and the simulator showing the first dot at the left.",
+      "caption": "Open the MakeCode link on your laptop. Find the simulator and the blocks in the editor.",
       "title": "Open MakeCode"
     },
     {
@@ -519,20 +519,20 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/03.webp",
-      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a centered dot.",
-      "caption": "Read down the three pieces of one forever loop. Each frame has a pause. Watch the frames and notice the loop returning to the beginning.",
+      "alt": "A complete MakeCode forever stack contains three show LEDs blocks and three 200 ms pauses. Enlarged displays show a dot moving left, center and right, then returning to frame one.",
+      "caption": "Read the connected stack from top to bottom. Each 200 ms pause holds one frame before the next appears.",
       "title": "Watch a loop"
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/04.webp",
-      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a centered dot. A five-by-five LED display lights up a dot at the right.",
-      "caption": "Put all three light patterns and their pauses inside the same forever loop. Draw frame one at the left. Draw frame two in the center. Draw frame three at the right, pausing between frames inside forever.",
+      "alt": "A complete MakeCode forever stack contains three show LEDs blocks and three 200 ms pauses. Enlarged displays show a dot moving left, center and right, then returning to frame one.",
+      "caption": "Inside one forever block, add three show LEDs blocks. Light the left, center and right dots in order. Add a 200 ms pause after each.",
       "title": "Make it move"
     },
     {
       "src": "assets/steps/annual/year-b-code-loops/05.webp",
-      "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a centered dot. Two partners talk across a table. A speech bubble reads “I can see each frame now.”",
-      "caption": "Compare the positions and pauses to find one missing or incorrect step. Run again and check the center frame. Run it again and show the animation to a partner.",
+      "alt": "The full connected MakeCode program appears beside a before and after. Before, the second frame skips to the right. After, it lights the center.",
+      "caption": "Find the skipped center. Change the second frame to a center dot, run the loop again, and show a partner.",
       "title": "Debug"
     },
     {
@@ -548,8 +548,8 @@ export const annualStepVisuals = {
       "title": "Tell what repeats",
       "finished": {
         "src": "assets/steps/annual/year-b-code-loops/finished.webp",
-        "alt": "The captured Microsoft MakeCode blocks show the written example inside its actual event or loop. A five-by-five LED display lights up a dot at the left. A five-by-five LED display lights up a dot at the right.",
-        "caption": "Actual example loop with three distinct frames and 200 ms pauses. First position in the example loop. Final position before the display cycles back.",
+        "alt": "A complete MakeCode forever stack contains three show LEDs blocks and three 200 ms pauses. Enlarged displays show a dot moving left, center and right, then returning to frame one.",
+        "caption": "The dot moves left, center, right, then back to left. All three pauses belong to the same forever loop.",
         "title": "Finished example"
       }
     }
@@ -795,26 +795,26 @@ export const annualStepVisuals = {
   "year:circ-neuro": [
     {
       "src": "assets/steps/annual/year-circ-neuro/01.webp",
-      "alt": "Four curves cross on paper. A ring marks a corner softened with ink. Larger open areas contain mint and yellow color. A sample prompt card reads: Today’s goal, Round a sharp crossing, Leave spaces for dry color.",
-      "caption": "Look at the crossed curves and large color spaces. Find what you will practice.",
+      "alt": "Four curved lines cross on the sample page. At one intersection, dark ink rounds the inside corners into visible curved edges. Mint and gold fill two open spaces. A goal card asks you to round a crossing and keep spaces for dry color.",
+      "caption": "Follow the four crossing lines. Find the rounded intersection and the open color spaces.",
       "title": "See our plan"
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/02.webp",
-      "alt": "Four curves meet on paper. A ring marks one sharp crossing. Two partners talk across a table. A speech bubble reads “The corner becomes a curve.”",
-      "caption": "Point to one sharp crossing in the example. Share the useful detail you found.",
+      "alt": "Four curved lines intersect on blank paper. One student tells a partner that a sharp inside corner can become a curve.",
+      "caption": "Find one sharp crossing and tell a partner which detail you would change.",
       "title": "Tell your partner"
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/03.webp",
-      "alt": "Four curves meet on paper. A ring marks one sharp crossing. Four curves cross on paper. A ring marks a corner softened with ink. Larger open areas contain mint and yellow color.",
-      "caption": "Follow the four lines to their crossings. Watch one angular corner become smooth without closing the surrounding spaces.",
+      "alt": "The same four curves are shown before and after. Matching close-ups reveal a square corner before and a curved, filled ink edge after. The larger spaces remain open.",
+      "caption": "Compare the enlarged crossing. Draw a curved line between its sides and fill the small corner with ink.",
       "title": "Watch the line"
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/04.webp",
-      "alt": "A worksheet headed “Back of artwork” reads: Name: ______, Class: ______. Four curves cross on paper. A ring marks a corner softened with ink. Larger open areas contain mint and yellow color.",
-      "caption": "Label the back first. Draw four to six crossing curves, soften sharp corners and add dry color if time allows.",
+      "alt": "Four curved lines cross on the sample page. At one intersection, dark ink rounds the inside corners into visible curved edges. Mint and gold fill two open spaces. A card labels the back of the artwork with the artist's name and class.",
+      "caption": "Put your name and class on the back. Draw four to six crossing curves and add ink to soften their corners.",
       "title": "Draw and round"
     },
     {
@@ -831,13 +831,13 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-neuro/07.webp",
-      "alt": "Four curves cross on paper. A ring marks a corner softened with ink. Larger open areas contain mint and yellow color. A materials tray separates the labeled places for Markers, Paper, Tray.",
-      "caption": "Point to the rounded crossing. Show that the materials and table are ready.",
+      "alt": "Four curved lines cross on the sample page. At one intersection, dark ink rounds the inside corners into visible curved edges. Mint and gold fill two open spaces. A tray holds the markers and paper after the work is cleared away.",
+      "caption": "Point to one softened corner. Show your reset table and materials tray.",
       "title": "Show your result",
       "finished": {
         "src": "assets/steps/annual/year-circ-neuro/finished.webp",
-        "alt": "Four curves cross on paper. A ring marks a corner softened with ink. Larger open areas contain mint and yellow color. A labeled class folder holds a sheet. Its label reads “Class art tray.”",
-        "caption": "Show four crossing curves, a rounded intersection and color spaces. Store the labeled work or show the saved Paint file.",
+        "alt": "Four curved lines cross on the sample page. At one intersection, dark ink rounds the inside corners into visible curved edges. Mint and gold fill two open spaces. The artist's work can be filed in the class art tray.",
+        "caption": "Show the rounded intersection and large color spaces. Store the labeled work.",
         "title": "Finished example"
       }
     }
@@ -851,8 +851,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-canva-template/02.webp",
-      "alt": "The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible. Two partners talk across a table. A speech bubble reads “The silhouette stays clear.”",
-      "caption": "Inspect the simplified icon at stamp size. Tell your partner one reason a small logo remains readable.",
+      "alt": "The unaltered Chrome circle and Edge wave each appear large and at stamp size. At small size, Chrome still has a colored ring and Edge still has its curled wave.",
+      "caption": "Look at each real logo in its small version. Tell a partner which detail still helps you recognize it.",
       "title": "Read tiny logos"
     },
     {
@@ -863,8 +863,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-canva-template/04.webp",
-      "alt": "The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible. A blue and green mountain mark and a four-word slogan appear on a sample logo. A sample prompt card reads: One small-size fix, Enlarge the mountain shape., Keep the simple background..",
-      "caption": "Reduce the design to stamp size. Check the finished logo and its slogan before testing at stamp size. Repair one detail that loses clarity.",
+      "alt": "The SUMMIT mountain and the slogan 'Find your next summit' appear at full and stamp sizes. A third stamp enlarges the slogan while the mountain stays the same.",
+      "caption": "Zoom out to stamp size. Test the same logo, make the slogan larger, and check the small version again.",
       "title": "Small size check"
     },
     {
@@ -886,8 +886,8 @@ export const annualStepVisuals = {
       "title": "Exit question",
       "finished": {
         "src": "assets/steps/annual/year-circ-canva-template/finished.webp",
-        "alt": "The same yellow mountain symbol on a blue circle appears at two sizes. Both silhouettes are visible. A sample prompt card reads: Example slogan, Build bright. Think big..",
-        "caption": "Show a clear example icon at two sizes. Show the short slogan and a teacher-accessible design.",
+        "alt": "The SUMMIT mountain and the slogan 'Find your next summit' appear at full and stamp sizes. The same revised lettering appears in both sizes.",
+        "caption": "Compare the finished logo at two sizes. Find the same mountain, name and four-word slogan in both.",
         "title": "Finished example"
       }
     }
@@ -901,8 +901,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-circ-logo-jingle/02.webp",
-      "alt": "A worksheet headed “Three sample slogans” reads: Build bright. Think big., Make every idea shine., Build a brighter idea.. A sample prompt card reads: Choose and edit, Build bright. Think big..",
-      "caption": "Try three short slogans of six words or fewer. Choose one and improve one word.",
+      "alt": "Three slogan choices include 'Build bright. Think small.' A before-and-after card changes the last word from small to big, producing 'Build bright. Think big.'",
+      "caption": "Choose one of your three slogans. Improve one word and read both versions aloud.",
       "title": "Write the slogan"
     },
     {
@@ -1251,8 +1251,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-tank-operation-package/02.webp",
-      "alt": "A blunt metal retrieval tool has a plain metal handle. A Moon Rescue card pictures a tool lifting the token, plus grip, lift and reset instructions. A new arrow marks START.",
-      "caption": "Draw how to hold the blunt tool. Name the game and add a start arrow, retrieval and reset.",
+      "alt": "Two fingertips pinch the handle of the blunt retrieval tool, with its working tip left free. A Moon Rescue card pictures a tool lifting the token, plus grip, lift and reset instructions. A new arrow marks START.",
+      "caption": "Show where the player should hold the blunt tool. Name the game and add a start arrow, retrieval and reset.",
       "title": "Make a player card"
     },
     {

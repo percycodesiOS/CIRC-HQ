@@ -2621,7 +2621,7 @@ test("student runner mirrors the active lesson state and full directions without
   const illustratedStep = findAll(studentView.children[studentArtIndex], (node) => node.tagName === "img");
   const illustratedUrl = new URL(illustratedStep[0].getAttribute("src"), "https://classroom.test/");
   assert.equal(illustratedUrl.pathname, "/assets/steps/extra/build-new/07.webp");
-  assert.equal(illustratedUrl.searchParams.get("v"), "20261201-illustrated-2");
+  assert.equal(illustratedUrl.searchParams.get("v"), "20261202-reviewed-1");
   assert.doesNotMatch(
     textOf(studentRoot),
     /Teacher script|Teacher moves|Teacher context|Pause|\+1 min|Previous|Next Step|If stuck|Finished early|Return to the build/

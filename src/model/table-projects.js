@@ -122,7 +122,7 @@ const projects = {
     [3, 'Build a seed traveler with a wing, a parachute or a clingy surface. Decide how the seed will travel.', 'Can a teammate predict how your model moves?'],
     [4, 'Try three releases at the same starting point. Change one feature, then try again under the same conditions.', 'Which version travels the way you intended?']],
   'catalog:9': [
-    [2, 'Lay out the signal design and its two conductive paths with power disconnected. Show your teacher before connecting the class power source.', 'Can a partner trace each separate path from the source to the light?'],
+    [2, 'Leave the holder disconnected. Lay out the LED and class resistor in one loop. Show your teacher before connecting power.', 'Can a partner trace the loop through both parts and back to the holder?'],
     [5, 'After the teacher check, close the switch to test your light. Open it again and adjust a loose contact with power removed.', 'Does the light respond when the switch closes and opens?']],
   'catalog:30': [
     [3, 'Build a model structure that fits the class platform. Choose where to put a wide base or braces.', 'Can it stand on the platform before shaking starts?'],
