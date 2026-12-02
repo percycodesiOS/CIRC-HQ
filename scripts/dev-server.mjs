@@ -126,6 +126,7 @@ const PUBLIC_STATIC_FILES = new Set([
   "src/chooser-return.js",
   "assets/real-or-fake/lunar-field-a.jpg",
   "assets/real-or-fake/lunar-field-b.webp",
+  "assets/real-or-fake/meter-sticker.jpg",
   "network-lab.html",
   "src/app.js",
   "src/ectv-scripts.js",

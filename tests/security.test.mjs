@@ -465,6 +465,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "src/chooser-return.js",
     "assets/real-or-fake/lunar-field-a.jpg",
     "assets/real-or-fake/lunar-field-b.webp",
+    "assets/real-or-fake/meter-sticker.jpg",
     "network-lab.html",
     "src/app.js",
   "src/ectv-scripts.js",
@@ -612,7 +613,7 @@ test("public verifier has a recursive-safe sanitized gate contract", () => {
 
 test("reviewed visual assets are exact and opaque files fail closed", async (context) => {
   assert.equal(typeof verifier.inspectAssetLocks, "function");
-  const realOrFakeImageCount = 2;
+  const realOrFakeImageCount = 3;
   const wrightAirplaneImageCount = 4;
   const lockedAssets = 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });

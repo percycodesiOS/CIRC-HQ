@@ -26,8 +26,15 @@ summary { color: var(--circ-navy); font-weight: 750; cursor: pointer; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 button { color: var(--circ-navy); background: var(--circ-gold); border: 2px solid var(--circ-navy); padding: .5rem .8rem; border-radius: .6rem; cursor: pointer; font: inherit; font-weight: 700; }
 .challenge { background: #fff7dd; }
-ol { padding-left: 1.55rem; }
-li + li { margin-top: .45rem; }
+.work-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; padding: 0; counter-reset: challenge-step; }
+.work-steps > li { list-style: none; counter-increment: challenge-step; padding: clamp(.8rem, 2vw, 1.25rem); border: 2px solid var(--circ-navy); border-radius: .9rem; background: white; }
+.work-steps h3 { display: flex; gap: .5rem; align-items: baseline; margin: 0; color: var(--circ-navy); line-height: 1.25; }
+.work-steps h3::before { content: counter(challenge-step) "."; color: var(--circ-blue); }
+.worked-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.worked-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: none; object-fit: cover; object-position: 50% 0; }
+.worked-photo figcaption { font-size: 1rem; line-height: 1.3; padding: .45rem .6rem; }
+.worked-pair .worked-photo figcaption { background: var(--circ-sky); }
+@media(max-width: 43rem) { .work-steps { grid-template-columns: 1fr; } }
 :focus-visible { outline: 3px solid var(--circ-blue); outline-offset: 3px; }
 .skip { position:absolute; top:-10rem; background:white; padding:.5rem; }
 .skip:focus { top:0; z-index:2; }

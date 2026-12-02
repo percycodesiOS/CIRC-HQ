@@ -49,6 +49,7 @@ const ALLOWED_UNTRACKED = new Set([
   "src/chooser-return.js",
   "assets/real-or-fake/lunar-field-a.jpg",
   "assets/real-or-fake/lunar-field-b.webp",
+  "assets/real-or-fake/meter-sticker.jpg",
   "network-lab.css",
   "assets/guides/CIRC-Network-Lab.pdf",
   "tests/network-lab.test.mjs",
@@ -288,6 +289,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "src/chooser-return.js",
   "assets/real-or-fake/lunar-field-a.jpg",
   "assets/real-or-fake/lunar-field-b.webp",
+  "assets/real-or-fake/meter-sticker.jpg",
   "network-lab.html",
   "src/app.js",
   "src/ectv-scripts.js",
@@ -497,6 +499,7 @@ const TEXT_EXTENSIONS = new Set([
 const REVIEWED_BINARY_ASSETS = new Map([
   ["assets/real-or-fake/lunar-field-a.jpg", "3E31813F8D043593256A6FEE8A01DFC05250BBFA28D485219D64CDD5AE6D2300"],
   ["assets/real-or-fake/lunar-field-b.webp", "05CF40CDCCC8B0A65FD4F94AAD6C6AE4B05E6E3D9B719E3FAE275FEB070089CE"],
+  ["assets/real-or-fake/meter-sticker.jpg", "311C04730CCDB4DD5D67A537811B20B6B9A41710948D55C156DACC3FABA1073C"],
   ["assets/guides/CIRC-Tank-First-Idea.pdf","52275F395E942E9FD1606783B180CBE98897EE786A6E960C7D0794D272432D61"],
   ["assets/guides/CIRC-Basket-Build.pdf","C65CAD9C4B19BACB8CF6D7E642B21E204CDF47B4042BC069B81AB8D435E2651E"],
   ["assets/guides/CIRC-Quick-Draw-Observations.pdf","12ECCCAD79DCA19930830F62DDF255A00BE9F0BB8E55646549137F2168963BC9"],
