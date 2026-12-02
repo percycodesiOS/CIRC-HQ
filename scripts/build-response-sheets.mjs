@@ -162,16 +162,16 @@ function sentences(text) {
 
 const labForms = {
   "Multimeter-1": {
-    instructions: "Circle your evidence source: actual meter / paper practice card. On the teacher's AA holder use DC volts, black lead in COM and red in VΩ. Keep the tips apart and repeat the reading.",
+    instructions: "Circle your evidence source: actual meter / paper practice card. On the DOYLE DM900, use DC volts with black in COM and red in V/Ω. Touch black to − and red to + on the AA holder. Read the number and unit aloud, then swap jobs and repeat.",
     columns: ["Test", "Reading with sign (V)", "Red probe touched (+ or -)"],
     rows: [["First reading", "", ""], ["Second reading", "", ""]],
     prompt: "Sketch the meter. Label both lead jacks, the DC setting and where each probe touched the holder."
   },
   "Multimeter-2": {
-    instructions: "Circle your evidence source: actual meter / paper practice card. Remove the battery and disconnect USB before testing the loop. Touch the probes together to check continuity. Use Ω for the separate resistor.",
+    instructions: "Circle your evidence source: actual meter / paper practice card. Disconnect all power. On the DOYLE DM900, use black in COM and red in V/Ω. Use the sound-wave setting on the clipped wire loop. Use Ω on the loose 100 Ω resistor.",
     columns: ["Part under test", "Beep, silence or reading", "What the meter showed"],
     rows: [["Closed loop", "", ""], ["Open loop", "", ""], ["Loose 100 Ω resistor", "", ""]],
-    prompt: "Draw the open and closed paths. Mark the break and the points where you placed the probes."
+    prompt: "Mark the break in your wire loop. At the teacher’s current demonstration, trace battery + to red µA/mA, through the meter to black COM, through the 1 kΩ resistor and back to battery −. A 1.5 V cell predicts about 1.5 mA. Label any measured current separately."
   },
   "Arcade-Gate-1": {
     instructions: "Use the class Tinkercad station or a measured paper plan. Make a 60 × 40 × 3 mm base for a 20 mm token. Record the dimensions you used.",
