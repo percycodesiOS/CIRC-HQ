@@ -71,8 +71,8 @@ function yearEntry() {
     h('h2', {id:'last-class-heading'}, 'Last class with Mr. Macek'),
     h('div', {className:'last-class-links'},
       h('article', {'data-last-grade':'5'}, h('h3', {},
-        link('Grade 5 · AI: Real or Fake?', 'real-or-fake.html'+replayOrigin)),
-        p('We looked for clues in pictures and could try the optional “Fool the teacher” challenge.')),
+        link('Grade 5 · Spot the AI change', 'real-or-fake.html'+replayOrigin)),
+        p('Look at two photos. Point to one change, then check the original together.')),
       h('article', {'data-last-grade':'6'}, h('h3', {},
         link('Grade 6 · Wright brothers airplane basket challenge', 'wright-flyer.html'+replayOrigin)),
         p('Last week, teams built a Wright brothers airplane or tried their own design. The baskets held craft sticks, chopsticks, cardboard, foil and felt. Teams joined parts with pipe cleaners or used the supervised hot-glue station.')))) : null;

@@ -1,31 +1,18 @@
-const pair = document.querySelector('.pair');
-const reveal = document.querySelector('#reveal');
-const original = pair.querySelector('[data-photo="original"]');
-const edit = pair.querySelector('[data-photo="edit"]');
-const replay = document.querySelector('#replay');
+const rounds = [...document.querySelectorAll('.round')];
 
-function updateFeedback() {
-  const guess = document.querySelector('input[name="guess"]:checked')?.value;
-  const answer = original.querySelector('.letter').textContent;
-  let message = '';
-  if (guess === 'unsure') message = 'Unsure is a good reason to check the source.';
-  else if (guess === answer) message = 'Your guess matched the archived original.';
-  else if (guess) message = 'You picked the edit. Compare the soil to the left of the big bootprint in each image.';
-  document.querySelector('#feedback').textContent = message;
+function showRound(target, moveFocus) {
+  for (const round of rounds) {
+    round.hidden = round !== target;
+    round.querySelector('.answer').open = false;
+  }
+  if (moveFocus) target.querySelector('h2').focus();
 }
 
-reveal.addEventListener('toggle', updateFeedback);
-document.querySelector('fieldset').addEventListener('change', updateFeedback);
-replay.hidden = false;
-replay.addEventListener('click', () => {
-  pair.append(pair.firstElementChild);
-  [...pair.children].forEach((figure, index) => {
-    figure.querySelector('.letter').textContent = index === 0 ? 'A' : 'B';
+for (const button of document.querySelectorAll('.switch-round')) {
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    showRound(document.getElementById(button.dataset.next).closest('.round'), true);
   });
-  document.querySelector('#original-letter').textContent = original.querySelector('.letter').textContent;
-  document.querySelector('#edited-letter').textContent = edit.querySelector('.letter').textContent;
-  const guess = document.querySelector('input[name="guess"]:checked');
-  if (guess) guess.checked = false;
-  reveal.open = false;
-  document.querySelector('input[name="guess"]').focus();
-});
+}
+
+showRound(rounds[0], false);

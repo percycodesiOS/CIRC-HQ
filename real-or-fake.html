@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b50">
-  <title>Real or Fake? | CIRC HQ Grade 5</title>
+  <title>Spot the AI Change | CIRC HQ Grade 5</title>
   <link rel="icon" href="assets/icons/sv-interlock.png">
   <link rel="stylesheet" href="circ-brand.css">
   <link rel="stylesheet" href="real-or-fake.css">
@@ -16,11 +16,30 @@
     <span>CIRC HQ</span>
   </header>
   <main id="activity">
-    <h1>Real or Fake?</h1>
-    <p class="goal"><strong>Our goal</strong> Compare a photograph with an AI edit, explain a clue, and check where the original came from.</p>
-    <section aria-labelledby="round">
-      <h2 id="round">Which is the original Moon photo?</h2>
-      <p>Look at the tread marks, shadows, and soil. Find one difference. Tell a partner which photo you think came first and what helped you decide.</p>
+    <h1>Spot the AI change</h1>
+    <p class="goal"><strong>Our goal</strong> Point to one change. Check it against the original photo.</p>
+    <section class="round" aria-labelledby="meter-round">
+      <h2 id="meter-round" tabindex="-1">First, look at Mr. Macek’s meter</h2>
+      <p>Look at the gray screens. Point to one difference and tell your partner what you see.</p>
+      <div class="pair meter-pair">
+        <figure>
+          <figcaption>Photo A</figcaption>
+          <img src="assets/steps/annual/year-b-meter-voltage/02.webp" alt="A red meter with a plain gray screen." width="960" height="1280">
+        </figure>
+        <figure>
+          <figcaption>Photo B</figcaption>
+          <img src="assets/real-or-fake/meter-sticker.jpg" alt="A red meter with a blue circle on its gray screen." width="660" height="880">
+        </figure>
+      </div>
+      <details class="answer">
+        <summary>Show what changed</summary>
+        <p><strong>AI added the blue sticker in B.</strong> Mr. Macek took photo A. His saved original shows the plain screen.</p>
+        <button class="switch-round" type="button" data-next="moon-round" hidden>Try the Moon photos →</button>
+      </details>
+    </section>
+    <section class="round" aria-labelledby="moon-round">
+      <h2 id="moon-round" tabindex="-1">Your turn with the Moon photos</h2>
+      <p>Look beside the big bootprint. Point to one difference. Tell your partner what you would check.</p>
       <div class="pair">
         <figure data-photo="edit">
           <figcaption>Photo <span class="letter">A</span></figcaption>
@@ -31,25 +50,17 @@
           <img src="assets/real-or-fake/lunar-field-a.jpg" alt="Gray lunar soil with a large ridged bootprint and uneven patches of soil to its left." width="637" height="640">
         </figure>
       </div>
-      <fieldset>
-        <legend>Our guess before the reveal</legend>
-        <label><input type="radio" name="guess" value="A"> Photo A</label>
-        <label><input type="radio" name="guess" value="B"> Photo B</label>
-        <label><input type="radio" name="guess" value="unsure"> Unsure</label>
-      </fieldset>
-      <details id="reveal">
-        <summary>Reveal the original and check the source</summary>
-        <p><strong>Photo <span id="original-letter">B</span> is the original.</strong> Buzz Aldrin photographed the bootprint during Apollo 11 on July 20, 1969. NASA identifies the frame as AS11-40-5878.</p>
-        <p><strong>Photo <span id="edited-letter">A</span> is the AI edit.</strong> For this classroom round, we asked an image editor powered by AI to add a smaller three-toed print to the left of the large bootprint. Compare that spot in both pictures. A strange shape can suggest a question. The original NASA image lets us check what changed.</p>
-        <p id="feedback" role="status"></p>
+      <details class="answer">
+        <summary>Show what changed</summary>
+        <p><strong>AI added the small three-toed print in A.</strong> NASA’s original, photo B, shows only soil in that spot. A strange shape is a clue. Checking the original tells us what changed.</p>
         <div class="actions">
-          <a href="https://images.nasa.gov/details/as11-40-5878" target="_blank" rel="noopener noreferrer">See NASA's original photograph</a>
-          <button type="button" id="replay" hidden>Switch A and B and guess again</button>
+          <a href="https://images.nasa.gov/details/as11-40-5878" target="_blank" rel="noopener noreferrer">Check NASA’s original Apollo 11 photo</a>
+          <button class="switch-round" type="button" data-next="meter-round" hidden>Start again</button>
         </div>
       </details>
     </section>
-    <section class="challenge" aria-labelledby="bonus">
-      <h2 id="bonus">Optional bonus challenge · Fool the Teacher</h2>
+    <details class="challenge">
+      <summary>Optional · Make a photo puzzle for your teacher</summary>
       <p>Try this with a classroom object. Follow the pictures of Mr. Macek’s meter to make your own photo puzzle.</p>
       <ol class="work-steps">
         <li>
@@ -91,7 +102,7 @@
         <p>MagicStudent offers image generation from a description in teacher-managed rooms. For this original-photo challenge, use an editor that can actually change the uploaded photo. The comparison round above uses saved images and runs without a student AI account.</p>
         <p><a href="https://www.canva.com/help/using-magic-edit/" target="_blank" rel="noopener noreferrer">Canva's Magic Edit instructions</a> · <a href="https://www.magicschool.ai/blog-posts/new-magicstudent-experience" target="_blank" rel="noopener noreferrer">MagicSchool's student room guide</a></p>
       </details>
-    </section>
+    </details>
   </main>
   <script src="src/real-or-fake.js" defer></script>
   <script src="src/chooser-return.js" defer></script>
