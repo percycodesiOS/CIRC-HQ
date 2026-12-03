@@ -1456,8 +1456,8 @@ export const CIRC_YEAR_LESSONS = freeze([
     "id": "tank-options",
     "title": "Tank 3: Try three ideas",
     "label": "Tank 3: Try three ideas",
-    "objective": "I can sketch different solutions and choose one using a clear reason.",
-    "summary": "I can sketch different solutions and choose one using a clear reason.",
+    "objective": "I can improve something people already use and plan a small test of my idea.",
+    "summary": "I can improve something people already use and plan a small test of my idea.",
     "materials": [
       "Paper",
       "Pencils",
@@ -1486,11 +1486,11 @@ export const CIRC_YEAR_LESSONS = freeze([
         "kind": "ready",
         "minutes": 2,
         "directions": [
-          "Read today's goal.",
-          "Look at the example."
+          "Find a product people already use. Look in the room or use your teacher’s photo.",
+          "Name the product and where you found it. For example, our art table has a flat pencil tray."
         ],
         "teacherDirections": [
-          "Say today's goal in plain words: I can sketch different solutions and choose one using a clear reason."
+          "Hold up a tray or show a photo of one. Invite teams inventing something new to compare it with the closest thing people use today."
         ]
       },
       {
@@ -1499,10 +1499,11 @@ export const CIRC_YEAR_LESSONS = freeze([
         "kind": "transition",
         "minutes": 1,
         "directions": [
-          "Tell your partner one useful detail."
+          "Who uses it? What would you change for that person?",
+          "Try saying, “A student at a sloped desk needs a tray that keeps pencils from rolling.”"
         ],
         "teacherDirections": [
-          "Listen for one useful observation. Connect it to today's demonstration."
+          "Invite students to point to the feature in the example. Accept a real user, a description of the task or a quick demonstration."
         ]
       },
       {
@@ -1511,8 +1512,8 @@ export const CIRC_YEAR_LESSONS = freeze([
         "kind": "work",
         "minutes": 5,
         "directions": [
-          "See three different ways to solve one small problem.",
-          "Compare usefulness, simplicity, and available materials."
+          "Compare the raised edge, loop and groove in the picture. Each helps the same student hold a pencil.",
+          "Which version could you test with materials in your room?"
         ],
         "teacherDirections": [
           "Model the demonstration actions with one example. Show the unfinished stage, not only a polished result."
@@ -1529,7 +1530,7 @@ export const CIRC_YEAR_LESSONS = freeze([
           "Circle one idea you can test with classroom materials."
         ],
         "teacherDirections": [
-          "Pause each group early. Ask what its next useful action will be."
+          "Ask which feature is different from the existing product. The three ideas can be quick variations on that feature."
         ]
       },
       {
@@ -1538,12 +1539,12 @@ export const CIRC_YEAR_LESSONS = freeze([
         "kind": "work",
         "minutes": 5,
         "directions": [
-          "Show the ideas to a partner.",
-          "Name one strength and one concern for the chosen idea.",
-          "Revise the sketch before building."
+          "List materials for your smallest version. The tray needs a cardboard base, a folded edge and tape.",
+          "Say what you will build first and how you will test it.",
+          "For the tray, tape on one edge. Tilt the base. Does the pencil stay?"
         ],
         "teacherDirections": [
-          "Ask for the evidence named in this check. Give one specific next step."
+          "Have partners give one strength and one concern. Adjust the plan now, then build at the next visit."
         ]
       },
       {
@@ -1566,7 +1567,7 @@ export const CIRC_YEAR_LESSONS = freeze([
         "kind": "exit",
         "minutes": 2,
         "directions": [
-          "Show three ideas and explain why one is the best first test."
+          "Show your chosen sketch. Name the user, your change, the materials and the first test."
         ],
         "teacherDirections": [
           "Listen or look for the stated result. Accept a spoken explanation or a pointing demonstration."
@@ -3194,7 +3195,7 @@ export const CIRC_YEAR_ROUTE = freeze([
     "contact": 9,
     "title": "Tank 3: Try three ideas",
     "lessonId": "tank-options",
-    "purpose": "I can sketch different solutions and choose one using a clear reason.",
+    "purpose": "I can improve something people already use and plan a small test of my idea.",
     "projectNumber": 2,
     "modeId": "tank-options"
   },

@@ -23,7 +23,7 @@ args=parser.parse_args()
 HQ=Path(__file__).resolve().parents[1]
 WORK=(args.out or HQ/'assets'/'guides').resolve()
 WORK.mkdir(parents=True,exist_ok=True)
-EDITION='December 2, 2026'
+EDITION='December 3, 2026'
 NAVY=colors.HexColor('#123348'); BLUE=colors.HexColor('#1768a2'); LIGHT=colors.HexColor('#eef5f8'); GREEN=colors.HexColor('#26704d')
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodyC',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=7,textColor=NAVY))
@@ -174,6 +174,9 @@ def lesson_pages(i, l):
     section(story,'Materials','; '.join(l['materials']))
     section(story,'Safety',l['safety'])
     if l.get('prepRequired'):section(story,'Prepare and test this first',l['prepRequired'])
+    if l.get('bladeGuide'):
+        blade = l['bladeGuide']
+        story.append(illustrated_step(blade['title'], blade['directions'], blade['picture']))
     section(story,'2. Introduce the challenge',l['intro'])
     if l.get('visual'):story.append(teaching_figure(l['visual']))
     elapsed=0

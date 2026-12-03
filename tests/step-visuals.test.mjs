@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { classroomSelection, classroomLessons } from '../src/model/classroom-lessons.js';
 import { getPlaybook, listMeetings } from '../src/model/playbooks.js';
@@ -15,6 +16,7 @@ function assertImage(image) {
   assert.ok(STEP_IMAGE_FILES.includes(image.src), image.src);
   const webp = readFileSync(new URL('../' + image.src, import.meta.url));
   assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
+  return webp;
 }
 
 test('both grades can see every cardboard action and the finished example', () => {
@@ -46,11 +48,15 @@ test('every reachable class, flex choice and winter visit has a distinct picture
     }
   }
   const paths = new Set();
+  const stepImageHashes = new Map();
   for (const lesson of refs.values()) {
     const pictures = stepVisualsFor(lesson);
     assert.equal(pictures.length, lesson.steps.length, lesson.ref);
     for (const picture of pictures) {
-      assertImage(picture);
+      const bytes = assertImage(picture);
+      const hash = createHash('sha256').update(bytes).digest('hex');
+      assert.ok(!stepImageHashes.has(hash), `${picture.src} duplicates ${stepImageHashes.get(hash)}`);
+      stepImageHashes.set(hash, picture.src);
       assert.ok(!paths.has(picture.src), lesson.ref + ' repeated step asset ' + picture.src);
       paths.add(picture.src);
     }

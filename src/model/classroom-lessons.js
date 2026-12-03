@@ -2,6 +2,7 @@
 // schedule, student data, browser storage or network requests belong here.
 import { buildStudentLink, getLessonForRef, getMeeting, getPlaybook, listMeetings, parseStudentLink, resolveMeeting } from './playbooks.js';
 import { handoutForRef } from './lesson-finder.js';
+import { stepVisualsFor } from './step-visuals.js';
 
 export const CLASSROOM_INTRO = 'CIRC HQ is our home for creating, investigating, reading and learning, and solving problems together. Here you will find today’s goal, one step at a time, and the materials you need. Follow the step your teacher is showing.';
 export const CLASS_SCREEN_VISUAL = {
@@ -131,6 +132,21 @@ export function classroomLessonPath(lesson, teacher = false) {
 
 function toClassroomLesson(source, grade, visit) {
   const lesson = structuredClone(source);
+  if (lesson.ref.startsWith('year:kidwind-')) {
+    lesson.bladeGuide = {
+      title: 'KidWind blade cheat sheet',
+      picture: stepVisualsFor({ ref: 'year:kidwind-lift' })[3],
+      directions: [
+        'Materials: choose cardstock, an index card or a clean file folder. Cut every blade in the set from the same sheet. Use the kit supports and tape.',
+        'First set: trace one rounded rectangle three times. Match the lengths, tape each to its support in the same place, and space them evenly around the hub. Tilt all three the same way, like the picture.',
+        'Before the fan starts: with the power off, turn the rotor gently by hand. It should clear the stand all the way around. Re-seat any loose blade before a trial.',
+        'Next set: try a different tilt. Keep the material, shape, blade count, fan setting and distance the same. For a later test, change just the width or material instead.',
+        lesson.ref.startsWith('year:kidwind-electric-')
+          ? 'Electric station: keep the same resistor. Read DC volts across it. To compare power, calculate V × V ÷ resistance for each of three trials, then average the three powers.'
+          : 'Lift station: keep the same cup and load. Measure how many centimeters it rises in 10 seconds from the same starting line.'
+      ]
+    };
+  }
   const handout = handoutForRef(lesson.ref);
   lesson.resources ??= [];
   if (handout) lesson.resources.push(

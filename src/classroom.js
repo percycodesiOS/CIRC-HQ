@@ -84,9 +84,9 @@ function yearEntry() {
   const tableOpen = h('button', {type:'submit', className:'table-choice', value:'table', disabled:true}, 'Open table view');
   if (!teacher) fields.append(tableOpen);
   const preview=h('section',{className:'chooser-preview','aria-label':'Lesson preview'});
-  // Keep the standalone Basket Build and the annual Tank kickoff within one tap.
   const tankStarts = playbook === 'a' ? h('nav', {className:'tank-starts', 'aria-label':'Grade 6 CIRC Tank'},
     h('strong', {}, 'Grade 6 CIRC Tank'),
+    link('Brainstorm your invention', classroomPlaybookPath(6, 10, teacher)),
     link('Start your first idea', classroomPlaybookPath(6, 7, teacher)),
     link('Start Basket Build', classroomPath(6, basketVisit, teacher))) : null;
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
@@ -100,6 +100,8 @@ function yearEntry() {
     const yearGuide = link(`Download ${book.name} · full teaching guide (PDF)`,
       `assets/guides/CIRC-Playbook-${playbook.toUpperCase()}.pdf`, {className:'resource-link'});
     root.append(card(title(`${book.name} from first visit to final reflection`), yearGuide,
+        p(`${selection.lessons.length} numbered class meetings for each grade. Choose the meeting each class has reached.`),
+        book.id === 'b' ? p('Use the meeting order to plan next year. Exact class dates depend on the 2027-28 school calendar and rotation.') : null,
         ...(book.id === 'b' ? [p(book.summary)] : []),
       ...(book.stationHold ? [details('October station rotation', p(book.stationHold),
         link('Station teaching guide (PDF)', 'assets/guides/CIRC-Station-Week-Teacher-Guide.pdf'))] : [])));
@@ -259,6 +261,7 @@ function studentView(lesson) {
     h('section',{id:'step-card',className:'card step-card','aria-label':'Current lesson step'}),
     h('div',{className:'step-actions screen-only'},button('← Back','previous'),button('Next step →','next',lesson.playbook?'lesson-action':'primary')),
     details('What is CIRC HQ?',p(CLASSROOM_INTRO),lesson.ref==='classroom:tank-kickoff'?p(TANK_INTRO):null),
+    lesson.bladeGuide ? details(lesson.bladeGuide.title, actionFigure(lesson.bladeGuide.picture), list(lesson.bladeGuide.directions)) : null,
     details(`All ${lesson.steps.length} steps at a glance`,outline(lesson)),
     h('section',{className:'print-only'},title('Follow these steps'),outline(lesson,true))),
     h('aside',{className:'side-stack','aria-label':'Lesson materials and finish check'},
@@ -322,6 +325,7 @@ function teacherView(lesson) {
       card(title('2. Introduce the challenge'),p(lesson.intro,'read-aloud'),gradeTarget?p(`Grade ${lesson.grade} focus: ${gradeTarget}`):null,
         lesson.adapt?.support?p('Support: '+lesson.adapt.support):null,lesson.adapt?.stretch?p('Stretch: '+lesson.adapt.stretch):null,
         details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
+      lesson.bladeGuide ? h('section',{className:'card wide', id:'blade-guide'},title(lesson.bladeGuide.title),actionFigure(lesson.bladeGuide.picture,'teacher-step-figure'),list(lesson.bladeGuide.directions)) : null,
       skillVisual?h('section',{className:'card wide'},title(skillVisual.title),teachingFigure(skillVisual)):null,
       h('section',{className:'card wide'},title(`3. Teach the ${lesson.minutes}-minute lesson`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},
         h('h3',{},h('span',{},`${index+1}. ${item.label}`),h('span',{className:'timing'},`${item.minutes} min`)),

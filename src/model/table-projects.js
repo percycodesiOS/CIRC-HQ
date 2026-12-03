@@ -200,8 +200,8 @@ const projects = {
     [2, 'Ask a partner about a small task that is tricky. Let them show you where it goes wrong.', 'Can you tell the problem back in words your partner agrees with?'],
     [3, 'Arrange simple pieces to show one possible fix. Invite your partner to change it so it fits their need.', 'Which feature came directly from listening to the user?']],
   'year:tank-options': [
-    [2, 'Use quick models, gestures or sketches to try three different ways to help the same person.', 'Can a partner tell the three ideas apart?'],
-    [3, 'Try the most promising idea with the user’s task. Keep one detail from another version if it helps.', 'Can you show why this version is worth building?']],
+    [2, 'Look at a product in the room or a picture from your teacher. Name it, who uses it and what you would change. Sketch three ways to help that person.', 'Which detail would work differently from the product you looked at?'],
+    [3, 'Circle one idea. Point to the materials you need. Say what you will build first and how you will test it. For a pencil tray, tape on one cardboard edge, tilt the tray and see if the pencil stays.', 'Could a partner tell who it helps, what to build and what result would count as a success?']],
   'year:tank-plan': [
     [2, 'Lay out the parts for your first build. Point out where they join and which part must move or hold.', 'Can your partner describe the first assembly move?'],
     [3, 'Mock up the hardest connection before committing the materials. Reorder your parts if the connection needs room.', 'Can a teammate demonstrate the build order?']],

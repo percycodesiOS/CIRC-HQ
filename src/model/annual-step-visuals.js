@@ -1425,8 +1425,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-best/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load.",
+      "alt": "With the fan unplugged, hands place a blue rotor beside the first tested rotor in an open folder. The cup, string and four weights are together in a parts tray.",
+      "caption": "Hold each rotor by its hub. Lay both sets flat and return the lifting parts to the tray.",
       "title": "Reset the station"
     },
     {
@@ -1475,8 +1475,8 @@ export const annualStepVisuals = {
     },
     {
       "src": "assets/steps/annual/year-kidwind-share/06.webp",
-      "alt": "Beside the fan, an off-position switch is labeled zero. Two labeled rotor sets are laid flat side by side. The example sheet and cup-weight return tray occupy separate spaces. A hanging cup and removable load pieces sit together in a shallow station tray.",
-      "caption": "Wait for the teacher to stop the fan. Keep the team’s labeled rotors flat with their record. Return the cup and load.",
+      "alt": "Beside the unplugged fan, a student returns a washer to the tray with the cup and string. Two rotors and their sketch lie flat in the open folder.",
+      "caption": "Return the cup and weights. Store the rotors with the sketch your team used to explain the test.",
       "title": "Reset the station"
     },
     {
