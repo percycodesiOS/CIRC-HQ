@@ -5,6 +5,12 @@ import { handoutForRef } from "../model/lesson-finder.js";
 import { buildCurrentWeekEntry, buildLessonFigure, buildLessonSteps, buildStationGuideLinks, createBuilder } from "./playbook-view.js";
 import { finishedVisualFor } from "../model/step-visuals.js";
 
+function homeroomLabel(name, grade) {
+  if (grade !== 5 && grade !== 6) return `${name} (Grade not set)`;
+  if (new RegExp(`\\bGrade\\s+${grade}\\b`, "i").test(name)) return name;
+  return `${name} (Grade ${grade})`;
+}
+
 function clock(minutes) {
   if (!Number.isInteger(minutes)) return "";
   const hour = Math.floor(minutes / 60);
@@ -204,7 +210,10 @@ function buildTeachingRecord(h, journal, actions) {
     control.addEventListener("input", () => actions.onJournalDraft?.(name, control.value));
     return [h("label", { text: label, attributes: { for: `th-journal-${name}` } }), control];
   };
-  const classes = h("select", { attributes: { id: "th-journal-class" } }, journal.classes.map(item => h("option", { text: `${item.label}${item.fromSchedule === false ? " (saved record)" : ""}`, attributes: { value: item.key } })));
+  const classes = h("select", { attributes: { id: "th-journal-class" } }, journal.classes.map(item => h("option", {
+    text: `${homeroomLabel(item.label, item.grade)}${item.fromSchedule === false ? " (saved record)" : ""}`,
+    attributes: { value: item.key }
+  })));
   classes.value = journal.selectedClassKey;
   classes.addEventListener("change", () => actions.onJournalClassChange?.(classes.value));
   const importFile = h("input", { attributes: { id: "th-journal-import", type: "file", accept: ".json,application/json" } });
@@ -300,7 +309,7 @@ function buildClassCard(h, classCard, actions, documentRef) {
   ]) : null;
   return h("section", { className: "th-card th-class", attributes: { "aria-labelledby": "th-class-title" } }, [
     h("p", { className: "eyebrow", text: `${classCard.when} | This class` }),
-    h("h2", { text: classCard.label, attributes: { id: "th-class-title" } }),
+    h("h2", { text: homeroomLabel(classCard.label, place.grade), attributes: { id: "th-class-title" } }),
     classCard.lastVisit ? h("aside", { className: "th-class-handoff" }, [
       h("p", { className: "eyebrow", text: `Last class note / ${classCard.lastVisit.date} / ${{ taught: "Taught", continued: "Still working", planned: "Planned only" }[classCard.lastVisit.status]}` }),
       h("p", { className: "th-note-text", text: classCard.lastVisit.nextVisit ? `Begin with: ${classCard.lastVisit.nextVisit}` : classCard.lastVisit.note }),

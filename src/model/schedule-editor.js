@@ -82,6 +82,7 @@ function editableEvent(event, id) {
     delete result.classId;
     delete result.lessonGuideId;
   }
+  if (result.type !== "teach" || result.homeroomLevel === undefined) delete result.homeroomLevel;
   return result;
 }
 
@@ -187,6 +188,27 @@ export function createScheduleDraftFromPlan(plan) {
   const validation = validateTeacherPlan(plan);
   if (!validation.ok) throw new TypeError("This saved schedule cannot be edited safely.");
   return normalizedDraft(validation.value);
+}
+
+// Stage only missing class-wide grade labels in the selected teacher's draft.
+// A changed time or day is fine; a reassigned event ID is not a match.
+export function mergeHomeroomLevels(draft, sourcePlan, teacherId) {
+  const source = teacherById(createScheduleDraftFromPlan(sourcePlan), teacherId);
+  const next = normalizedDraft(draft);
+  const target = teacherById(next, teacherId);
+  const sourceById = new Map(Object.values(source.days).flat()
+    .filter(event => event.type === "teach" && event.homeroomLevel !== undefined)
+    .map(event => [event.id, event]));
+  let added = 0;
+  for (const event of Object.values(target.days).flat()) {
+    const sourceEvent = sourceById.get(event.id);
+    if (event.type === "teach" && event.homeroomLevel === undefined && sourceEvent &&
+        sourceEvent.classId === event.classId && (event.classId || sourceEvent.label === event.label)) {
+      event.homeroomLevel = sourceEvent.homeroomLevel;
+      added++;
+    }
+  }
+  return { draft: next, added };
 }
 
 export function addScheduleEvent(

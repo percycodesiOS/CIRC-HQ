@@ -45,6 +45,7 @@ import {
   createScheduleDraftFromPlan,
   duplicateScheduleEvent,
   editScheduleEvent,
+  mergeHomeroomLevels,
   removeScheduleEvent
 } from "./model/schedule-editor.js";
 import { generateEventId } from "./model/schema-admission.js";
@@ -2150,6 +2151,7 @@ export function renderApp(root, services = {}) {
   let scheduleCopyTargetDay = 2;
   let scheduleErrors = [];
   let scheduleStatus = "";
+  let scheduleFileRequest = 0;
   let scheduleReturnRoute = null;
   let timelineExpanded = false;
   let pendingArtifactHandoff = null;
@@ -2302,7 +2304,7 @@ export function renderApp(root, services = {}) {
       const event = teachEvent;
       const classKey = String(event.classId || event.label || event.title || "").trim().slice(0, 80);
       const progress = loadClassProgress(privateStorage, runnerOwnerKey());
-      const place = memoryClassPlaces.get(classKey) ?? classPlace(progress.book, classKey, event.label || event.title);
+      const place = effectiveClassPlace(progress.book, classKey, event.label || event.title, event.homeroomLevel);
       classCard = {
         label: event.title,
         when: event === currentTeach ? "Now" : event === recent ? "Just finished" : event === nextTeach ? "Next class" : "Earlier today",
@@ -2348,7 +2350,7 @@ export function renderApp(root, services = {}) {
     const loaded = loadClassJournal(privateStorage, runnerOwnerKey());
     const classes = [...new Map(Object.values(teacher?.days ?? {}).flat().filter(item => item.type === "teach").map(item => {
       const key = String(item.classId || item.label || item.title || "").trim().slice(0, 80);
-      return [key, { key, label: String(item.label || item.title || key).slice(0, 160), fromSchedule: true }];
+      return [key, { key, label: String(item.label || item.title || key).slice(0, 160), homeroomLevel: item.homeroomLevel, fromSchedule: true }];
     })).values()].filter(item => item.key);
     // A new school-year schedule must not make last year's imported visits
     // disappear. Historical classes are selectable only in this private record.
@@ -2359,11 +2361,13 @@ export function renderApp(root, services = {}) {
     const selected = classes.find(item => item.key === journalSelectedClass) ?? classes.find(item => item.key === classCard?.classKey) ?? classes[0];
     const draftKey = `${runnerOwnerKey()}|${selected.key}`;
     const progress = loadClassProgress(privateStorage, runnerOwnerKey());
-    const place = classPlace(progress.book, selected.key, selected.label);
+    const placeFor = item => effectiveClassPlace(progress.book, item.key, item.label, item.homeroomLevel);
+    const place = placeFor(selected);
     const suggested = resolveClassLesson(place, localDateKey(currentTime));
     const draft = journalDrafts.get(draftKey) ?? { date: localDateKey(currentTime), lessonTitle: suggested?.lesson?.title || "", status: "continued", note: "", nextVisit: "" };
     return {
-      classes, selectedClassKey: selected.key, selectedClassLabel: selected.label, draftKey, draft,
+      classes: classes.map(item => ({ ...item, grade: placeFor(item).grade })),
+      selectedClassKey: selected.key, selectedClassLabel: selected.label, draftKey, draft,
       entries: loaded.book.entries.filter(item => item.classKey === selected.key).sort((a, b) => b.date.localeCompare(a.date) || b.recordedAt.localeCompare(a.recordedAt)),
       canSave: !previewOnly && !["invalid", "unavailable"].includes(loaded.status),
       message: journalMessage || (["invalid", "unavailable"].includes(loaded.status) ? "Saved teaching notes could not be read. They were left untouched." : "")
@@ -2436,6 +2440,11 @@ export function renderApp(root, services = {}) {
       memoryClassPlaces.set(classCard.classKey, { ...next, saved: false });
       classPlaceMessage = `${error.message} Using this choice until the page reloads.`;
     }
+  }
+
+  function effectiveClassPlace(book, classKey, label, homeroomLevel) {
+    const temporary = memoryClassPlaces.get(classKey);
+    return temporary ? { ...temporary, grade: temporary.grade ?? homeroomLevel ?? null } : classPlace(book, classKey, label, homeroomLevel);
   }
 
   function teacherHomeActions(home) {
@@ -3420,6 +3429,7 @@ export function renderApp(root, services = {}) {
   }
 
   function resetScheduleEditor() {
+    scheduleFileRequest++;
     scheduleDraft = null;
     scheduleTeacherId = null;
     scheduleSelectedCycleDay = 1;
@@ -3514,6 +3524,7 @@ export function renderApp(root, services = {}) {
       changes: { [field]: value }
     });
     noteScheduleEdit();
+    if (field === "type") render();
   }
 
   function duplicateScheduleItem(day, eventId) {
@@ -3589,18 +3600,28 @@ export function renderApp(root, services = {}) {
     }
   }
 
-  async function stageScheduleBackup(file) {
+  async function stageScheduleBackup(file, gradesOnly = false) {
+    const request = ++scheduleFileRequest;
+    const owner = scheduleTeacherId;
     try {
       const text = await (services.readFileText ? services.readFileText(file) : file.text());
+      if (request !== scheduleFileRequest || appDestroyed || route !== "schedule" || scheduleTeacherId !== owner) return;
       const parsed = JSON.parse(text);
       const candidate = parsed?.format === "playbook.teacherPlan.v2" ? parsed : parsed?.plan;
-      scheduleDraft = createScheduleDraftFromPlan(candidate);
-      scheduleTeacherId = scheduleDraft.teachers[0].id;
-      scheduleSelectedCycleDay = 1;
-      scheduleCopyTargetDay = 2;
+      if (gradesOnly) {
+        const merged = mergeHomeroomLevels(scheduleDraft, candidate, owner);
+        scheduleDraft = merged.draft;
+        scheduleStatus = merged.added ? `Added grade labels to ${merged.added} class blocks in this draft. Review them, then choose Save schedule.` : "No missing grade labels matched this teacher’s class blocks.";
+      } else {
+        scheduleDraft = createScheduleDraftFromPlan(candidate);
+        scheduleTeacherId = scheduleDraft.teachers[0].id;
+        scheduleSelectedCycleDay = 1;
+        scheduleCopyTargetDay = 2;
+        scheduleStatus = "Backup opened for review. Nothing changes until Save schedule is selected.";
+      }
       scheduleErrors = [];
-      scheduleStatus = "Backup opened for review. Nothing changes until Save schedule is selected.";
     } catch {
+      if (request !== scheduleFileRequest || appDestroyed || route !== "schedule" || scheduleTeacherId !== owner) return;
       scheduleErrors = ["That CIRC backup could not be opened. The current schedule was not changed."];
       scheduleStatus = "";
     }
@@ -3643,7 +3664,8 @@ export function renderApp(root, services = {}) {
             resetScheduleEditor();
             navigate(hasPlan ? "today" : "welcome");
           },
-          onRestoreBackup: stageScheduleBackup
+          onRestoreBackup: stageScheduleBackup,
+          onMergeGrades: state.plan ? file => stageScheduleBackup(file, true) : null
         }
       }
     };

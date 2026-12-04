@@ -224,6 +224,40 @@ test("the private Today card opens the selected flex lesson on the projector and
   } finally { controller.destroy(); }
 });
 
+test("the private homeroom picker and current-class heading show each saved grade", async () => {
+  const storage = memoryStorage();
+  const owner = "teacher:teacher-alpha";
+  saveClassPlace(storage, owner, "class-one", { playbook: "a", meeting: 10, grade: 5 });
+  saveClassPlace(storage, owner, "class-two", { playbook: "a", meeting: 10, grade: 6 });
+  const { root, controller } = await renderToday(storage);
+  try {
+    const picker = findAll(root, node => node.getAttribute("id") === "th-journal-class")[0];
+    assert.deepEqual(picker.children.map(node => node.textContent), ["PRIVATE_CLASS_ONE (Grade 5)", "PRIVATE_CLASS_TWO (Grade 6)"]);
+    assert.equal(findAll(root, node => node.getAttribute("id") === "th-class-title")[0].textContent, "PRIVATE_CLASS_ONE (Grade 5)");
+    picker.change("class-two");
+    assert.equal(findAll(root, node => node.getAttribute("id") === "th-journal-class")[0].value, "class-two");
+  } finally { controller.destroy(); }
+});
+
+test("Today and the journal use the homeroom grade when a saved meeting has no grade, with explicit overrides winning", async () => {
+  const storage = memoryStorage();
+  const owner = "teacher:teacher-alpha";
+  const state = planState();
+  for (const event of Object.values(state.plan.teachers[0].days).flat().filter(item => item.type === "teach")) {
+    event.homeroomLevel = event.classId === "class-one" ? 6 : 5;
+  }
+  saveClassPlace(storage, owner, "class-one", { playbook: "a", meeting: 10, grade: null });
+  saveClassPlace(storage, owner, "class-two", { playbook: "a", meeting: 10, grade: 6 });
+  const store = { load: () => ({ state, error: null }), save: value => value };
+  const { root, controller } = await renderToday(storage, undefined, { store });
+  try {
+    const picker = findAll(root, node => node.getAttribute("id") === "th-journal-class")[0];
+    assert.deepEqual(picker.children.map(node => node.textContent), ["PRIVATE_CLASS_ONE (Grade 6)", "PRIVATE_CLASS_TWO (Grade 6)"]);
+    assert.equal(findAll(root, node => node.tagName === "a" && textOf(node) === "Open class screen")[0].getAttribute("href"), "classroom.html?playbook=a&meeting=10&grade=6");
+    assert.equal(loadClassProgress(storage, owner).book.classes["class-one"].grade, null, "projecting the grade does not rewrite progress");
+  } finally { controller.destroy(); }
+});
+
 test("between blocks Today shows a transition and the next class instead of inventing a current event", async () => {
   const { root, controller } = await renderToday(memoryStorage(), "2026-09-29T09:50:00-04:00");
   const text = textOf(root);
@@ -435,7 +469,7 @@ test("previous-year class records remain selectable without adding classes to th
   const app = await renderToday(storage);
   try {
     const picker = findAll(app.root, node => node.getAttribute("id") === "th-journal-class")[0];
-    assert.match(textOf(picker), /Previous class \(saved record\)/);
+    assert.match(textOf(picker), /Previous class \(Grade not set\) \(saved record\)/);
     picker.change("previous-year-class");
     assert.match(textOf(app.root), /Use wider testing supports next year/);
     const current = findAll(app.root, node => /\bth-class\b/.test(node.className))[0];

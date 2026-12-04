@@ -146,6 +146,14 @@ function eventRow(documentRef, event, day, index, callbacks) {
       value: event?.label,
       onInput: update("label")
     }),
+    event?.type === "teach" ? selectField(documentRef, {
+      id: fieldId("homeroom-level"),
+      label: "Homeroom grade",
+      name: `homeroom-level-${eventId}`,
+      value: event.homeroomLevel ?? "",
+      choices: [{ value: "", label: "Not set" }, { value: "5", label: "Grade 5" }, { value: "6", label: "Grade 6" }],
+      onChange: value => update("homeroomLevel")(value ? Number(value) : undefined)
+    }) : null,
     field(documentRef, {
       id: fieldId("start"),
       label: "Starts",
@@ -182,7 +190,7 @@ function errorsView(documentRef, errors) {
   ]);
 }
 
-function advancedBackup(documentRef, onRestoreBackup) {
+function advancedBackup(documentRef, onRestoreBackup, onMergeGrades) {
   const input = element(documentRef, "input", {
     className: "schedule-editor-backup-input",
     attributes: { id: "schedule-backup-file", type: "file" }
@@ -191,9 +199,22 @@ function advancedBackup(documentRef, onRestoreBackup) {
     const file = event.currentTarget.files?.[0] ?? null;
     if (file) onRestoreBackup(file);
   });
+  const gradesInput = element(documentRef, "input", {
+    className: "schedule-editor-backup-input",
+    attributes: { id: "schedule-grades-file", type: "file", accept: ".json,application/json" }
+  });
+  gradesInput.addEventListener("change", event => {
+    const file = event.currentTarget.files?.[0];
+    if (file) onMergeGrades(file);
+  });
   return element(documentRef, "details", { className: "schedule-editor-advanced" }, [
     element(documentRef, "summary", { text: "Advanced backup" }),
     element(documentRef, "div", { className: "schedule-editor-advanced-content" }, [
+      ...(onMergeGrades ? [
+        element(documentRef, "h2", { text: "Add missing homeroom grades" }),
+        element(documentRef, "p", { text: "Choose the private schedule with grade labels. Only matching classes will gain a missing grade. Review the draft before saving." }),
+        element(documentRef, "label", { text: "Choose the grade-labeled schedule", attributes: { for: "schedule-grades-file" } }), gradesInput
+      ] : []),
       element(documentRef, "h2", { text: "Restore a CIRC backup" }),
       element(documentRef, "p", { text: "Use this only when restoring a saved CIRC schedule." }),
       element(documentRef, "label", {
@@ -324,6 +345,6 @@ export function buildScheduleEditor(input, options = {}) {
       button(documentRef, "Save schedule", "primary-action", () => callbacks.onSave()),
       button(documentRef, "Cancel", "secondary-action", () => callbacks.onCancel())
     ]),
-    advancedBackup(documentRef, callbacks.onRestoreBackup)
+    advancedBackup(documentRef, callbacks.onRestoreBackup, callbacks.onMergeGrades)
   ]);
 }

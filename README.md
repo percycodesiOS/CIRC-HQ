@@ -35,6 +35,8 @@ Without a saved schedule, the teacher side asks once: **Set up my schedule** or 
 
 ### Lesson preparation and teaching record
 
+In a saved teacher schedule, **Schedule → Advanced backup → Add missing homeroom grades** reads the grade-labeled private schedule. It stages only missing grades on matching teaching blocks for the selected teacher. Review the draft and choose **Save schedule**. On a new browser, use the ordinary schedule import instead. Today and the teaching-record picker use the homeroom grade when a class has no saved grade choice. A grade already selected for that class takes priority.
+
 Today puts the selected class's lesson first, with quick preparation, a materials list, timed student steps, the finish check and a preview of the following planned lesson. The schedule, current/next obligation and timer remain separate. During the October 12-16 station week, the following lesson is the class's held annual position; station work does not advance it.
 
 The **Teaching record** is a private, local journal for every teaching class in the saved schedule. Choose the actual class and visit date, distinguish **Taught / completed**, **Started / still working** and **Planned only**, then record what happened and what to prepare next time. Saving a note does not move the class's playbook position, mark a timer complete or infer earlier teaching. Classes found only in saved or imported records remain selectable with a **saved record** label, so a new year's schedule does not hide the previous year's notes or add old classes to the current schedule. Existing conversations and paper records are not imported automatically. Past curriculum completion statements are not class-by-class journal entries.

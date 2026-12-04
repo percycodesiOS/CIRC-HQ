@@ -9,6 +9,7 @@ import {
   createScheduleDraftFromPlan,
   duplicateScheduleEvent,
   editScheduleEvent,
+  mergeHomeroomLevels,
   removeScheduleEvent
 } from "../src/model/schedule-editor.js";
 
@@ -83,6 +84,45 @@ function twoTeacherPlan() {
     resources: []
   };
 }
+
+test("grade-only import fills matching class blocks and leaves draft edits and other teachers intact", () => {
+  const source = twoTeacherPlan();
+  const event = source.teachers[0].days[1][0];
+  event.classId = "class-alpha";
+  event.homeroomLevel = 5;
+  source.teachers[0].days[2].push({ ...event, id: EVENT_THREE, label: "Different homeroom" });
+  source.teachers[1].days[3].push({ ...event, id: EVENT_FOUR });
+  const draft = createScheduleDraftFromPlan(source);
+  draft.teachers[0].name = "Updated name";
+  const first = draft.teachers[0].days[1][0];
+  first.label = "Updated label";
+  first.start = "08:20";
+  delete first.homeroomLevel;
+  const reassigned = draft.teachers[0].days[2][0];
+  reassigned.classId = "replacement-class";
+  delete reassigned.homeroomLevel;
+  delete draft.teachers[1].days[3][0].homeroomLevel;
+  const expected = structuredClone(draft);
+  expected.teachers[0].days[1][0].homeroomLevel = 5;
+  const merged = mergeHomeroomLevels(draft, source, source.teachers[0].id);
+  assert.equal(merged.added, 1);
+  assert.deepEqual(merged.draft, expected);
+  assert.equal(first.homeroomLevel, undefined);
+  assert.equal(compileScheduleDraft(merged.draft).ok, true);
+  first.homeroomLevel = 6;
+  assert.equal(mergeHomeroomLevels(draft, source, source.teachers[0].id).added, 0);
+  delete first.homeroomLevel;
+  delete first.classId;
+  delete event.classId;
+  assert.equal(mergeHomeroomLevels(draft, source, source.teachers[0].id).added, 0, "label identity changed");
+  first.label = event.label;
+  assert.equal(mergeHomeroomLevels(draft, source, source.teachers[0].id).added, 1);
+  event.homeroomLevel = 7;
+  assert.throws(() => createScheduleDraftFromPlan(source));
+  event.homeroomLevel = 5;
+  source.teachers[1].days[2][0].homeroomLevel = 6;
+  assert.throws(() => createScheduleDraftFromPlan(source), /safely/);
+});
 
 test("a blank schedule draft compiles to one valid teacher with five empty cycle days", () => {
   const draft = createBlankScheduleDraft({

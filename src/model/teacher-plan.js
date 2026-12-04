@@ -245,7 +245,7 @@ const OVERRIDE_KEYS = new Set(["id", "kind", "day"]);
 const TEACHER_KEYS = new Set(["id", "name", "days"]);
 const EVENT_KEYS = new Set([
   "id", "type", "label", "start", "end", "classId", "lessonGuideId",
-  "rotationId", "unitId", "confirmation", "dutyDetails"
+  "rotationId", "unitId", "confirmation", "dutyDetails", "homeroomLevel"
 ]);
 const SPECIAL_EVENT_KEYS = new Set([
   "id", "type", "label", "date", "start", "end", "classId", "lessonGuideId",
@@ -402,6 +402,9 @@ function canonicalScheduledEvent(event, path, errors, eventIds) {
   if (event.type !== "teach" && (event.classId !== undefined || event.lessonGuideId !== undefined)) {
     errors.push(`${path} class and lesson IDs are supported only for teach events`);
   }
+  if (event.homeroomLevel !== undefined && (event.type !== "teach" || ![5, 6].includes(event.homeroomLevel))) {
+    errors.push(`${path}.homeroomLevel must be 5 or 6 on a recurring class`);
+  }
   if (event.type !== "duty" && event.dutyDetails !== undefined) {
     errors.push(`${path}.dutyDetails is supported only for duty events`);
   }
@@ -418,6 +421,7 @@ function canonicalScheduledEvent(event, path, errors, eventIds) {
     start: event.start,
     end: event.end,
     ...(event.type === "teach" && classId ? { classId } : {}),
+    ...(event.homeroomLevel !== undefined ? { homeroomLevel: event.homeroomLevel } : {}),
     ...(event.type === "teach" && lessonGuideId ? { lessonGuideId } : {}),
     ...(rotationId ? { rotationId } : {}),
     ...(unitId ? { unitId } : {}),

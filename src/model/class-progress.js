@@ -48,10 +48,10 @@ export function loadClassProgress(storage, owner) {
   } catch { return { status: "unavailable", book: empty() }; }
 }
 
-export function classPlace(book, classKey, label = classKey) {
+export function classPlace(book, classKey, label = classKey, homeroomLevel = null) {
   const saved = book?.classes && Object.hasOwn(book.classes, classKey) ? book.classes[classKey] : null;
-  if (saved) return { ...saved, saved: true };
-  return { playbook: "a", meeting: getPlaybook("a").nextMeeting, grade: guessGrade(label), option: null, saved: false };
+  if (saved) return { ...saved, grade: saved.grade ?? homeroomLevel, saved: true };
+  return { playbook: "a", meeting: getPlaybook("a").nextMeeting, grade: homeroomLevel ?? guessGrade(label), option: null, saved: false };
 }
 
 export function saveClassPlace(storage, owner, classKey, place, { now = new Date() } = {}) {
