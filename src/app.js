@@ -2495,6 +2495,9 @@ export function renderApp(root, services = {}) {
             journalMessage = "Restore cancelled. Your teaching record is unchanged."; return;
           }
           restoreTeachingRecord(privateStorage, runnerOwnerKey(), preview);
+          for (const detail of preview.placeDetails) {
+            if (detail.action === "Restore") memoryClassPlaces.delete(detail.classKey);
+          }
           journalMessage = `Restore verified. New visit notes: ${preview.addedNotes}. Restored class places: ${preview.restoredPlaces}. Kept class places: ${preview.keptPlaces}.`;
         }).catch(error => { journalMessage = error.message; }).finally(() => { if (!appDestroyed) render(); });
       },
