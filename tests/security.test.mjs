@@ -522,6 +522,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "student.css",
     "src/model/lesson-finder.js",
     "src/resources.js",
+    "assets/fonts/barlow-condensed-bold-latin.woff2",
     "assets/fonts/fredoka-latin.woff2",
     "assets/fonts/nunito-sans-latin.woff2",
     ...STEP_IMAGE_MODULES,
@@ -615,7 +616,8 @@ test("reviewed visual assets are exact and opaque files fail closed", async (con
   assert.equal(typeof verifier.inspectAssetLocks, "function");
   const realOrFakeImageCount = 3;
   const wrightAirplaneImageCount = 4;
-  const lockedAssets = 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
+  const stationDisplayFontCount = 1;
+  const lockedAssets = stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

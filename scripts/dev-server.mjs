@@ -183,6 +183,7 @@ const PUBLIC_STATIC_FILES = new Set([
   "student.css",
   "src/model/lesson-finder.js",
   "src/resources.js",
+  "assets/fonts/barlow-condensed-bold-latin.woff2",
   "assets/fonts/fredoka-latin.woff2",
   "assets/fonts/nunito-sans-latin.woff2",
   ...STEP_IMAGE_MODULES,
