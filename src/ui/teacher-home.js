@@ -7,7 +7,7 @@ import { finishedVisualFor } from "../model/step-visuals.js";
 
 function homeroomLabel(name, grade) {
   if (grade !== 5 && grade !== 6) return `${name} (Grade not set)`;
-  if (new RegExp(`\\bGrade\\s+${grade}\\b`, "i").test(name)) return name;
+  if (Number(name.match(/\bgrade\s+([56])\b/i)?.[1]) === grade) return name;
   return `${name} (Grade ${grade})`;
 }
 
