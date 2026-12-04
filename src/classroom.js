@@ -117,37 +117,42 @@ function yearEntry() {
   }
   function populateLessons(){
     const chosen=Number(grade.value);
-    document.querySelector('#guide-link').href=buildStudentLink({playbook,grade:chosen||null},teacher?'classroom.html':'classroom-guide.html');
     for (const recent of lastClass?.querySelectorAll('[data-last-grade]') ?? []) {
       recent.hidden = Boolean(chosen) && Number(recent.dataset.lastGrade) !== chosen;
     }
     if (tankStarts) tankStarts.hidden = chosen !== 6;
     const choices=chosen?classroomSelection(new URLSearchParams({playbook,grade:chosen})).lessons:[];
-    visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices));
+    const linkedMeeting = selection.explicitMeeting ? selection.meeting : null;
+    visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices,linkedMeeting));
     visit.disabled=!chosen;
-    open.disabled=true;
-    tableOpen.disabled=true;
     showPreview();
   }
+  function pickedCurriculum() {
+    const meeting = Number(visit.value) || (selection.explicitMeeting ? selection.meeting : null);
+    return {playbook, grade:Number(grade.value)||null, meeting, option:meeting === selection.meeting ? selection.option : null};
+  }
   function showPreview(){
+    const curriculum = pickedCurriculum();
+    document.querySelector('#guide-link').href = buildStudentLink(curriculum, teacher ? 'classroom.html' : 'classroom-guide.html');
+    open.disabled=!visit.value;
+    tableOpen.disabled=!visit.value;
     preview.hidden = !grade.value;
     if (preview.hidden) { preview.replaceChildren(); return; }
     const exampleNumber=playbook==='a'?4:1;
     const chosen=Boolean(visit.value);
-    const lesson=classroomSelection(new URLSearchParams({playbook,grade:grade.value||5,meeting:visit.value||exampleNumber})).lesson;
+    const lesson=classroomSelection(buildStudentLink({...curriculum,meeting:curriculum.meeting ?? exampleNumber},'')).lesson;
     preview.replaceChildren(h('div',{},h('h2',{},chosen?'Your lesson preview':'Inside a lesson'),
       h('p',{},h('strong',{},lesson.title)),p(lesson.goal)),
       actionFigure(finishedVisualFor(lesson),'chooser-preview-figure'));
   }
   populateLessons();
   grade.addEventListener('change',populateLessons);
-  visit.addEventListener('change',()=>{open.disabled=!visit.value;tableOpen.disabled=!visit.value;showPreview();});
+  visit.addEventListener('change',showPreview);
   fields.addEventListener('submit',event=>{
     event.preventDefault();
     if (!grade.value || !visit.value) return;
-    if (event.submitter === tableOpen) {
-      location.href = classroomPlaybookPath(Number(grade.value), Number(visit.value), false, null, playbook) + '&table=1';
-    } else navigate(Number(grade.value), Number(visit.value));
+    const href=buildStudentLink(pickedCurriculum(),page);
+    location.href = event.submitter === tableOpen ? href + '&table=1' : href;
   });
 }
 function chooser() {

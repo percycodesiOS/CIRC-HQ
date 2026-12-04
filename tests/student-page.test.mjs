@@ -116,11 +116,13 @@ function withTrappedStorage(callback) {
 
 function renderStudent(search, date = "2026-09-29T12:00:00Z") {
   const root = new Node("main");
+  const learnTogether = new Node("a");
+  const studentDocument = { ...documentRef, getElementById: id => id === "learn-together" ? learnTogether : null };
   const location = { search };
   const pushed = [];
   const history = { pushState: (_state, _title, url) => { pushed.push(url); location.search = url.startsWith("?") ? url : ""; } };
-  const page = withTrappedStorage(() => renderStudentPage(root, { location, history, documentRef, scrollTo: () => {}, print: null, now: () => new Date(date) }));
-  return { root, location, pushed, page };
+  const page = withTrappedStorage(() => renderStudentPage(root, { location, history, documentRef: studentDocument, scrollTo: () => {}, print: null, now: () => new Date(date) }));
+  return { root, location, pushed, page, learnTogether };
 }
 
 test("the student page imports no storage, schedule, cloud or teacher record module", async () => {
@@ -132,7 +134,7 @@ test("the student page imports no storage, schedule, cloud or teacher record mod
     assert.doesNotMatch(source, /\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|document\.cookie|\bfetch\(|firebase/i, file);
   }
   const html = await readFile(path.join(ROOT, "student.html"), "utf8");
-  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/student.js?v=20261201-illustrated-2"]);
+  assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/student.js?v=20261204-class-links"]);
   assert.doesNotMatch(html, /app\.js|firebase/);
   assert.match(html, /<link rel="stylesheet" href="student\.css">/);
   assert.equal(html.match(/https?:\/\/[^\s"'<>]+/gi), null, "the student page makes no third-party request");
@@ -185,9 +187,21 @@ test("a split meeting asks for the grade and a flex meeting defaults to catch up
   const choice = findAll(split.root, node => node.tagName === "button" && /^Grade 6:/.test(textOf(node)))[0];
   withTrappedStorage(() => choice.click());
   assert.equal(split.pushed.at(-1), "?playbook=b&meeting=12&grade=6");
+  assert.equal(split.learnTogether.getAttribute("href"), "classroom.html?playbook=b&meeting=12&grade=6");
   assert.match(textOf(split.root), /Tank 4: Plan the first build/);
   const flex = renderStudent("?playbook=a&meeting=9");
   assert.match(textOf(flex.root), /Catch up and finish/);
+});
+
+test("Learn together carries the selected curriculum and keeps supplemental activities on their own page", () => {
+  for (const [query, target] of [
+    ["", "classroom.html?playbook=a"],
+    ["?playbook=b&meeting=12", "classroom.html?playbook=b&meeting=12"],
+    ["?playbook=a&meeting=9&grade=5&option=on-track&classId=private&note=private", "classroom.html?playbook=a&meeting=9&grade=5&option=on-track"],
+    ["?lesson=circ-station-rotation&grade=6", "#pb-lesson-title"]
+  ]) {
+    assert.equal(renderStudent(query).learnTogether.getAttribute("href"), target);
+  }
 });
 
 test("the student home leads with this year's next meeting and one tap per grade", () => {
@@ -277,13 +291,15 @@ test("the teacher's student link never carries the private class label", () => {
       label: "PRIVATE_CLASS_LABEL",
       when: "Now",
       classKey: "PRIVATE_CLASS_LABEL",
+      lastVisit: { date: "2026-09-28", status: "continued", note: "PRIVATE_CLASS_NOTE" },
       place: { playbook: "a", meeting: 4, grade: 5, option: null, saved: true },
       resolved: resolveMeeting("a", 4, { grade: 5 })
     },
     runner: null
   }, {}, { documentRef });
   const links = findAll(home, node => node.tagName === "a").map(node => node.getAttribute("href"));
-  assert.ok(links.includes("student.html?playbook=a&meeting=4&grade=5"));
+  assert.ok(links.includes("classroom.html?playbook=a&meeting=4&grade=5"));
+  assert.ok(links.includes("classroom.html?playbook=a&meeting=4&grade=5&table=1"));
   assert.ok(links.includes("assets/handouts/CIRC-Cardboard-Joins-and-Careful-Cutting-Student.pdf"), "the class card links the lesson's own handout");
   assert.ok(links.includes("resources.html"));
   assert.ok(links.every(href => !/PRIVATE/.test(href)));

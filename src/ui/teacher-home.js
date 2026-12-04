@@ -281,7 +281,10 @@ function buildClassCard(h, classCard, actions, documentRef) {
   gradeSelect.addEventListener("change", () => change({ grade: gradeSelect.value ? Number(gradeSelect.value) : null }));
   const lesson = resolved?.lesson;
   const handout = lesson ? handoutForRef(lesson.ref) : null;
-  const studentHref = buildStudentLink(isStationWeek ? { lesson: resolved.supplementalId, grade: place.grade } : { playbook: place.playbook, meeting: place.meeting, grade: place.grade, option: place.option });
+  const curriculum = resolved?.supplementalId ? { lesson: resolved.supplementalId, grade: place.grade }
+    : { playbook: place.playbook, meeting: place.meeting, grade: place.grade, option: place.option };
+  const studentHref = buildStudentLink(curriculum);
+  const classScreen = lesson && place.grade && !curriculum.lesson ? buildStudentLink(curriculum, "classroom.html") : null;
   const lastMeeting = listMeetings(place.playbook).length;
   const nextNumber = isStationWeek ? place.meeting : place.meeting + 1;
   const nextOption = isStationWeek ? place.option : null;
@@ -314,10 +317,15 @@ function buildClassCard(h, classCard, actions, documentRef) {
           h("p", { text: lesson.goal }),
           h("div", { className: "th-actions" }, [
             h("button", { className: "primary-action", text: "Start lesson", attributes: { type: "button" }, onClick: actions.onStartClassLesson }),
-            h("a", { className: "secondary-action", text: "Student page", attributes: { href: studentHref, target: "_blank", rel: "noopener" } }),
+            classScreen
+              ? h("a", { className: "secondary-action", text: "Open class screen", attributes: { href: classScreen, target: "_blank", rel: "noopener" } })
+              : h("a", { className: "secondary-action", text: "Student page", attributes: { href: studentHref, target: "_blank", rel: "noopener" } }),
+            classScreen ? h("a", { className: "secondary-action", text: "Open table view", attributes: { href: classScreen + "&table=1", target: "_blank", rel: "noopener" } }) : null,
             handout ? h("a", { className: "secondary-action", text: "Lesson PDF", attributes: { href: handout.files.pdf, target: "_blank", rel: "noopener" } }) : null
           ]),
-          h("p", { className: "th-quiet", text: "Start lesson opens the teaching controls and timer. Open Student page to show or share this exact lesson. Tell students the goal above and read the first step together; you decide when the class moves on." }),
+          h("p", { className: "th-quiet", text: classScreen
+            ? "Start lesson opens your teaching controls and timer. Use the class screen on the projector. Share the table view link for teams to work at their own pace."
+            : "Start lesson opens your teaching controls and timer. Open Student page to show or share this lesson." }),
           h("div", { className: "th-lesson-prep" }, [
             h("div", {}, [h("h4", { text: "1. Quick prep / Before students arrive" }), h("ul", { className: "plain-list" }, lesson.prep.map(item => h("li", { text: item }))),
               h("h4", { text: "Materials and setup" }), h("ul", { className: "plain-list" }, (lesson.materials ?? []).map(item => h("li", { text: item }))), lesson.prepRequired ? h("p", { text: lesson.prepRequired }) : null])

@@ -192,6 +192,12 @@ export function renderStudentPage(root, {
 
   function render({ focus = false } = {}) {
     const link = current();
+    const learnTogether = documentRef.getElementById?.("learn-together");
+    if (learnTogether) {
+      // Supplemental lessons run on this page. Annual lessons have a projector view.
+      const href = link.lesson ? "#pb-lesson-title" : buildStudentLink({ ...link, playbook: link.playbook ?? PLAYBOOKS[0].id }, "classroom.html");
+      learnTogether.setAttribute("href", href);
+    }
     const hasSelectedLesson = Boolean(link.lesson || (link.playbook && link.meeting));
     let page;
     if (hasSelectedLesson) {

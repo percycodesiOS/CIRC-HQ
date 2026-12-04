@@ -202,6 +202,7 @@ test("Today opens on the simple teacher home with advanced tools collapsed", asy
   assert.equal(more.getAttribute("open"), null, "More tools starts collapsed");
   const studentLink = findAll(root, node => node.tagName === "a" && textOf(node) === "Student page")[0];
   assert.equal(studentLink.getAttribute("href"), "student.html?playbook=a&meeting=3");
+  assert.equal(findAll(root, node => node.textContent === "Open table view").length, 0, "a class without a selected grade keeps its student page");
   const meetingSelect = findAll(root, node => node.getAttribute("id") === "th-class-meeting")[0];
   meetingSelect.change("5");
   const saved = JSON.parse(storage.getItem(`${CLASS_PROGRESS_STORAGE_KEY}:${encodeURIComponent("teacher:teacher-alpha")}`));
@@ -209,6 +210,18 @@ test("Today opens on the simple teacher home with advanced tools collapsed", asy
   assert.match(textOf(root), /Make a package that protects/);
   assert.equal(storage.getItem(DATED_UPDATES_STORAGE_KEY), null, "viewing Today never writes dated updates");
   controller.destroy();
+});
+
+test("the private Today card opens the selected flex lesson on the projector and table", async () => {
+  const storage = memoryStorage();
+  saveClassPlace(storage, "teacher:teacher-alpha", "class-one", { playbook: "b", meeting: 33, grade: 5, option: "on-track" });
+  const { root, controller } = await renderToday(storage);
+  try {
+    const href = label => findAll(root, node => node.tagName === "a" && textOf(node) === label)[0].getAttribute("href");
+    const route = "classroom.html?playbook=b&meeting=33&grade=5&option=on-track";
+    assert.equal(href("Open class screen"), route);
+    assert.equal(href("Open table view"), route + "&table=1");
+  } finally { controller.destroy(); }
 });
 
 test("between blocks Today shows a transition and the next class instead of inventing a current event", async () => {
@@ -687,6 +700,7 @@ test("station week starts the special lesson without advancing saved annual prog
     assert.equal(findAll(app.root, node => node.getAttribute("id") === "th-class-meeting").length, 0);
     const link = findAll(app.root, node => node.tagName === "a" && textOf(node) === "Student page")[0];
     assert.equal(link.getAttribute("href"), "student.html?lesson=circ-station-rotation&grade=6");
+    assert.equal(findAll(app.root, node => node.textContent === "Open table view").length, 0);
     buttonByText(app.root, "Start lesson").click();
     assert.equal(app.savedRunner().modeId, "circ-station-rotation");
     buttonByText(app.root, "Start class").click();
@@ -698,8 +712,8 @@ test("station week starts the special lesson without advancing saved annual prog
     app.controller.navigate("today");
     assert.doesNotMatch(textOf(findAll(app.root, node => /\bth-class\b/.test(node.className))[0]), /build stations/);
     assert.ok(buttonByText(app.root, "Done. Next time: meeting 15"));
-    const annualLink = findAll(app.root, node => node.tagName === "a" && textOf(node) === "Student page")[0];
-    assert.equal(annualLink.getAttribute("href"), "student.html?playbook=a&meeting=14&grade=6");
+    const annualLink = findAll(app.root, node => node.tagName === "a" && textOf(node) === "Open class screen")[0];
+    assert.equal(annualLink.getAttribute("href"), "classroom.html?playbook=a&meeting=14&grade=6");
     assert.equal(storage.getItem(key), held);
   } finally { app.destroy(); }
 });
