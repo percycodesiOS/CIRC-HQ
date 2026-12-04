@@ -49,7 +49,7 @@ export function loadClassProgress(storage, owner) {
 }
 
 export function classPlace(book, classKey, label = classKey) {
-  const saved = book?.classes?.[classKey];
+  const saved = book?.classes && Object.hasOwn(book.classes, classKey) ? book.classes[classKey] : null;
   if (saved) return { ...saved, saved: true };
   return { playbook: "a", meeting: getPlaybook("a").nextMeeting, grade: guessGrade(label), option: null, saved: false };
 }
@@ -61,7 +61,7 @@ export function saveClassPlace(storage, owner, classKey, place, { now = new Date
   const next = structuredClone(loaded.book);
   const entry = { playbook: place.playbook, meeting: place.meeting, grade: place.grade ?? null, option: place.option ?? null, updatedAt: now.toISOString() };
   if (!placeOk(entry)) throw new TypeError("Choose a playbook meeting that exists.");
-  next.classes[classKey] = entry;
+  next.classes = { ...next.classes, [classKey]: entry };
   validate(next);
   const raw = JSON.stringify(next);
   try {
@@ -135,11 +135,104 @@ export function importClassJournal(storage, owner, text) {
   try { incoming = validateJournal(JSON.parse(text)); } catch { throw new TypeError("That file is not a valid CIRC teaching record. Nothing was changed."); }
   const loaded = loadClassJournal(storage, owner);
   if (["invalid", "unavailable"].includes(loaded.status)) throw new TypeError("The saved teaching record could not be read. It was left untouched.");
-  const book = structuredClone(loaded.book);
+  return writeJournal(storage, owner, mergeJournal(loaded.book, incoming));
+}
+
+function mergeJournal(current, incoming) {
+  const book = structuredClone(current);
+  const byId = new Map(book.entries.map(entry => [entry.id, entry]));
   for (const entry of incoming.entries) {
-    const existing = book.entries.find(item => item.id === entry.id);
+    const existing = byId.get(entry.id);
     if (existing && JSON.stringify(existing) !== JSON.stringify(entry)) throw new TypeError("A saved visit conflicts with this file. Nothing was changed.");
     if (!existing) book.entries.push(entry);
   }
-  return writeJournal(storage, owner, book);
+  return validateJournal(book);
+}
+
+const TRANSFER_FORMAT = "circ-teaching-record";
+const TRANSFER_LIMIT = JOURNAL_BYTES + 100000;
+
+export function exportTeachingRecord(storage, owner) {
+  const journal = loadClassJournal(storage, owner);
+  const progress = loadClassProgress(storage, owner);
+  if ([journal, progress].some(result => !["saved", "empty"].includes(result.status))) {
+    throw new TypeError("The saved notes or class places could not be read. No replacement was exported.");
+  }
+  const text = JSON.stringify({ format: TRANSFER_FORMAT, version: 2, owner, journal: journal.book, progress: progress.book });
+  if (text.length > TRANSFER_LIMIT) throw new TypeError("This record exceeds the private transfer size limit.");
+  return text;
+}
+
+export function previewTeachingRecord(storage, owner, text) {
+  if (typeof text !== "string" || text.length > TRANSFER_LIMIT) throw new TypeError("Choose a private CIRC teaching-record JSON file.");
+  let data;
+  try { data = JSON.parse(text); } catch { throw new TypeError("This file is not a readable teaching record."); }
+  const legacy = data?.version === 1 && data.scope === "local-only" && Array.isArray(data.entries);
+  if (!legacy) {
+    if (data?.format !== TRANSFER_FORMAT || data.version !== 2) throw new TypeError("Choose a CIRC teaching-record download.");
+    if (data.owner !== owner) throw new TypeError("This backup belongs to another teacher workspace. Open its original workspace or restore its schedule first.");
+  }
+  const incomingNotes = validateJournal(legacy ? data : data.journal);
+  const incomingPlaces = legacy ? null : validate(data.progress).classes;
+  if (!storage?.getItem) throw new TypeError("Browser storage is unavailable. The file was not imported.");
+  const changes = [];
+  const placeDetails = [];
+  const notesKey = journalKey(owner);
+  const originalNotes = storage.getItem(notesKey);
+  const currentNotes = originalNotes === null ? emptyJournal() : validateJournal(JSON.parse(originalNotes));
+  const mergedNotes = mergeJournal(currentNotes, incomingNotes);
+  const addedNotes = mergedNotes.entries.length - currentNotes.entries.length;
+  if (addedNotes) changes.push({ key: notesKey, before: originalNotes, after: JSON.stringify(mergedNotes) });
+
+  let restoredPlaces = 0, keptPlaces = 0;
+  if (incomingPlaces) {
+    const placesKey = key(owner);
+    const originalPlaces = storage.getItem(placesKey);
+    const currentPlaces = originalPlaces === null ? empty() : validate(JSON.parse(originalPlaces));
+    const classes = new Map(Object.entries(currentPlaces.classes));
+    for (const [classKey, incoming] of Object.entries(incomingPlaces)) {
+      const current = classes.get(classKey);
+      const incomingTime = Date.parse(incoming.updatedAt);
+      if (!Number.isFinite(incomingTime) || (current && !Number.isFinite(Date.parse(current.updatedAt)))) {
+        throw new TypeError("A class place has an unreadable save date. The record was left untouched.");
+      }
+      if (current && Date.parse(current.updatedAt) >= incomingTime) {
+        keptPlaces++;
+        if (current.meeting !== incoming.meeting || current.playbook !== incoming.playbook || current.grade !== incoming.grade || current.option !== incoming.option) {
+          placeDetails.push({ classKey, action: "Keep", place: current });
+        }
+      } else {
+        classes.set(classKey, incoming);
+        restoredPlaces++;
+        placeDetails.push({ classKey, action: "Restore", place: incoming });
+      }
+    }
+    if (restoredPlaces) {
+      const merged = validate({ ...currentPlaces, classes: Object.fromEntries(classes) });
+      changes.push({ key: placesKey, before: originalPlaces, after: JSON.stringify(merged) });
+    }
+  }
+  return { owner, legacy, addedNotes, restoredPlaces, keptPlaces, placeDetails, changes };
+}
+
+export function restoreTeachingRecord(storage, owner, preview) {
+  if (owner !== preview.owner) throw new TypeError("The selected workspace changed. Choose the file again.");
+  const written = [];
+  try {
+    for (const change of preview.changes) {
+      if (storage.getItem(change.key) !== change.before) throw new Error("The record changed during the preview.");
+      storage.setItem(change.key, change.after);
+      written.push(change);
+      if (storage.getItem(change.key) !== change.after) throw new Error("The saved record could not be verified.");
+    }
+  } catch {
+    // Undo only our own writes. A different tab may have saved newer work.
+    for (const change of written.reverse()) {
+      if (storage.getItem(change.key) === change.after) {
+        if (change.before === null) storage.removeItem(change.key);
+        else storage.setItem(change.key, change.before);
+      }
+    }
+    throw new TypeError("The restore could not finish. Keep the download and preview it again.");
+  }
 }

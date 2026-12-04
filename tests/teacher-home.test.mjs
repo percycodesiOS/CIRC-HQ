@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { renderApp } from "../src/app.js";
 import { CLASS_JOURNAL_STORAGE_KEY, CLASS_PROGRESS_STORAGE_KEY, appendClassJournal, classPlace, exportClassJournal, guessGrade, importClassJournal, loadClassJournal, loadClassProgress, saveClassPlace } from "../src/model/class-progress.js";
+import { exportTeachingRecord, previewTeachingRecord, restoreTeachingRecord } from "../src/model/class-progress.js";
 import { DATED_UPDATES_STORAGE_KEY } from "../src/model/dated-updates.js";
 import { buildTeacherAgenda, buildTeacherHome, stateMessage } from "../src/ui/teacher-home.js";
 
@@ -159,7 +160,7 @@ function planState() {
   };
 }
 
-async function renderToday(storage, time = "2026-09-29T09:10:00-04:00") {
+async function renderToday(storage, time = "2026-09-29T09:10:00-04:00", extraServices = {}) {
   const previousDocument = globalThis.document;
   const previousWindow = globalThis.window;
   const root = new Node("main");
@@ -173,7 +174,8 @@ async function renderToday(storage, time = "2026-09-29T09:10:00-04:00") {
       weatherService: {},
       privateStorage: storage,
       cloudClient: { status: "not-configured" },
-      clock: { now: () => new Date(time) }
+      clock: { now: () => new Date(time) },
+      ...extraServices
     });
     await controller.ready.catch(() => {});
     return { root, controller: { destroy() { controller.destroy(); restore(); } } };
@@ -325,6 +327,82 @@ test("a near-capacity valid teaching record can import its own export", () => {
   const restored = memoryStorage();
   importClassJournal(restored, "teacher-alpha", exported);
   assert.equal(loadClassJournal(restored, "teacher-alpha").book.entries.length, 820);
+  const complete = exportTeachingRecord(storage, "teacher-alpha");
+  const fresh = memoryStorage();
+  restoreTeachingRecord(fresh, "teacher-alpha", previewTeachingRecord(fresh, "teacher-alpha", complete));
+  assert.deepEqual(loadClassJournal(fresh, "teacher-alpha").book, book);
+});
+
+test("Today downloads notes and class places, previews changes and restores them on a fresh browser", async () => {
+  const owner = "teacher:teacher-alpha";
+  const first = memoryStorage();
+  saveClassPlace(first, owner, "class-one", { playbook: "a", meeting: 10, grade: 6 });
+  saveClassPlace(first, owner, "class-two", { playbook: "b", meeting: 6, grade: 5, option: "on-track" });
+  saveClassPlace(first, "other-owner", "CLASS-THAT-MUST-STAY-PRIVATE", { playbook: "a", meeting: 5, grade: 6 });
+  appendClassJournal(first, owner, { classKey: "class-one", classLabel: "Class one", date: "2026-09-28", lessonTitle: "A10", status: "continued", note: "Keep building." });
+  let file;
+  const source = await renderToday(first, undefined, { downloadText: (_name, text) => { file = text; } });
+  try { buttonByText(source.root, "Download teaching record").click(); } finally { source.controller.destroy(); }
+  assert.doesNotMatch(file, /CLASS-THAT-MUST-STAY-PRIVATE/);
+  const fresh = memoryStorage();
+  let accepted = false, prompt;
+  const destination = await renderToday(fresh, undefined, { confirmAction: text => { prompt = text; return accepted; } });
+  const chooseFile = async text => {
+    const picker = findAll(destination.root, node => node.getAttribute("id") === "th-journal-import")[0];
+    picker.files = [{ text: async () => text }];
+    picker.change("");
+    await new Promise(resolve => setImmediate(resolve));
+  };
+  try {
+    await chooseFile(file);
+    assert.match(prompt, /New visit notes: 1. Class places to restore: 2/);
+    assert.match(prompt, /Restore class-one: A10, Grade 6/);
+    assert.match(textOf(destination.root), /Restore cancelled/);
+    assert.equal(fresh.map.size, 0);
+    accepted = true;
+    await chooseFile(file);
+    assert.match(textOf(destination.root), /Restore verified/);
+    assert.equal(findAll(destination.root, node => node.getAttribute("id") === "th-class-meeting")[0].value, "10");
+    assert.deepEqual(loadClassProgress(fresh, owner).book, loadClassProgress(first, owner).book);
+    assert.deepEqual(loadClassJournal(fresh, owner).book, loadClassJournal(first, owner).book);
+    await chooseFile(file);
+    assert.match(textOf(destination.root), /Already up to date/);
+  } finally { destination.controller.destroy(); }
+});
+
+test("private teaching transfer preserves newer positions, owner boundaries, old downloads and all-or-nothing writes", () => {
+  const source = memoryStorage(), target = memoryStorage();
+  const owner = "teacher-alpha";
+  const save = (storage, meeting, year) => saveClassPlace(storage, owner, "class-one", { playbook: "a", grade: 6, meeting }, { now: new Date(year + "-10-01T00:00:00Z") });
+  save(source, 10, "2026");
+  appendClassJournal(source, owner, { classKey: "class-one", classLabel: "Class one", date: "2026-10-01", lessonTitle: "A10", status: "continued", note: "Resume the trial." });
+  const file = exportTeachingRecord(source, owner);
+  assert.throws(() => previewTeachingRecord(target, "teacher-beta", file), /another teacher workspace/);
+  const preview = previewTeachingRecord(target, owner, file);
+  assert.throws(() => restoreTeachingRecord(target, "teacher-beta", preview), /workspace changed/);
+  const unavailable = { ...target, setItem(k,v) { if (k.startsWith(CLASS_PROGRESS_STORAGE_KEY)) throw new Error("full"); target.setItem(k,v); } };
+  assert.throws(() => restoreTeachingRecord(unavailable, owner, preview), /could not finish/);
+  assert.equal(target.map.size, 0, "failed second write rolls back the first");
+  save(target, 12, "2027");
+  assert.throws(() => restoreTeachingRecord(target, owner, preview), /preview it again/);
+  assert.equal(loadClassJournal(target, owner).status, "empty", "changed destination requires a fresh preview");
+  for (const year of ["2027","2026"]) {
+    save(target, 12, year);
+    const merge = previewTeachingRecord(target, owner, file);
+    assert.equal(merge.keptPlaces, 1);
+    restoreTeachingRecord(target, owner, merge);
+    assert.equal(classPlace(loadClassProgress(target, owner).book, "class-one").meeting, 12);
+  }
+  save(target, 3, "2025");
+  restoreTeachingRecord(target, owner, previewTeachingRecord(target, owner, file));
+  assert.equal(classPlace(loadClassProgress(target, owner).book, "class-one").meeting, 10);
+  const oldFile = exportClassJournal(source, owner);
+  const oldTarget = memoryStorage();
+  const oldPreview = previewTeachingRecord(oldTarget, owner, oldFile);
+  assert.equal(oldPreview.legacy, true);
+  restoreTeachingRecord(oldTarget, owner, oldPreview);
+  assert.equal(loadClassJournal(oldTarget, owner).book.entries.length, 1);
+  assert.equal(loadClassProgress(oldTarget, owner).status, "empty");
 });
 
 test("station-week following lesson preserves the class's held flex option", async () => {

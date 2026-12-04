@@ -87,7 +87,7 @@ import { buildTodayViewModel } from "./ui/view-model.js";
 import { buildWeekModel } from "./model/week.js";
 import { runnerStepIconFile } from "./ui/step-icons.js";
 import { buildStudentLink, currentWeekLesson, getPlaybook, parseStudentLink, playbookPlaceLabel, resolveClassLesson, resolveMeeting, resolveSupplementalLesson } from "./model/playbooks.js";
-import { appendClassJournal, classPlace, exportClassJournal, importClassJournal, loadClassJournal, loadClassProgress, saveClassPlace } from "./model/class-progress.js";
+import { appendClassJournal, classPlace, exportTeachingRecord, loadClassJournal, loadClassProgress, previewTeachingRecord, restoreTeachingRecord, saveClassPlace } from "./model/class-progress.js";
 import {
   clearDatedUpdates,
   datedUpdatesForDate,
@@ -2467,7 +2467,7 @@ export function renderApp(root, services = {}) {
       onJournalExport: () => {
         try {
           if (previewOnly) throw new Error("Open your saved workspace to download its teaching record.");
-          const text = exportClassJournal(privateStorage, runnerOwnerKey());
+          const text = exportTeachingRecord(privateStorage, runnerOwnerKey());
           const filename = `circ-teaching-record-${localDateKey(now())}.json`;
           if (typeof services.downloadText === "function") services.downloadText(filename, text, "application/json");
           else {
@@ -2475,7 +2475,7 @@ export function renderApp(root, services = {}) {
             const link = element("a", { attributes: { href, download: filename } });
             link.click(); URL.revokeObjectURL(href);
           }
-          journalMessage = "Teaching-record download prepared. Keep it in your private school files for next year.";
+          journalMessage = "Private download prepared with this teacher’s visit notes and saved class places.";
         } catch (error) { journalMessage = error.message; }
         render();
       },
@@ -2483,9 +2483,19 @@ export function renderApp(root, services = {}) {
         if (previewOnly) { journalMessage = "Open your saved workspace before importing a teaching record."; render(); return; }
         const owner = runnerOwnerKey();
         Promise.resolve().then(() => (services.readFileText ?? (value => value.text()))(file)).then(text => {
-          if (runnerOwnerKey() !== owner) throw new Error("The selected workspace changed. Choose the file again.");
-          const book = importClassJournal(privateStorage, owner, text);
-          journalMessage = `Teaching record merged and verified: ${book.entries.length} saved visits. No lesson positions changed.`;
+          if (appDestroyed || previewOnly || runnerOwnerKey() !== owner) throw new Error("The selected workspace changed. Choose the file again.");
+          const preview = previewTeachingRecord(privateStorage, owner, text);
+          const summary = `New visit notes: ${preview.addedNotes}. Class places to restore: ${preview.restoredPlaces}. Class places to keep: ${preview.keptPlaces}.`;
+          if (!preview.changes.length) { journalMessage = "Already up to date. All saved notes and class places were kept."; return; }
+          const fileNote = preview.legacy ? "This older file contains notes only and does not identify the teacher. Check that it is yours. " : "";
+          const details = preview.placeDetails.slice(0, 4).map(({ classKey, action, place }) =>
+            `${action} ${classKey}: ${place.playbook.toUpperCase()}${place.meeting}${place.grade ? `, Grade ${place.grade}` : ""}${place.option ? ", on-track option" : ""}`);
+          if (preview.placeDetails.length > details.length) details.push(`And ${preview.placeDetails.length - details.length} more.`);
+          if (!confirmAction([fileNote + summary, ...details, "Restore this private teaching record?"].join("\n"))) {
+            journalMessage = "Restore cancelled. Your teaching record is unchanged."; return;
+          }
+          restoreTeachingRecord(privateStorage, runnerOwnerKey(), preview);
+          journalMessage = `Restore verified. New visit notes: ${preview.addedNotes}. Restored class places: ${preview.restoredPlaces}. Kept class places: ${preview.keptPlaces}.`;
         }).catch(error => { journalMessage = error.message; }).finally(() => { if (!appDestroyed) render(); });
       },
       openSchedule: () => openSchedule(),

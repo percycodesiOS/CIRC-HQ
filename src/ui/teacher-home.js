@@ -214,7 +214,7 @@ function buildTeachingRecord(h, journal, actions) {
     h("div", { className: "th-section-heading" }, [h("div", {}, [h("p", { className: "eyebrow", text: "Keep it for next time" }), h("h2", { text: "Teaching record", attributes: { id: "th-journal-title" } })]),
       h("button", { className: "secondary-action", text: "Download teaching record", attributes: { type: "button" }, onClick: actions.onJournalExport })]),
     h("p", { className: "th-quiet", text: "Choose the class and actual visit date. Select Taught / completed only after checking the work; use Started / still working when the class needs more time, or Planned only before teaching. Write what happened and one next step, then choose Save class note." }),
-    h("p", { className: "th-quiet", text: "Private to this browser. Keep individual student grades in your school gradebook, not in this class note. Download a copy to keep it for next year; these notes are separate from the regular app backup." }),
+    h("p", { className: "th-quiet", text: "Download teaching record saves your visit notes and each class’s playbook, meeting, grade and flex choice. Keep the file private. On another browser, restore your schedule in Settings first, then bring back this record here. Keep student grades in your school gradebook." }),
     h("div", { className: "th-journal-layout" }, [
       h("div", { className: "th-journal-form" }, [
         h("label", { text: "Class", attributes: { for: "th-journal-class" } }), classes,
@@ -235,7 +235,7 @@ function buildTeachingRecord(h, journal, actions) {
           entry.nextVisit ? h("p", { className: "th-next-note th-note-text", text: `Next visit: ${entry.nextVisit}` }) : null
         ]))) : h("p", { className: "th-quiet", text: "No visits recorded here yet. A suggested lesson or elapsed date does not count as taught. Earlier conversations and paper records have not been imported." }),
         journal.entries.length > 8 ? h("p", { className: "th-quiet", text: `Showing the latest 8 of ${journal.entries.length} visits. The download includes every saved visit for every class.` }) : null,
-        h("details", { className: "th-import-record" }, [h("summary", { text: "Bring back a saved teaching record" }), h("p", { text: "Choose a teaching-record JSON download. Saved visits are merged; the same file does not create duplicates. Nothing is published or added to the student page." }), h("label", { text: "Teaching-record file", attributes: { for: "th-journal-import" } }), importFile])
+        h("details", { className: "th-import-record" }, [h("summary", { text: "Bring back a saved teaching record" }), h("p", { text: "Choose your private download to preview the restore. Newer class places on this browser are kept. Older downloads restore visit notes only." }), h("label", { text: "Teaching-record file", attributes: { for: "th-journal-import" } }), importFile])
       ])
     ])
   ]);
