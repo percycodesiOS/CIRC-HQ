@@ -196,38 +196,17 @@ a:focus-visible, button:focus-visible {
 }
 
 .ectv-home .hero {
-  position: relative; isolation: isolate; color: white; background: var(--panel-deep);
+  color: white; background: var(--panel-deep);
   border-bottom: 3px solid var(--station-cyan);
 }
-.campus-photo { position: absolute; z-index: -1; inset: 0 0 0 24%; margin: 0; }
-.campus-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 51% 60%; }
-.campus-photo::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, #071a2c 0%, #071a2ce8 10%, #071a2c73 34%, transparent 60%),
-              linear-gradient(0deg, #03122170 0, transparent 22%);
+.ectv-home .broadcast-art { width: min(100%, 1120px, 140vh); max-width: none; margin: 0 auto; }
+.broadcast-art img { display: block; width: 100%; height: auto; }
+.ectv-home .broadcast-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px; padding-block: 16px;
 }
-.campus-photo figcaption {
-  position: absolute; z-index: 1; right: 16px; bottom: 12px; color: white;
-  background: #071a2cd9; padding: 3px 7px; font-size: .67rem; line-height: 1.35;
-}
-.campus-photo a { text-underline-offset: 2px; }
-.ectv-home .hero-grid {
-  pointer-events: none; position: relative; display: flex; flex-direction: column; align-items: flex-start;
-  justify-content: center; min-height: clamp(420px, 36vw, 560px); padding: 54px 0 60px;
-}
-.ectv-home .hero-grid > * { pointer-events: auto; }
-.station-location {
-  display: flex; align-items: center; gap: 12px; margin: 0 0 14px;
-  color: var(--control); font-size: .76rem; font-weight: 750;
-  letter-spacing: .13em; text-transform: uppercase;
-}
-.station-location::before { content: ""; width: 28px; height: 3px; background: var(--station-cyan); }
-.ectv-home .hero h1 {
-  font: 700 clamp(4.5rem, 6.9vw, 7.15rem)/.87 var(--station-display);
-  letter-spacing: -.018em; color: white;
-}
-.ectv-home .hero h1 span { display: block; }
-.ectv-home .hero-copy { max-width: min(410px, 43%); margin: 22px 0; font-size: 1.05rem; line-height: 1.48; }
+.broadcast-credit { color: #c5d4de; font-size: .75rem; }
+.broadcast-credit a { text-underline-offset: 3px; }
 .ectv-home .hero .button-row { gap: 10px; }
 .ectv-home .button { border-radius: 4px; }
 .ectv-home .hero .button { min-height: 47px; padding: 9px 19px; font-size: .98rem; }
@@ -533,14 +512,11 @@ html.is-embed .brand b { font-size: 1.05rem; }
 /* Keep the same station controls in a narrow Moodle frame or on a phone. */
 .ectv-home .nav-wrap { flex-direction: row; align-items: center; }
 html.is-embed .station-brand b { font-size: 2rem; }
-html.is-embed .ectv-home .hero-grid { min-height: 290px; padding-block: 28px; }
-html.is-embed .ectv-home .hero h1 { font-size: clamp(3.7rem, 6vw, 5rem); }
 @media (max-width: 790px) {
   .station-nav .station-direct { display: none; }
   .station-menu-links .compact-nav-item { display: block; }
   .station-nav { gap: 2px; }
   .station-menu { order: 1; }
-  .ectv-home .hero h1 { font-size: clamp(4.15rem, 10vw, 5rem); }
 }
 @media (max-width: 620px) {
   .ectv-home .container, html.is-embed .ectv-home .container { width: calc(100% - 36px); }
@@ -551,14 +527,6 @@ html.is-embed .ectv-home .hero h1 { font-size: clamp(3.7rem, 6vw, 5rem); }
   .station-nav { font-size: .84rem; }
   .station-nav .station-scripts { margin: 0; padding-inline: 9px; white-space: nowrap; }
   .station-menu summary { padding-inline: 9px; }
-  .campus-photo { position: relative; z-index: 0; inset: auto; height: clamp(155px, 43vw, 245px); }
-  .campus-photo img { object-position: 50% 62%; }
-  .campus-photo::after { background: linear-gradient(0deg, #071a2c78, transparent 30%); }
-  .campus-photo figcaption { right: 6px; bottom: 4px; font-size: .59rem; }
-  .ectv-home .hero-grid, html.is-embed .ectv-home .hero-grid { min-height: 0; padding: 22px 0 28px; }
-  .station-location { margin-bottom: 11px; font-size: .64rem; }
-  .ectv-home .hero h1, html.is-embed .ectv-home .hero h1 { font-size: clamp(3.45rem, 12vw, 4.6rem); }
-  .ectv-home .hero-copy { max-width: 390px; margin: 14px 0 17px; font-size: .96rem; }
   .ectv-home .hero .button { width: auto; min-height: 44px; padding: 8px 14px; }
   .ectv-home .hero .script-button { gap: 12px; }
 }

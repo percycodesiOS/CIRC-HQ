@@ -394,6 +394,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "assets/ectv/ECTV-Team-Logo.png",
     "assets/ectv/flag-us.svg",
     "assets/ectv/imovie-ipad-edit.svg",
+    "assets/ectv/morning-announcements.png",
     "assets/ectv/roles/role-anchors.svg",
     "assets/ectv/roles/role-camera.svg",
     "assets/ectv/roles/role-computer.svg",
@@ -617,7 +618,8 @@ test("reviewed visual assets are exact and opaque files fail closed", async (con
   const realOrFakeImageCount = 3;
   const wrightAirplaneImageCount = 4;
   const stationDisplayFontCount = 1;
-  const lockedAssets = stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
+  const morningAnnouncementsImageCount = 1;
+  const lockedAssets = morningAnnouncementsImageCount + stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

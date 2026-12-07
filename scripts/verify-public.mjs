@@ -219,6 +219,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "assets/ectv/ECTV-Team-Logo.png",
   "assets/ectv/flag-us.svg",
   "assets/ectv/imovie-ipad-edit.svg",
+  "assets/ectv/morning-announcements.png",
   "assets/ectv/roles/role-anchors.svg",
   "assets/ectv/roles/role-camera.svg",
   "assets/ectv/roles/role-computer.svg",
@@ -565,6 +566,10 @@ const REVIEWED_BINARY_ASSETS = new Map([
   [
     "assets/tech-terrarium-maker-scene.jpg",
     "12B7FE81F0C3639283FB1EBB3A1C0856E8752F2FBD920B52A35A44F2128AF3E4"
+  ],
+  [
+    "assets/ectv/morning-announcements.png",
+    "68A35B9B52FB031A38770C20EE5A63B394189FB9A8D9159B449F561CAD718C8D"
   ],
   [
     "assets/ectv/03-anchor-background.png",

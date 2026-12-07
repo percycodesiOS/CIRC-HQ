@@ -55,6 +55,7 @@ const PUBLIC_STATIC_FILES = new Set([
   "assets/ectv/ECTV-Team-Logo.png",
   "assets/ectv/flag-us.svg",
   "assets/ectv/imovie-ipad-edit.svg",
+  "assets/ectv/morning-announcements.png",
   "assets/ectv/roles/role-anchors.svg",
   "assets/ectv/roles/role-camera.svg",
   "assets/ectv/roles/role-computer.svg",

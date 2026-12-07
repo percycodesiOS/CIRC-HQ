@@ -6,7 +6,7 @@
   <title>ECTV | The Morning Ehrman Show</title>
   <meta name="description" content="ECTV is the student morning news show at Ehrman Crest. Explore the CIRC room and the jobs students can learn.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307172b'/%3E%3Crect x='10' y='18' width='30' height='24' rx='5' fill='%23a6eaff'/%3E%3Cpolygon points='42,26 54,19 54,41 42,34' fill='%23ffd66e'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="ectv.css?v=20261204-campus">
+  <link rel="stylesheet" href="ectv.css?v=20261206-morning">
   <script>
     (function () {
       var inFrame = false;
@@ -49,19 +49,15 @@
   </header>
 
   <section class="hero" aria-labelledby="show-title">
-    <figure class="campus-photo">
-      <img src="https://www.aia.org/sites/default/files/2023-11/Ehrman-Crest-Elementary-and-Middle-School-01.jpg"
-           alt="The glass-fronted entrance of Ehrman Crest at sunset" referrerpolicy="no-referrer" fetchpriority="high" width="1619" height="911">
-      <figcaption><a href="https://www.aia.org/sites/default/files/2023-11/Ehrman-Crest-Elementary-and-Middle-School-01.jpg" aria-label="Open the original campus photo by Laura Peters for CannonDesign">Photo © Laura Peters / CannonDesign</a></figcaption>
-    </figure>
-    <div class="container hero-grid">
-      <p class="station-location">Ehrman Crest Middle School</p>
-      <h1 id="show-title">The Morning <span>Ehrman Show</span></h1>
-      <p class="hero-copy">News, weather and school stories from the student crew at Ehrman Crest.</p>
+    <h1 id="show-title" class="broadcast-art">
+      <img src="assets/ectv/morning-announcements.png" alt="ECTV Morning Announcements at Ehrman Crest Elementary and Middle School, Seneca Valley" width="1920" height="1080" fetchpriority="high">
+    </h1>
+    <div class="container broadcast-controls">
       <div class="button-row">
         <a class="button script-button" href="ectv-scripts.html">Today's scripts <span aria-hidden="true">→</span></a>
         <a class="button secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n0_P7nDtlUCAIkptsGer7wH_44XX4f1OqTDRlViq6B1UM0o3MlY0WjBXQ0dBODY4RzNGNjJQQTNMSy4u" target="_blank" rel="noopener noreferrer">Join the crew</a>
       </div>
+      <small class="broadcast-credit"><a href="https://www.aia.org/sites/default/files/2023-11/Ehrman-Crest-Elementary-and-Middle-School-01.jpg" aria-label="Open the original campus photo by Laura Peters for CannonDesign">Photo © Laura Peters / CannonDesign</a></small>
     </div>
   </section>
 
@@ -245,12 +241,6 @@
         menu.querySelector("summary").focus();
       }
     });
-    const campusPhoto = document.querySelector(".campus-photo img");
-    function hideUnavailablePhoto() {
-      campusPhoto.parentElement.hidden = true;
-    }
-    campusPhoto.addEventListener("error", hideUnavailablePhoto);
-    if (campusPhoto.complete && !campusPhoto.naturalWidth) hideUnavailablePhoto();
   </script>
 </body>
 </html>
