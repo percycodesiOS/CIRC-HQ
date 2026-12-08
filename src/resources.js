@@ -18,6 +18,15 @@ export const GUIDES = Object.freeze([
     note: KIDWIND_BINDER[0].description
   },
   {
+    title: "KidWind power company presentation starter",
+    file: KIDWIND_BINDER.find(resource => resource.presentationStarter).url,
+    audience: "Student",
+    format: "Editable PowerPoint",
+    status: "current",
+    statusLabel: "Grade 5",
+    note: KIDWIND_BINDER.find(resource => resource.presentationStarter).description
+  },
+  {
     title: "Connect the dots: Ethernet lab",
     file: "assets/guides/CIRC-Network-Lab.pdf",
     pages: 5,
@@ -193,7 +202,7 @@ export function renderResourceHub(root, { location = globalThis.location, docume
         h("strong", { text: guide.title }),
         h("span", { className: `resource-status is-${guide.status}`, text: guide.statusLabel })
       ]),
-      h("p", { text: `${guide.audience}. ${guide.pages} pages. ${guide.note}` }),
+      h("p", { text: `${guide.audience}. ${guide.format ?? guide.pages + " pages"}. ${guide.note}` }),
       h("a", { text: fileName(guide.file), attributes: { href: guide.file, target: "_blank", rel: "noopener" } })
     ])),
     h("p", { className: "resource-private", text: "Teacher-only assessment notes, exemplar reasoning and answer keys are not on this site. They stay in the private teacher package." })

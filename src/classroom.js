@@ -1,6 +1,6 @@
 import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
   classroomPlaybookPath, classroomLessonPath, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
-import { buildStudentLink, getPlaybook, KIDWIND_BINDER } from './model/playbooks.js';
+import { buildStudentLink, getPlaybook, KIDWIND_BINDER, KIDWIND_EVENT } from './model/playbooks.js';
 import { browserPictureUrl, stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 import { openingStepVisuals } from './model/opening-step-visuals.js';
 import { paperStepVisuals } from './model/paper-step-visuals.js';
@@ -90,7 +90,7 @@ function yearEntry() {
     link('Start your first idea', classroomPlaybookPath(6, 7, teacher)),
     link('Start Basket Build', classroomPath(6, basketVisit, teacher))) : null;
   const windBinder = h('nav', {className:'tank-starts', 'aria-label':'Grade 5 KidWind binder'},
-    h('strong', {}, 'Grade 5 KidWind'),
+    h('strong', {}, 'Grade 5 KidWind'), h('span', {}, KIDWIND_EVENT),
     ...KIDWIND_BINDER.filter(item=>teacher || !item.teacherOnly).map(item=>link(item.label,item.url,{target:'_blank',rel:'noopener'})));
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
@@ -246,7 +246,7 @@ function renderTable(lesson = null) {
   back.addEventListener('click', () => move(index - 1));
   next.addEventListener('click', () => move(index + 1));
   const tools = (lesson?.resources ?? []).filter(item => !item.teacherOnly
-    && !/\.(pdf|docx?|xlsx?|pptx?)(?:[?#]|$)/i.test(item.url)
+    && (item.presentationStarter || !/\.(pdf|docx?|xlsx?|pptx?)(?:[?#]|$)/i.test(item.url))
     && !/form|worksheet|response sheet|handout/i.test(item.label));
   const example = {...task.picture, caption: lesson ? 'Lesson illustration' : task.picture.caption};
   root.replaceChildren(h('article', {className:'table-project'},
@@ -334,7 +334,7 @@ function teacherView(lesson) {
       card(title('2. Introduce the challenge'),p(lesson.intro,'read-aloud'),gradeTarget?p(`Grade ${lesson.grade} focus: ${gradeTarget}`):null,
         lesson.adapt?.support?p('Support: '+lesson.adapt.support):null,lesson.adapt?.stretch?p('Stretch: '+lesson.adapt.stretch):null,
         lesson.bladeGuide ? [
-          smallTitle('Print the power company binder'),
+          smallTitle('Power company binder and presentation'),
           resources(lesson, KIDWIND_BINDER),
           details('Other classroom links and materials',resources(lesson,lesson.resources.filter(item=>!KIDWIND_BINDER.some(b=>b.url===item.url))))
         ] : details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),

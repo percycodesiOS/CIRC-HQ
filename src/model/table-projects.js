@@ -42,7 +42,7 @@ const projects = {
     [4, 'Run three trials at the teacher-prepared station. Read the real voltage aloud and use the known resistance to compare mean power with your first set.', 'Do both sets have three comparable trials before you pick a winner?']],
   'year:kidwind-electric-explain': [
     [2, 'Set your two rotors beside the class trial results. Check that each set used the same fan conditions and electrical load.', 'Can your team name the one blade feature that changed?'],
-    [5, 'Use the actual results to show which rotor made more average power. Give one reason your trials might vary.', 'Can another team point to the readings that support your explanation?']],
+    [5, 'Present your PowerPoint to another team. Show the real electrical results with units and use your voice to explain the blade change and the evidence.', 'Can listeners point to your real measurements? Did you count at most 25 visible words across the whole deck, including titles and labels?']],
   'catalog:14': [
     [3, 'Lay out a short sequence of movement commands. One teammate follows them literally along the class grid.', 'Does the robot reach the intended square?'],
     [4, 'Change the first command that sends the robot off course. Switch roles and run the sequence from its original start.', 'Can the second robot reach the goal using the same commands?']],
@@ -138,7 +138,7 @@ const projects = {
     [4, 'Run repeated trials at the same station using the same load, start line and test duration.', 'Can you describe a pattern across the lifts?']],
   'year:kidwind-share': [
     [2, 'Use your rotor and real class lift results. If your teacher calls for another trial, run it with matching settings.', 'Can you point to the actual lift that supports your claim?'],
-    [4, 'Show your rotor to another table. Demonstrate what changed and how your comparison worked.', 'Can the listener name the change and the measured result?']],
+    [4, 'Present your PowerPoint to another table. Show both rotor designs and real lift measurements in centimeters. Explain the change aloud.', 'Can listeners name the change and the measured result? Did you count at most 25 visible words across the whole deck, including titles and labels?']],
   'catalog:15': [
     [3, 'Build a command sequence to move your token from start to goal. Follow the turns from the token’s point of view.', 'Can your partner run the commands without your help?'],
     [5, 'Find the first turn that goes wrong. Change that command and rerun from the original start.', 'Does the token reach the goal using only the revised sequence?']],

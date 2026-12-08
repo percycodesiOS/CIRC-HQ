@@ -236,6 +236,20 @@ test("Year A KidWind starts with student meter practice and keeps measured evide
   assert.match(explanation.turnIn, /your own explanation/);
 });
 
+test("both final KidWind lessons require a visual team PowerPoint with one deck-wide word budget", () => {
+  for (const ref of ["year:kidwind-share", "year:kidwind-electric-explain"]) {
+    const lesson = getLessonForRef(ref);
+    assert.equal(lesson.minutes, 35);
+    assert.match(lesson.turnIn, /Present your team PowerPoint/);
+    assert.match(lesson.paperPath.evidence, /final PowerPoint.*still due/);
+    const steps = lesson.steps.flatMap(s=>s.directions).join(" ");
+    assert.match(steps, /25 visible words maximum across the entire PowerPoint/);
+    assert.match(steps, /titles, labels and captions together/);
+    assert.match(steps, /explain aloud|explain the change aloud/);
+    assert.match(steps, ref.includes("electric") ? /measured results with units/ : /real lift results in centimeters/);
+  }
+});
+
 test("both grades build Makey Makey Operation, with differentiated evidence and shared station in both playbooks", () => {
   for (const [playbook, start] of [["a", 18], ["b", 19]]) {
     const fifth = [start, start + 1].map(meeting => resolveMeeting(playbook, meeting, { grade: 5 }).lesson);

@@ -58,6 +58,7 @@ const KIDWIND_ELECTRICAL_MATERIALS = [
 const KIDWIND_ELECTRICAL_SAFETY = "Use only the verified low-voltage classroom setup. The teacher checks the meter setting, lead tip ports and connections. Never measure a wall outlet. Stay clear of the blades. The teacher runs the fan and stops it before anyone adjusts the blades or changes the setup.";
 const KIDWIND_MATCHED_TEST = "For the initial and final trials, use the same fan setting, fan and turbine positions, rotor size rule, electrical load and reading interval. Stop the fan before a swap. Check the actual generator and meter mode before comparing results.";
 
+const KIDWIND_SLIDE_LIMIT = ["Use 25 visible words maximum across the entire PowerPoint.", "Count all titles, labels and captions together."];
 function electricWindLesson({ liftVisit, ...details }) {
   return lesson({
     ...details,
@@ -239,11 +240,11 @@ export const PLAYBOOK_LESSONS = freeze([
     fastFinish: "Suggest the next single-feature test. Name the reading that would help you decide whether it worked.",
     steps: [
       ["review", "Name your question", "ready", 5, ["Get both blade sets and your record sheet.", "Say what you changed and what you were trying to find out."], ["Have teams check their missing readings before station turns begin."]],
-      ["makeup", "Finish missing trials", "work", 10, ["Take a station turn if you owe a reading.", "Otherwise, check your numbers with a partner."], ["Run the round-robin on the same documented station. Leave unavailable readings pending rather than filling them in."]],
+      ["makeup", "Finish missing trials", "work", 10, ["Take a station turn if you owe a reading.", "While you wait, check your numbers with a partner and open the starter PowerPoint."], ["Run the round-robin on the same documented station. Leave unavailable readings pending rather than filling them in."]],
       ["check", "Review the evidence", "work", 4, ["Match the starting and final conditions. Check whether all three readings in each set are ready."], ["Help teams separate observed measurements from paper practice."]],
       ["compare", "Compare the results", "work", 5, ["Check each trial's power value. Compare the two averages when both sets are complete.", "Point out one result that varied."], ["Keep incomplete comparisons marked pending."]],
-      ["prepare", "Choose evidence to share", "work", 3, ["Pick one reading or diagram to show. Plan your explanation with a partner."], ["Offer speech, pointing, drawing and writing as options."]],
-      ["explain", "Explain your evidence", "exit", 5, ["Explain what made the generator turn and which blade feature you changed.", "Name your job in the test and show one piece of evidence."], ["Check each student's understanding as teams organize their evidence. Keep classroom records private."]],
+      ["prepare", "Choose evidence to share", "work", 3, ["Build your team PowerPoint with your logo, blade sketches and measured results with units.", "Compare mean power in watts only if both sets are complete.", ...KIDWIND_SLIDE_LIMIT], ["Use the binder as speaking notes. Check the word count across all slides. Teams with missing readings label results pending."]],
+      ["explain", "Explain your evidence", "exit", 5, ["Present the PowerPoint to another team.", "Use visuals to explain aloud what turned the generator, what changed and what your measurements show.", "Each person contributes a testing role or piece of evidence."], ["Pair teams to present at the same time. Offer pointing, a communication device or a partner voice. Check individual understanding and keep classroom records private."]],
       ["reset", "Reset for the next group", "cleanup", 3, ["Return materials and store your team's record. Tell your teacher if anything is still pending."], ["Switch off and take down the station. Retain pending evidence for makeups."]]
     ]
   }),
@@ -562,8 +563,8 @@ export const PLAYBOOK_LESSONS = freeze([
       ["ready", "Get ready", "ready", 2, ["Quick recap: what did our blades do?"], ["Recap the chart in one minute for classes back from break."]],
       ["connect", "Find your records", "transition", 1, ["Get your folder and your best set."], ["Hand out the picture prompt cards."]],
       ["test", "Final test", "work", 8, ["Run your best set for one 10 second trial.", "Record the centimeters lifted."], ["Run the station in team order."]],
-      ["plan", "Plan your talk", "work", 12, ["Plan a 30 to 45 second talk.", "Say what we changed, what happened, and our proof in centimeters."], ["Check that every team has a centimeter result as proof."]],
-      ["share", "Share your talk", "work", 7, ["Give your talk to another team.", "Listen and ask one question."], ["Pair teams. Time each talk."]],
+      ["plan", "Plan your talk", "work", 12, ["Build your team PowerPoint with your logo and labeled blade sketches.", "Make a chart or comparison with real lift results in centimeters.", ...KIDWIND_SLIDE_LIMIT, "Rehearse a 30 to 45 second talk about the change and the evidence."], ["Check the word count across all slides and make sure the measurements match the binder."]],
+      ["share", "Share your talk", "work", 7, ["Present your PowerPoint to another team.", "Point to both designs and the real lift results while you explain the change aloud.", "Listen to their evidence and ask one question."], ["Pair teams. Time each talk. Let partners share the speaking or support a student using a communication device."]],
       KIDWIND_CLEANUP,
       ["exit", "Show your result", "exit", 2, ["Say one thing the wind taught you."], ["Accept a spoken answer."]]
     ]

@@ -72,6 +72,7 @@ test('all eight KidWind lessons carry the student binder and a teacher-only matc
     for(let meeting = first; meeting < first + 4; meeting++) {
       const lesson = classroomSelection(new URLSearchParams({playbook, grade:5, meeting})).lesson;
       const resources = lesson.resources;
+      assert.ok(resources.find(r=>r.url==='assets/guides/KidWind-Power-Company-Presentation.pptx' && r.presentationStarter && !r.teacherOnly));
       assert.ok(resources.find(r=>r.url===studentPdf && !r.teacherOnly), lesson.ref);
       assert.ok(resources.find(r=>r.url===guidePdf && r.teacherOnly), lesson.ref);
       assert.equal(resources.filter(r=>r.url===studentPdf).length,1);

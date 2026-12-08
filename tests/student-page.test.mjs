@@ -199,6 +199,8 @@ test("both KidWind paths show the printable binder without the teacher guide", (
     const urls = findAll(root, node => node.tagName === "a").map(node => node.getAttribute("href"));
     assert.ok(urls.includes("assets/guides/KidWind-Power-Company-Student-Binder.pdf"));
     assert.ok(!urls.includes("assets/guides/KidWind-Power-Company-Teacher-Guide.pdf"));
+    assert.ok(urls.includes("assets/guides/KidWind-Power-Company-Presentation.pptx"));
+    assert.match(textOf(root), /Western PA Regionals · Friday, February 19, 2027/);
   }
 });
 

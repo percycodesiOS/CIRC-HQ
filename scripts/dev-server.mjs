@@ -13,6 +13,7 @@ export const DEFAULT_PORT = 4273;
 const CONTENT_TYPES = new Map([
   [".css", "text/css; charset=utf-8"],
   [".pdf", "application/pdf"],
+  [".pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"],
   [".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
   [".woff2", "font/woff2"],
   [".html", "text/html; charset=utf-8"],
@@ -47,6 +48,7 @@ const PUBLIC_STATIC_FILES = new Set([
   "assets/guides/CIRC-Basket-Build.pdf",
   "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
   "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
+  "assets/guides/KidWind-Power-Company-Presentation.pptx",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "app.css",
   "arcade.html",
