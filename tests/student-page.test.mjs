@@ -284,7 +284,7 @@ test("the index redirect sends student links to the student page before any teac
   assert.equal(studentRedirectTarget({ hash: "", search: "" }), null);
   assert.equal(studentRedirectTarget({ pathname: "/CIRC-HQ/", search: "", hash: "" }), "classroom.html?playbook=a");
   assert.equal(studentRedirectTarget({ pathname: "/CIRC-HQ/", search: "?playbook=b&grade=6&meeting=19&class=PRIVATE", hash: "" }), "classroom.html?playbook=b&meeting=19&grade=6");
-  assert.equal(studentRedirectTarget({ pathname: "/CIRC-HQ/index.html", search: "", hash: "" }), null);
+  assert.equal(studentRedirectTarget({ pathname: "/CIRC-HQ/index.html", search: "", hash: "" }), "classroom.html?playbook=a");
   assert.equal(studentRedirectTarget({ pathname: "/CIRC-HQ/", search: "?view=teacher", hash: "" }), null);
   assert.equal(studentRedirectTarget({ hash: "#dated-updates", search: "?view=teacher" }), null);
   const app = await readFile(path.join(ROOT, "src", "app.js"), "utf8");

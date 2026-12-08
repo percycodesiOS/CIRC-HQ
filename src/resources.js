@@ -27,6 +27,12 @@ export const GUIDES = Object.freeze([
     note: KIDWIND_BINDER.find(resource => resource.presentationStarter).description
   },
   {
+    title: "KidWind finished student example",
+    file: KIDWIND_BINDER.find(resource => resource.presentationExample).url,
+    audience: "Student", format: "Example PowerPoint", status: "current", statusLabel: "Grade 5",
+    note: KIDWIND_BINDER.find(resource => resource.presentationExample).description
+  },
+  {
     title: "Connect the dots: Ethernet lab",
     file: "assets/guides/CIRC-Network-Lab.pdf",
     pages: 5,

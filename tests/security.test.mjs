@@ -377,6 +377,10 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "classroom.css",
     "circ-brand.css",
     "src/classroom.js",
+    "src/classroom-start.js",
+    "src/classroom-schedule-adapter.js",
+    "src/model/classroom-resume.js",
+    "classroom-start.css",
     "src/model/classroom-lessons.js",
     "src/model/table-projects.js",
     "assets/teaching/table-board.webp",
@@ -388,6 +392,7 @@ test("public server manifest is an exact reviewed allowlist", () => {
     "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
     "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
     "assets/guides/KidWind-Power-Company-Presentation.pptx",
+    "assets/guides/KidWind-Power-Company-Student-Example.pptx",
     "assets/guides/CIRC-Quick-Draw-Observations.pdf",
     "arcade.html",
     "assets/circ-hq-maker.webp",
@@ -622,7 +627,7 @@ test("reviewed visual assets are exact and opaque files fail closed", async (con
   const wrightAirplaneImageCount = 4;
   const stationDisplayFontCount = 1;
   const morningAnnouncementsImageCount = 1;
-  const kidWindBinderFileCount = 3;
+  const kidWindBinderFileCount = 4;
   const lockedAssets = kidWindBinderFileCount + morningAnnouncementsImageCount + stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 

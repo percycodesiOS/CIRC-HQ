@@ -107,6 +107,93 @@ const basketBuild = {
   ]
 };
 
+// Short, student-facing explanations keyed to each actual classroom activity.
+const lessonBriefs = {
+  "classroom:quick-draw": ["Sketch an object, listen to the AI’s guesses and try changing one detail.", "A wrong guess can show which clues the AI recognizes and which ones it misses."],
+  "classroom:tank-kickoff": ["Pick someone to help, draw one labeled idea and give a 30-second pitch.", "Explaining who needs your idea helps you decide what it actually has to do."],
+  "classroom:basket-build": ["Build something from the basket, trade it with another table and improve one part.", "Watching someone else try your build reveals problems you might miss when you use it yourself."],
+  "year:kidwind-lift": ["Make a rotor and measure how far it lifts the same load in ten seconds.", "The height shows how much lifting the spinning blades can do in the time allowed."],
+  "year:kidwind-variable": ["Change one blade feature and compare how far the same cup rises in the same time.", "Keeping the cup and wind the same helps you tell whether the new blade feature made a difference."],
+  "year:kidwind-best": ["Use your earlier lift measurements to choose a blade set and run it again.", "A design that lifts well more than once gives you stronger evidence for choosing it."],
+  "year:kidwind-share": ["Show the two blade designs and present their measured lift to another team.", "Your measurements let listeners check whether the change helped the rotor lift the load."],
+  "year:kidwind-electric-baseline": ["Trace the path from the spinning blades to the generator and read the meter in volts.", "Seeing blades spin tells you they are moving. The meter gives you evidence that the generator produces electricity."],
+  "year:kidwind-electric-change": ["Record three starting readings, then change just one blade feature for set B.", "Three tries show how much the readings vary before you judge your new blades."],
+  "year:kidwind-electric-final": ["Run set B three times and compare its average power with set A under the same conditions.", "Keeping the wind and electrical load steady makes the two sets of blades fair to compare."],
+  "year:kidwind-electric-explain": ["Show your two rotors and present the real readings, units and next test in your team’s PowerPoint.", "Another team can use your measurements to check the reason you kept or changed a blade design."],
+  "year:tank-notice": ["Watch someone do a small task and describe the part that gives them trouble.", "Seeing where a task gets hard gives your invention a specific job."],
+  "year:tank-listen": ["Ask a possible user a question and revise your problem sentence using their answer.", "Their answer can show you something you guessed wrong about what they need."],
+  "year:tank-options": ["Compare possible improvements to something people use and sketch a small test for one idea.", "Looking at several ideas helps you choose a feature worth building first."],
+  "year:tank-plan": ["Label the parts of your first version and decide which job you can test.", "A small plan lets your team try the most important part before using up its materials."],
+  "year:tank-joins": ["Make a sample of the trickiest connection or moving part and try it on its own.", "Finding a weak joint now saves you from taking the whole model apart later."],
+  "year:tank-prototype": ["Build a rough version that can demonstrate the main job of your invention.", "A model you can handle helps you spot problems a drawing can hide."],
+  "year:tank-test-plan": ["Choose one job for your invention and write a test another team could repeat.", "Clear test rules let two teams check the same claim and compare what happened."],
+  "year:tank-testing": ["Run the same test three times and record what happens each time.", "Several tries help you tell whether your invention works regularly or just worked once."],
+  "year:tank-revision": ["Change one feature that caused trouble, then repeat the original test.", "Repeating the test shows whether that particular fix helped."],
+  "year:tank-user-test": ["Let someone try your invention while you watch where they hesitate.", "A first-time user can reveal a confusing feature even when the designer knows exactly how it works."],
+  "year:tank-materials": ["Try two materials for the same part and choose the one that works with less waste.", "Testing small samples helps you save material without giving up the strength your user needs."],
+  "year:tank-brand-package": ["Give your invention a name and make a package another team can open and use.", "A useful package protects the invention and helps a new user figure out what is inside."],
+  "year:tank-operation-materials": ["Build a retrieval game from reused materials and test what happens when its tool touches the rim.", "Trying the opening and rim helps you see how a material choice affects the person playing."],
+  "year:tank-operation-package": ["Watch a new player try your game, then improve a clue or instruction based on what you see.", "Clear directions let a new player get started without the designer standing beside them."],
+  "year:tank-pitch": ["Demonstrate your invention and explain one test that changed your design.", "An audience can judge your idea more easily when it sees the feature and the evidence behind it."],
+  "year:tank-rehearse": ["Practice your demonstration with another group and use a question to improve it.", "A practice audience shows you which part of your explanation needs another look."],
+  "year:tank-showcase": ["Show someone how your invention works and listen to what they notice when they try it.", "A visitor’s experience helps you tell which changes mattered to the person using your design."],
+  "year:circ-neuro": ["Draw crossing lines, round their corners and find a book you want to explore.", "Rounding a crossing changes the shapes your eye follows. Practicing checkout helps you find your next book on your own."],
+  "year:circ-canva-template": ["Change a logo template’s shapes, colors and name to represent your own brand.", "A clear symbol helps people recognize what you make even when your logo looks tiny."],
+  "year:circ-logo-jingle": ["Pair your logo with a short slogan and try singing or speaking it in rhythm.", "A rhythm people can repeat helps them remember your message after the logo disappears."],
+  "year:circ-cardboard": ["Try several ways to join scraps of cardboard and see which one holds.", "Testing a joint on a scrap helps you build something sturdy before you spend time decorating it."],
+  "year:circ-packaging": ["Build a package around a test item, let someone open it and repair a weak spot.", "A package has to protect what is inside and still let someone get it out."],
+  "year:circ-resin-plan": ["Arrange a dry mock-up and check the size before planning a small casting.", "Moving pieces on a dry layout lets you fix the fit before any material hardens."],
+  "year:catch-up": ["Find an unfinished part of your project, finish it and show that it works.", "Checking the unfinished part now gives you a usable project to share or continue next time."],
+  "year:studio-retest": ["Change one part of a design and run the same test you used before.", "A fair second test tells you whether to keep the change or put the old part back."],
+  "year:innovation-share": ["Demonstrate one change you made and show what happened when you tested it.", "A classmate who sees your test can give you a useful idea for the next version."],
+  "year:makey-circuit-build": ["Make a retrieval game and check the signal when its tool touches the rim.", "The game makes a closed circuit easy to recognize because players get feedback when the parts touch."],
+  "year:makey-circuit-retest": ["Change one feature of the game and let another player try the same move.", "Comparing both attempts shows whether the change actually made the game easier to use."],
+  "year:tinker-move": ["Move, turn and resize shapes on a Tinkercad workplane or the class paper grid.", "Controlling the size and position of each part helps you build pieces that fit together."],
+  "year:tinker-holes": ["Cut a hole in a model tag by placing a hole shape and grouping the pieces.", "Checking the opening shows whether a real ring could pass through your design."],
+  "year:tinker-mirror": ["Make a copy of a shape, flip it and line up both halves.", "Mirroring and lining up parts saves you from guessing whether the two sides match."],
+  "year:tinker-ramp": ["Design a skate park piece with a flat bottom and check it against the size limit.", "A piece needs to rest steadily and fit beside the other teams’ pieces in the park."],
+  "year:tinker-export": ["Check the model for printing and save the finished file with a clear name.", "The right file and a recognizable name help your teacher print the version you tested."],
+  "year:tinker-pitch": ["Fit the skate park pieces together, test a route and demonstrate one design choice.", "Trying the whole route reveals gaps or bumps that a single piece cannot show."],
+  "year:reflect-reset": ["Pick a piece of work, show what changed and get your materials ready to go home.", "Naming a change you figured out helps you use that skill on a new project."],
+  "year:b-welcome": ["Explore the classroom and help choose routines for sharing tools and ideas.", "Knowing where things belong and how to ask for a turn helps everyone take part."],
+  "year:setup-devices": ["Set up your laptop and find the class workspace, file storage and printer.", "Knowing how to find and save your own file leaves more class time for making things."],
+  "year:b-library-launch": ["Use a shelf sign or call number to find a book and ask a question it might answer.", "A useful question gives you a reason to open a book and decide whether it can help."],
+  "year:b-factcard-research": ["Check who made a source, then collect three facts in your own words.", "Checking the source helps you avoid passing along a claim just because it sounds right."],
+  "year:b-factcard-design": ["Lay out three facts on a card and show readers where they came from.", "A clear layout helps a reader find a fact and follow it back to the source."],
+  "year:b-meter-voltage": ["Set the meter to DC volts and read the voltage across the class battery.", "A reading with its unit lets someone else understand exactly what you measured."],
+  "year:b-meter-path": ["With power disconnected, use the meter and clips to trace a path and look for a break.", "Checking one section at a time helps you find the break without guessing which part failed."],
+  "year:b-ai-check": ["Compare a claim from an AI-style answer with a trusted source and correct any mistake.", "An answer can sound confident even when it is wrong. Checking the claim helps you decide what to use."],
+  "year:b-code-sequence": ["Arrange code blocks so the pictures appear in your planned order.", "A computer runs the instructions in sequence, so moving one block can change the story."],
+  "year:b-code-loops": ["Use a loop to repeat a picture sequence and watch the animation.", "A loop lets you repeat a movement without writing every instruction again."],
+  "year:b-code-conditions": ["Make buttons trigger different actions and test each one.", "A condition lets the same program respond differently to a player’s choice."],
+  "year:b-cad-layout": ["Lay out a measured base with a straight path for the arcade token.", "Starting with the real token size gives you a path it can actually travel."],
+  "year:b-cad-clearance": ["Align two rails and measure the spare space around the token.", "A little extra space lets the token pass without scraping or getting stuck."],
+  "year:b-cad-revise": ["Test the arcade gate, change one feature and try the same token again.", "Repeating the run tells you whether the redesign fixed the place where the token stuck."],
+  "catalog:5": ["Fold paper into a bridge across a gap and add the same small weights one at a time.", "The load test lets you see how a fold can make the same sheet of paper stronger."],
+  "catalog:6": ["Compare conditions in outdoor spots and choose a place for a class activity.", "Two places close together can feel different. Your observations help you pick a spot that suits the job."],
+  "catalog:7": ["Build a model seed and test one way it could travel away from its starting place.", "The way a seed is shaped helps explain how it can reach a new growing place."],
+  "catalog:8": ["Build a lander around a test passenger, drop it from the set height and check the landing.", "A fair drop test shows which parts help protect something fragile when it hits the ground."],
+  "catalog:9": ["Build a paper circuit that lights an LED to send a signal.", "A light can carry a message only when the circuit works and the viewer knows what the light means."],
+  "catalog:12": ["Make cardboard furniture for a model user and let a partner try it.", "Testing reach and fit helps you build for the person who will use the furniture."],
+  "catalog:14": ["Give a teammate exact movement commands, then fix the first one that sends them off course.", "Following the commands literally shows why a computer needs clear instructions in the right order."],
+  "catalog:15": ["Write a route for a token through a maze and try it from the same starting square.", "Testing each command helps you find where the route first goes wrong."],
+  "catalog:16": ["Agree on two signals, encode a message and ask a partner to decode it.", "Even two states can carry information when the sender and receiver share the same code."],
+  "catalog:18": ["Make a series of slightly different pictures and play them in order.", "Small changes from one picture to the next can make a still drawing seem to move."],
+  "catalog:19": ["Build a device that sorts model cargo by a property such as size and try mixed pieces.", "Trying different pieces shows whether the sorter uses the property you chose reliably."],
+  "catalog:20": ["Put known inputs into a hidden system and use its responses to explain how it might work.", "You can learn about a system you cannot open by changing one input and watching the result."],
+  "catalog:21": ["Send a coded message, change one part and see whether the receiver can catch the error.", "An extra check helps people spot a damaged message before they act on it."],
+  "catalog:22": ["Choose a barrier, make a small fix and invite someone to try the task again.", "Watching a person use your fix shows whether it actually makes the task easier to reach, see or do."],
+  "catalog:23": ["Build a hand-operated grabber and try lifting an object beyond your usual reach.", "Testing the grip shows whether your tool helps someone move an object without dropping it."],
+  "catalog:25": ["Turn a clean discarded object into a tool for a particular person and job.", "A reused material can solve a real problem when its shape and strength fit the job."],
+  "catalog:26": ["Build a gravity-fed path and check how water reaches each growing spot.", "Watching where water pools or leaks helps you deliver it to more plants evenly."],
+  "catalog:27": ["Run water through a model landscape and test one way to slow or redirect it.", "Seeing where soil washes away helps you choose where a barrier or absorbing surface might help."],
+  "catalog:28": ["Program a sensor to give an alert when a chosen condition changes, then try it.", "Testing the trigger helps you make an alert that goes off when it is useful."],
+  "catalog:29": ["Aim mirrors to send a light beam through checkpoints and onto a target.", "Adjusting one mirror helps you predict where the reflected light will go next."],
+  "catalog:30": ["Build a model structure and run the same shake test before and after a change.", "A repeatable shake shows which part keeps the structure steady when the base moves."],
+  "catalog:34": ["Choose a fix, a remix or a new invention, then test whether it does its job.", "Testing a small version helps you decide where your next bit of building time will count."],
+  "catalog:36": ["Host your demonstration, watch a visitor try it and reset it for the next person.", "Several visitors give you more chances to see which part of your project is clear or confusing."],
+};
+
 const classroomActivities = new Map([kickoff, quickDraw, basketBuild].map(lesson => [lesson.ref, lesson]));
 const refs = {
   6: ['classroom:tank-kickoff', 'year:tank-listen', 'year:tank-options', 'year:tank-plan', 'year:tank-joins', 'year:tank-prototype', 'year:tank-test-plan', 'year:tank-testing', 'year:tank-revision', 'year:tank-user-test', 'year:tank-materials', 'year:tank-brand-package', 'year:tank-pitch', 'year:tank-rehearse', 'year:tank-showcase', basketBuild.ref],
@@ -128,6 +215,24 @@ export function classroomLessonPath(lesson, teacher = false) {
   return lesson.playbook
     ? classroomPlaybookPath(lesson.grade, lesson.meeting, teacher, lesson.option, lesson.playbook)
     : classroomPath(lesson.grade, lesson.visit, teacher);
+}
+
+// Keep approximate curriculum timing separate from a teacher-entered local date.
+export function classroomTiming(lesson, plannedDate = '') {
+  if (typeof plannedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(plannedDate)) {
+    const date = new Date(plannedDate + 'T12:00:00Z');
+    if (Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === plannedDate) {
+      const label = new Intl.DateTimeFormat('en-US', {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(date);
+      return {label:'Planned class date', text:label};
+    }
+  }
+  if (!lesson?.season) return null;
+  const window = lesson.season.startsWith('Late fall. Teacher places') ? 'Late fall, around December' : lesson.season;
+  return {label:'Approximate date', text:window + ' (curriculum window)'};
+}
+
+export function classroomStartPath(lesson, teacher = false) {
+  return buildStudentLink({playbook:lesson?.playbook ?? activePlaybook},teacher ? 'classroom-guide.html' : 'classroom.html');
 }
 
 function toClassroomLesson(source, grade, visit) {
@@ -153,7 +258,8 @@ function toClassroomLesson(source, grade, visit) {
     { label: 'This lesson: student directions (PDF)', url: handout.files.pdf, description: 'The matching directions from the existing CIRC HQ curriculum.' },
     { label: 'Editable response sheet (Word)', url: handout.files.docx, description: 'Use only if your teacher asks. Paper or a spoken response may be used as directed.' }
   );
-  return { ...lesson, grade, visit, minutes: lesson.steps.reduce((sum, item) => sum + item.minutes, 0),
+  const [activity, purpose] = lessonBriefs[lesson.ref];
+  return { ...lesson, grade, visit, activity, purpose, minutes: lesson.steps.reduce((sum, item) => sum + item.minutes, 0),
     intro: lesson.intro ?? `Today our goal is: ${lesson.goal} We will work one step at a time. At the end, be ready to show: ${lesson.turnIn}` };
 }
 
@@ -173,14 +279,14 @@ function playbookSelection(params, grade, playbook) {
     option: params.get('option') ?? ''
   }).toString());
   const meeting = selected.meeting ?? 1;
-  const lessons = listMeetings(playbook.id).map(({ number, kind, unit, note }) => {
+  const lessons = listMeetings(playbook.id).map(({ number, kind, unit, season, note }) => {
     const option = number === meeting && kind === 'flex' ? selected.option : null;
     const resolved = resolveMeeting(playbook.id, number, { grade, option });
     if (!resolved?.lesson) throw new Error(`Missing ${playbook.name} meeting ${number} for Grade ${grade}`);
     // Keep the approved current-year kickoff. The B curriculum keeps its existing lesson data.
     const source = playbook.id === activePlaybook && grade === 6 && resolved.lesson.ref === 'year:tank-notice' ? kickoff : resolved.lesson;
     const choices = kind === 'flex' ? resolved.choices : [];
-    return { ...toClassroomLesson(source, grade, number), playbook: playbook.id, meeting: number, option, kind, unit, note, choices };
+    return { ...toClassroomLesson(source, grade, number), playbook: playbook.id, meeting: number, option, kind, unit, season, note, choices };
   });
   const lesson = lessons.find(item => item.meeting === meeting);
   return { playbook: playbook.id, playbookName: playbook.name, playbookYear: playbook.year,

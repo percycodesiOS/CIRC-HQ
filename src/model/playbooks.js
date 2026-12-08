@@ -450,6 +450,7 @@ export const KIDWIND_EVENT = "Western PA Regionals · Friday, February 19, 2027"
 export const KIDWIND_BINDER = freeze([
   { label: "Power company student binder (PDF)", url: "assets/guides/KidWind-Power-Company-Student-Binder.pdf", description: `Design your original company logo, file your rotor sketches and record real test results in one binder. Event: ${KIDWIND_EVENT}.` },
   { label: "Power company presentation starter (PowerPoint)", url: "assets/guides/KidWind-Power-Company-Presentation.pptx", description: "Add your logo, blade sketches and measured results with units. Count all visible words across the slides, including titles and labels. Keep the total at 25 or fewer, then explain the evidence aloud.", presentationStarter: true },
+  { label: "Finished student example (PowerPoint)", url: "assets/guides/KidWind-Power-Company-Student-Example.pptx", description: "Present Kestrel Power as a finished example. Its simulated lift data are labeled. Use your own observations and measurements in your team presentation.", presentationExample: true },
   { label: "Power company teacher guide (PDF)", url: "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf", description: "Print and prepare the packet, run the station and check each team's engineering evidence.", teacherOnly: true }
 ]);
 

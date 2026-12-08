@@ -110,7 +110,7 @@ export function studentRedirectTarget(location) {
   const search = String(location?.search ?? "");
   const hashWantsStudent = /^#student(?:$|[?&])/.test(hash);
   const searchParams = new URLSearchParams(search.replace(/^\?/, ""));
-  if (location?.pathname?.endsWith("/") && !hash && !searchParams.has("view")) {
+  if ((location?.pathname?.endsWith("/") || location?.pathname?.endsWith("/index.html")) && !hash && !searchParams.has("view")) {
     const curriculum = parseStudentLink(search);
     if (curriculum.lesson) return buildStudentLink(curriculum);
     return buildStudentLink({ ...curriculum, playbook: curriculum.playbook ?? "a" }, "classroom.html");

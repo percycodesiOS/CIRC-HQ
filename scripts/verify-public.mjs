@@ -29,6 +29,10 @@ const ALLOWED_UNTRACKED = new Set([
   "classroom-guide.html",
   "classroom.css",
   "src/classroom.js",
+  "src/classroom-start.js",
+  "src/classroom-schedule-adapter.js",
+  "src/model/classroom-resume.js",
+  "classroom-start.css",
   "src/model/classroom-lessons.js",
   "src/model/table-projects.js",
   "assets/teaching/table-board.webp",
@@ -40,8 +44,12 @@ const ALLOWED_UNTRACKED = new Set([
   "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
   "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
   "assets/guides/KidWind-Power-Company-Presentation.pptx",
+  "assets/guides/KidWind-Power-Company-Student-Example.pptx",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "tests/classroom.test.mjs",
+  "tests/classroom-start.test.mjs",
+  "tests/classroom-purpose.test.mjs",
+  "tests/classroom-resume.test.mjs",
   "scripts/build-classroom-sheets.py",
   "scripts/classroom_picture_pages.py",
   "scripts/word-picture.py",
@@ -204,6 +212,10 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "classroom-guide.html",
   "classroom.css",
   "src/classroom.js",
+  "src/classroom-start.js",
+  "src/classroom-schedule-adapter.js",
+  "src/model/classroom-resume.js",
+  "classroom-start.css",
   "src/model/classroom-lessons.js",
   "src/model/table-projects.js",
   "assets/teaching/table-board.webp",
@@ -215,6 +227,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
   "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
   "assets/guides/KidWind-Power-Company-Presentation.pptx",
+  "assets/guides/KidWind-Power-Company-Student-Example.pptx",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "app.css",
   "arcade.html",
@@ -364,6 +377,9 @@ const REVIEWED_CANDIDATE_MANIFEST = new Set([
   "scripts/step-image-manifest.mjs",
   "tests/step-visuals.test.mjs",
   "tests/classroom.test.mjs",
+  "tests/classroom-start.test.mjs",
+  "tests/classroom-purpose.test.mjs",
+  "tests/classroom-resume.test.mjs",
   "scripts/build-classroom-sheets.py",
   "scripts/classroom_picture_pages.py",
   "scripts/word-picture.py",
@@ -505,6 +521,7 @@ const TEXT_EXTENSIONS = new Set([
   ".txt"
 ]);
 const REVIEWED_BINARY_ASSETS = new Map([
+  ["assets/guides/KidWind-Power-Company-Student-Example.pptx","C5BE63F9D525A5AD3E263DE0BA1F2AE486AB75C16CC3AB8165A2BC341FBF815B"],
   ["assets/guides/KidWind-Power-Company-Presentation.pptx","9234ACF5C630016D64F8518816CC2A6E6527CE52099965C15F88A159F1124E13"],
   ["assets/guides/KidWind-Power-Company-Student-Binder.pdf","4A611D52CE37A539F089F84029A0B69D80A2999DDE79E0AFE30AB29F57ECE6B6"],
   ["assets/guides/KidWind-Power-Company-Teacher-Guide.pdf","F44E3B539FBE78F6F5F5A7751963036814C9A28639D52FB69011C1C7D9280A83"],
@@ -1135,6 +1152,7 @@ function isPublicRuntimePath(relativePath) {
     relativePath === "classroom.html" ||
     relativePath === "classroom-guide.html" ||
     relativePath === "classroom.css" ||
+    relativePath === "classroom-start.css" ||
     (relativePath.startsWith("assets/playbook/") && relativePath.endsWith(".svg")) ||
     relativePath === "index.html" ||
     relativePath === "mission-control.html" ||
