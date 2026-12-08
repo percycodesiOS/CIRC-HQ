@@ -37,6 +37,8 @@ const ALLOWED_UNTRACKED = new Set([
   "assets/teaching/table-screen.webp",
   "assets/guides/CIRC-Tank-First-Idea.pdf",
   "assets/guides/CIRC-Basket-Build.pdf",
+  "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
+  "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "tests/classroom.test.mjs",
   "scripts/build-classroom-sheets.py",
@@ -209,6 +211,8 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "assets/teaching/table-screen.webp",
   "assets/guides/CIRC-Tank-First-Idea.pdf",
   "assets/guides/CIRC-Basket-Build.pdf",
+  "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
+  "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "app.css",
   "arcade.html",
@@ -499,6 +503,8 @@ const TEXT_EXTENSIONS = new Set([
   ".txt"
 ]);
 const REVIEWED_BINARY_ASSETS = new Map([
+  ["assets/guides/KidWind-Power-Company-Student-Binder.pdf","FC528DCAF741C5D488FB02D7DD2CD18D7DA5F0FF5DEDF1B5F167D380D258023F"],
+  ["assets/guides/KidWind-Power-Company-Teacher-Guide.pdf","91055FAA3E9E4EA0440F62177EF0F6120544CC26D9BE70D9B1B301E7A87DECE5"],
   ["assets/real-or-fake/lunar-field-a.jpg", "3E31813F8D043593256A6FEE8A01DFC05250BBFA28D485219D64CDD5AE6D2300"],
   ["assets/real-or-fake/lunar-field-b.webp", "05CF40CDCCC8B0A65FD4F94AAD6C6AE4B05E6E3D9B719E3FAE275FEB070089CE"],
   ["assets/real-or-fake/meter-sticker.jpg", "311C04730CCDB4DD5D67A537811B20B6B9A41710948D55C156DACC3FABA1073C"],

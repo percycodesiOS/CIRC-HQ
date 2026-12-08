@@ -2,12 +2,21 @@
 // and everything it imports never read browser storage, a schedule, a class
 // list or cloud data. Filters live in memory and in nothing else.
 import { browserPictureUrl, finishedVisualFor } from "./model/step-visuals.js";
-import { PLAYBOOKS, buildStudentLink, getPlaybook } from "./model/playbooks.js";
+import { PLAYBOOKS, buildStudentLink, getPlaybook, KIDWIND_BINDER } from "./model/playbooks.js";
 import { listHandouts, searchHandouts } from "./model/lesson-finder.js";
 import { buildIcon, createBuilder } from "./ui/playbook-view.js";
 
 // Reviewed public guides. Annual PDF page counts come from the generated files.
 export const GUIDES = Object.freeze([
+  {
+    title: "KidWind power company student binder",
+    file: KIDWIND_BINDER[0].url,
+    pages: 8,
+    audience: "Student",
+    status: "current",
+    statusLabel: "Grade 5",
+    note: KIDWIND_BINDER[0].description
+  },
   {
     title: "Connect the dots: Ethernet lab",
     file: "assets/guides/CIRC-Network-Lab.pdf",

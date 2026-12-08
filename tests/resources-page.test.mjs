@@ -96,6 +96,8 @@ test("the hub lists every lesson handout with its PDF, response sheet and on-scr
   assert.ok(hrefs.includes("student.html?lesson=accessibility-design-sprint&grade=5"));
   assert.ok(hrefs.includes("student.html?lesson=moving-picture-machine&grade=5"));
   for (const guide of GUIDES) assert.ok(hrefs.includes(guide.file), guide.file);
+  assert.ok(hrefs.includes("assets/guides/KidWind-Power-Company-Student-Binder.pdf"));
+  assert.ok(!hrefs.includes("assets/guides/KidWind-Power-Company-Teacher-Guide.pdf"));
   assert.equal(text.match(/Updated December 1/g)?.length, 2, "the teacher guide and projection cards show the current edition");
   assert.doesNotMatch(text, /September 30 wording|older second-logo/);
   assert.equal(findAll(root, node => node.className === "resource-example").length, listHandouts().length, "each lesson in the library shows its own worked example");

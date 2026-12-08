@@ -1,6 +1,6 @@
 import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
   classroomPlaybookPath, classroomLessonPath, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
-import { buildStudentLink, getPlaybook } from './model/playbooks.js';
+import { buildStudentLink, getPlaybook, KIDWIND_BINDER } from './model/playbooks.js';
 import { browserPictureUrl, stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 import { openingStepVisuals } from './model/opening-step-visuals.js';
 import { paperStepVisuals } from './model/paper-step-visuals.js';
@@ -31,8 +31,8 @@ const teacher = document.body.dataset.view === 'teacher';
 const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 let selection = classroomSelection(location.search), currentStep = 0, timerId = null, remaining = 0, deadline = 0, running = false;
 
-function resources(lesson) {
-  return lesson.resources.filter(item=>teacher || !item.teacherOnly).map(item=>h('a',{className:'resource-link',href:item.url,target:'_blank',rel:'noopener'},item.label,h('small',{},item.description ?? '')));
+function resources(lesson, items = lesson.resources) {
+  return items.filter(item=>teacher || !item.teacherOnly).map(item=>h('a',{className:'resource-link',href:item.url,target:'_blank',rel:'noopener'},item.label,h('small',{},item.description ?? '')));
 }
 function outline(lesson, expanded = false) {
   const pictures = stepVisualsFor(lesson);
@@ -89,9 +89,12 @@ function yearEntry() {
     link('Brainstorm your invention', classroomPlaybookPath(6, 10, teacher)),
     link('Start your first idea', classroomPlaybookPath(6, 7, teacher)),
     link('Start Basket Build', classroomPath(6, basketVisit, teacher))) : null;
+  const windBinder = h('nav', {className:'tank-starts', 'aria-label':'Grade 5 KidWind binder'},
+    h('strong', {}, 'Grade 5 KidWind'),
+    ...KIDWIND_BINDER.filter(item=>teacher || !item.teacherOnly).map(item=>link(item.label,item.url,{target:'_blank',rel:'noopener'})));
   root.replaceChildren(h('section',{className:'intro year-entry'},p(`${selection.playbookName} · ${selection.playbookYear}`,'eyebrow'),
     h('h1',{},teacher?'Pick the teaching guide':'Pick your lesson'),
-    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,preview,tankStarts,
+    p(teacher?'Choose the grade and the lesson your class is ready for.':'Choose your grade and the lesson your teacher gives you.','goal'),fields,preview,tankStarts,windBinder,
     h('nav', {className:'table-quick-links', 'aria-label':'Table projects'}, link('3D tic-tac-toe table', boardPath()), link('Table walkthrough', 'walkthrough.html#table-computers')),
     h('p',{className:'muted'},link(`Open ${alternate.name} · ${alternate.year}`,buildStudentLink({playbook:alternate.id},page)))));
   if (lastClass) fields.before(lastClass);
@@ -121,6 +124,7 @@ function yearEntry() {
       recent.hidden = Boolean(chosen) && Number(recent.dataset.lastGrade) !== chosen;
     }
     if (tankStarts) tankStarts.hidden = chosen !== 6;
+    windBinder.hidden = chosen !== 5;
     const choices=chosen?classroomSelection(new URLSearchParams({playbook,grade:chosen})).lessons:[];
     const linkedMeeting = selection.explicitMeeting ? selection.meeting : null;
     visit.replaceChildren(h('option',{value:''},chosen?'Choose a lesson':'Choose your grade first'),...lessonOptions(choices,linkedMeeting));
@@ -329,7 +333,11 @@ function teacherView(lesson) {
       card(title('1. Prepare the room'),list(lesson.prep),smallTitle('Supplies'),list(lesson.materials),lesson.prepRequired?p(lesson.prepRequired,'notice'):null,smallTitle('Safety'),p(lesson.safety)),
       card(title('2. Introduce the challenge'),p(lesson.intro,'read-aloud'),gradeTarget?p(`Grade ${lesson.grade} focus: ${gradeTarget}`):null,
         lesson.adapt?.support?p('Support: '+lesson.adapt.support):null,lesson.adapt?.stretch?p('Stretch: '+lesson.adapt.stretch):null,
-        details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
+        lesson.bladeGuide ? [
+          smallTitle('Print the power company binder'),
+          resources(lesson, KIDWIND_BINDER),
+          details('Other classroom links and materials',resources(lesson,lesson.resources.filter(item=>!KIDWIND_BINDER.some(b=>b.url===item.url))))
+        ] : details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
       lesson.bladeGuide ? h('section',{className:'card wide', id:'blade-guide'},title(lesson.bladeGuide.title),actionFigure(lesson.bladeGuide.picture,'teacher-step-figure'),list(lesson.bladeGuide.directions)) : null,
       skillVisual?h('section',{className:'card wide'},title(skillVisual.title),teachingFigure(skillVisual)):null,
       h('section',{className:'card wide'},title(`3. Teach the ${lesson.minutes}-minute lesson`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},

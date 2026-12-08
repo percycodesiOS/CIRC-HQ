@@ -45,6 +45,8 @@ const PUBLIC_STATIC_FILES = new Set([
   "assets/teaching/table-screen.webp",
   "assets/guides/CIRC-Tank-First-Idea.pdf",
   "assets/guides/CIRC-Basket-Build.pdf",
+  "assets/guides/KidWind-Power-Company-Student-Binder.pdf",
+  "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf",
   "assets/guides/CIRC-Quick-Draw-Observations.pdf",
   "app.css",
   "arcade.html",

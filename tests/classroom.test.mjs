@@ -64,6 +64,26 @@ test('future lessons retain their existing safety, prep and fallback content',()
     assert.equal(lesson.fallback,original.fallback);
   }
 });
+test('all eight KidWind lessons carry the student binder and a teacher-only matching guide', () => {
+  const studentPdf = 'assets/guides/KidWind-Power-Company-Student-Binder.pdf';
+  const guidePdf = 'assets/guides/KidWind-Power-Company-Teacher-Guide.pdf';
+  const observed = new Set();
+  for(const [playbook, first] of [['a', 10], ['b', 11]]) {
+    for(let meeting = first; meeting < first + 4; meeting++) {
+      const lesson = classroomSelection(new URLSearchParams({playbook, grade:5, meeting})).lesson;
+      const resources = lesson.resources;
+      assert.ok(resources.find(r=>r.url===studentPdf && !r.teacherOnly), lesson.ref);
+      assert.ok(resources.find(r=>r.url===guidePdf && r.teacherOnly), lesson.ref);
+      assert.equal(resources.filter(r=>r.url===studentPdf).length,1);
+      assert.ok(resources.find(r=>r.url.startsWith('assets/handouts/')), 'preserve original activity sheets');
+      observed.add(lesson.ref);
+    }
+  }
+  assert.equal(observed.size,8);
+  for (const lesson of classroomLessons(5).slice(3,7)) assert.ok(lesson.resources.some(r=>r.url===studentPdf));
+  assert.ok(classroomLessons(6).every(lesson=>!lesson.resources.some(r=>r.url===studentPdf)));
+});
+
 test('student link selects exact grade and visit without inventing a completed class',()=>{
   assert.equal(classroomSelection('?grade=5&visit=1').lesson.ref,'classroom:quick-draw');
   assert.equal(classroomSelection('?grade=6&visit=2').lesson.ref,'year:tank-listen');

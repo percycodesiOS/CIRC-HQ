@@ -446,6 +446,11 @@ export function lessonTitleForRef(ref) {
   return getReplicaLessonChoice(id)?.title ?? "";
 }
 
+export const KIDWIND_BINDER = freeze([
+  { label: "Power company student binder (PDF)", url: "assets/guides/KidWind-Power-Company-Student-Binder.pdf", description: "Design your original company logo, file your rotor sketches and record real test results in one binder." },
+  { label: "Power company teacher guide (PDF)", url: "assets/guides/KidWind-Power-Company-Teacher-Guide.pdf", description: "Print and prepare the packet, run the station and check each team's engineering evidence.", teacherOnly: true }
+]);
+
 export const STATION_GUIDES = freeze([
   { label: "Open MYnecraft", url: "https://percycodesios.github.io/CyberGrader.io/game/mynecraft.html", description: "Keep your existing world. Choose Creative, then the PLAY AS button. Follow the block-building and save steps below." },
   { label: "Station week student packet (PDF)", url: "assets/guides/CIRC-Station-Week-Student-Packet.pdf", description: "Project steps, a group check and a short reflection." },
@@ -483,7 +488,7 @@ export function getLessonForRef(ref) {
     const exit = steps.filter(step => step.kind === "exit").flatMap(step => step.directions);
     base = {
       title: source.title,
-      resources: [...(source.resources ?? []), ...(id === "circ-station-rotation" ? STATION_GUIDES : [])].map(resource => ({ ...resource })),
+      resources: [...(id.startsWith("kidwind-") ? KIDWIND_BINDER : []), ...(source.resources ?? []), ...(id === "circ-station-rotation" ? STATION_GUIDES : [])].map(resource => ({ ...resource })),
       goal: source.objective,
       materials: [...source.materials],
       safety: source.safety,

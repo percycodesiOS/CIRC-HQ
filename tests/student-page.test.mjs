@@ -193,6 +193,15 @@ test("a split meeting asks for the grade and a flex meeting defaults to catch up
   assert.match(textOf(flex.root), /Catch up and finish/);
 });
 
+test("both KidWind paths show the printable binder without the teacher guide", () => {
+  for (const query of ["?playbook=a&meeting=10&grade=5", "?playbook=b&meeting=11&grade=5"]) {
+    const { root } = renderStudent(query);
+    const urls = findAll(root, node => node.tagName === "a").map(node => node.getAttribute("href"));
+    assert.ok(urls.includes("assets/guides/KidWind-Power-Company-Student-Binder.pdf"));
+    assert.ok(!urls.includes("assets/guides/KidWind-Power-Company-Teacher-Guide.pdf"));
+  }
+});
+
 test("Learn together carries the selected curriculum and keeps supplemental activities on their own page", () => {
   for (const [query, target] of [
     ["", "classroom.html?playbook=a"],
