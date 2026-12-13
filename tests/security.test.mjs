@@ -422,6 +422,13 @@ test("public server manifest is an exact reviewed allowlist", () => {
   "assets/teaching/skate-park.webp",
   "assets/teaching/cardboard-class-screen.webp",
   "assets/teaching/cardboard-build-step.webp",
+  "assets/teaching/class-board-1.webp",
+  "assets/teaching/class-board-2.webp",
+  "assets/teaching/class-board-3.webp",
+  "assets/teaching/class-board-4.webp",
+  "assets/teaching/class-board-5.webp",
+  "assets/teaching/class-board-6.webp",
+  "assets/teaching/class-board-7.webp",
   "assets/teaching/lesson-picker.webp",
   "assets/teaching/student-controls.webp",
   "assets/teaching/tank-sketch.webp",
@@ -628,7 +635,8 @@ test("reviewed visual assets are exact and opaque files fail closed", async (con
   const stationDisplayFontCount = 1;
   const morningAnnouncementsImageCount = 1;
   const kidWindBinderFileCount = 4;
-  const lockedAssets = kidWindBinderFileCount + morningAnnouncementsImageCount + stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
+  const classBoardPhotoCount = 7;
+  const lockedAssets = kidWindBinderFileCount + morningAnnouncementsImageCount + stationDisplayFontCount + 16 + 4 + 3 + 13 + 4 + classBoardPhotoCount + wrightAirplaneImageCount + realOrFakeImageCount + HANDOUT_FILES.length + STEP_IMAGE_FILES.length;
   assert.deepEqual(await verifier.inspectAssetLocks(ROOT), { ok: true, count: lockedAssets });
 
   const repository = await mkdtemp(path.join(os.tmpdir(), "circ-hq-asset-lock-"));

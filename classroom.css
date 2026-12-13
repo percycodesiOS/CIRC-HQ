@@ -220,6 +220,13 @@
   .paper-step-figure { margin: .4em 0; break-inside: avoid; max-width: 105mm; }
   .paper-step-figure img { display: block; width: 100%; }
 }
+.class-gallery { border-top: 8px solid #f28c28; }
+.class-gallery h2 { margin: 0 0 .3rem; }
+.class-gallery > p { margin: 0 0 .9rem; }
+.class-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; align-items: start; }
+.class-gallery-photo { margin: 0; max-width: none; }
+.class-gallery-photo .picture-zoom img { aspect-ratio: 4 / 5; object-fit: cover; }
+.class-gallery-photo figcaption { margin-top: .35rem; font-size: .92rem; line-height: 1.35; }
 .table-quick-links, .table-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 14px 0; }
 .table-quick-links a, .chooser .table-choice { display: inline-block; padding: 10px 16px; border: 2px solid #25476b; border-radius: 12px; background: #fff; color: #153653; font-weight: 800; }
 .table-quick-links a:hover, .chooser .table-choice:not(:disabled):hover { background: #edf6fc; }

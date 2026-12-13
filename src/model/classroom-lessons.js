@@ -20,6 +20,24 @@ export function classroomTeachingVisual(ref) {
   if (ref==='classroom:tank-kickoff' || ref==='year:tank-notice') return {file:'tank-sketch.webp',title:'Model a labeled idea sketch',caption:'This example comes from the actual first-idea lesson. Point to the raised edge, identify who it helps, and explain how you would test whether the pencil stays put.'};
   return null;
 }
+// Real classroom photos of finished student work. Each photo shows the build only: no students, names or faces.
+const classPhoto = (number, title, alt, caption) => ({ src:`assets/teaching/class-board-${number}.webp`, title, alt, caption });
+const CARDBOARD_CLASS_GALLERY = {
+  title:'Real boards from our class',
+  note:'Students built these 3D tic-tac-toe boards with slots, plastic screws and brackets. Tap a photo to make it bigger. What would you try on yours?',
+  photos:[
+    classPhoto(1,'Plain cardboard board, corner view','A plain brown cardboard 3D tic-tac-toe board standing on a white table, seen from one corner. Two upright pieces cross two flat pieces, with orange plastic screws at the joins.','Four slotted pieces slide together. Orange screws hold the joins tight.'),
+    classPhoto(2,'Plain cardboard board, front view','The same plain cardboard board seen from the front. The crossing pieces make a tic-tac-toe grid shape that stands by itself.','Look for the tic-tac-toe grid. It stands up by itself.'),
+    classPhoto(3,'Red box board, corner view','A 3D tic-tac-toe board cut from a red printed box, standing on a wooden table. Orange plastic brackets and blue screws hold the pieces where they cross.','This team reused a printed box and added orange brackets where the pieces cross.'),
+    classPhoto(4,'Red box board, bracket side','The red box board turned to show three orange brackets with blue screws along one side.','Brackets on this side keep the walls straight.'),
+    classPhoto(5,'Red box board, front view','The red box board seen from the front. Two upright pieces and two flat pieces make a tic-tac-toe grid with open spaces.','From the front you can see every space in the grid.'),
+    classPhoto(6,'Red box board, standing tall','The red box board standing by itself in the middle of a wooden table with nothing holding it up.','It stands with no hands. That is the test for a strong join.'),
+    classPhoto(7,'Red box board, lying flat','The red box board lying on its side on a wooden table, showing the crossing walls and brackets from above.','Lay it down and look from above. You can see how the pieces cross.')
+  ]
+};
+export function classroomClassGallery(ref) {
+  return ref==='year:circ-cardboard' ? CARDBOARD_CLASS_GALLERY : null;
+}
 export const TANK_INTRO = 'CIRC Tank is our invention project. Notice a small problem, design an idea that helps someone, test it, and improve it. Today is only the beginning: brainstorm, make one labeled sketch, and give Mr. Macek a 30-second elevator pitch.';
 
 const step = (label, minutes, directions, teacherDirections = []) => ({ label, minutes, directions, teacherDirections });

@@ -1,7 +1,7 @@
 import { classroomEntryIntent, renderClassroomStart } from './classroom-start.js';
 import { boundRoomForLesson, readRoomPlace, saveRoomPlace, withRoomContext } from './model/classroom-resume.js';
 import { CLASSROOM_INTRO, TANK_INTRO, basketVisit, classroomSelection, classroomPath,
-  classroomPlaybookPath, classroomLessonPath, classroomStartPath, classroomTiming, classroomPost, classroomTeachingVisual, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
+  classroomPlaybookPath, classroomLessonPath, classroomStartPath, classroomTiming, classroomPost, classroomTeachingVisual, classroomClassGallery, CLASS_SCREEN_VISUAL } from './model/classroom-lessons.js';
 import { buildStudentLink, KIDWIND_BINDER } from './model/playbooks.js';
 import { browserPictureUrl, stepVisualsFor, finishedVisualFor } from './model/step-visuals.js';
 import { paperStepVisuals } from './model/paper-step-visuals.js';
@@ -182,9 +182,17 @@ function currentStepPanel(lesson) {
     h('section',{id:'step-card',className:'card step-card','aria-label':'Current lesson step'}),
     h('div',{className:'step-actions'},button('← Back','previous'),button('Next step →','next',lesson.playbook?'lesson-action':'primary')));
 }
+function classGallery(lesson, className = 'card') {
+  const gallery = classroomClassGallery(lesson.ref);
+  if (!gallery) return null;
+  return h('section', {className:className+' class-gallery screen-only', 'aria-label':gallery.title},
+    title(gallery.title), p(gallery.note),
+    h('div', {className:'class-gallery-grid'}, gallery.photos.map(photo => actionFigure(photo, 'class-gallery-photo'))));
+}
 function studentView(lesson) {
   return h('div',{},h('div',{className:'layout'},h('div',{},
     currentStepPanel(lesson),
+    classGallery(lesson),
     details('What is CIRC HQ?',p(CLASSROOM_INTRO),lesson.ref==='classroom:tank-kickoff'?p(TANK_INTRO):null),
     lesson.bladeGuide ? details(lesson.bladeGuide.title, actionFigure(lesson.bladeGuide.picture), list(lesson.bladeGuide.directions)) : null,
     details(`All ${lesson.steps.length} steps at a glance`,outline(lesson)),
@@ -261,6 +269,7 @@ function teacherView(lesson) {
         ] : details('Classroom links and materials',resources(lesson)),details('Introduce CIRC HQ itself',p(CLASSROOM_INTRO))),
       lesson.bladeGuide ? h('section',{className:'card wide', id:'blade-guide'},title(lesson.bladeGuide.title),actionFigure(lesson.bladeGuide.picture,'teacher-step-figure'),list(lesson.bladeGuide.directions)) : null,
       skillVisual?h('section',{className:'card wide'},title(skillVisual.title),teachingFigure(skillVisual)):null,
+      classGallery(lesson,'card wide'),
       h('section',{className:'card wide'},title(`3. Full lesson guide · ${lesson.minutes} minutes`),lesson.steps.map((item,index)=>h('section',{className:'teacher-step'},
         h('h3',{},h('span',{},`${index+1}. ${item.label}`),h('span',{className:'timing'},`${item.minutes} min`)),
         actionFigure(stepVisuals[index], 'teacher-step-figure'), list(item.directions),

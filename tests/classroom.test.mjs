@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost } from '../src/model/classroom-lessons.js';
+import { classroomLessons, classroomSelection, classroomPath, classroomPlaybookPath, classroomLessonPath, classroomPost, classroomClassGallery } from '../src/model/classroom-lessons.js';
 import { getLessonForRef, getPlaybook, resolveMeeting } from '../src/model/playbooks.js';
 import { countUnsafeRuntimeLinks } from '../scripts/verify-public.mjs';
 import { boardChallenge, tableCheckpoints } from '../src/model/table-projects.js';
@@ -234,4 +234,25 @@ test('only the exact new classroom and Quick Draw destinations are approved',()=
   assert.equal(countUnsafeRuntimeLinks('https://percycodesios.github.io/CIRC-HQ/'),0);
   assert.equal(countUnsafeRuntimeLinks('https://quickdraw.withgoogle.com.evil.example/'),1);
   assert.equal(countUnsafeRuntimeLinks('https://percycodesios.github.io/other-private-app/'),1);
+});
+
+test('the cardboard lesson shows seven real class photos with no camera data', () => {
+  const gallery = classroomClassGallery('year:circ-cardboard');
+  assert.equal(gallery.photos.length, 7);
+  assert.equal(new Set(gallery.photos.map(photo => photo.src)).size, 7);
+  for (const photo of gallery.photos) {
+    assert.match(photo.src, /^assets\/teaching\/class-board-[1-7]\.webp$/);
+    for (const field of ['title', 'alt', 'caption']) assert.ok(photo[field]?.trim(), photo.src + ' needs ' + field);
+    const bytes = readFileSync(new URL('../' + photo.src, import.meta.url));
+    assert.equal(bytes.subarray(0, 4).toString('latin1'), 'RIFF', photo.src);
+    assert.equal(bytes.subarray(8, 12).toString('latin1'), 'WEBP', photo.src);
+    // A plain lossy WebP has no extended header, so it cannot carry EXIF, GPS or XMP data from the camera.
+    assert.equal(bytes.subarray(12, 16).toString('latin1'), 'VP8 ', photo.src + ' must be re-encoded without metadata');
+    assert.ok(!bytes.includes(Buffer.from('EXIF')) && !bytes.includes(Buffer.from('XMP ')), photo.src);
+    assert.ok(bytes.length < 200000, photo.src + ' should stay small for school devices');
+  }
+  assert.equal(classroomClassGallery('year:kidwind-lift'), null);
+  const ui = readFileSync(new URL('../src/classroom.js', import.meta.url), 'utf8');
+  assert.match(ui, /classGallery\(lesson\)/);
+  assert.match(ui, /classGallery\(lesson,'card wide'\)/);
 });
