@@ -140,6 +140,7 @@ export function renderClassroomStart({root, h, teacher, intent, navigate = path 
       grade === 5 ? el('section',{'aria-label':'Grade 5 KidWind binder'},el('h3',{},'Grade 5 KidWind'),
         el('p',{},KIDWIND_EVENT),el('ul',{},KIDWIND_BINDER.filter(item=>teacher || !item.teacherOnly).map(item=>el('li',{},a(item.label,item.url))))) : null,
       el('ul',{},grade === 6 ? [
+        el('li',{},a('CIRC Tank: Build Day 1 (Start Here)','circ-tank.html'+(teacher?'?from=guide':''))),
         el('li',{},a('Brainstorm your invention',classroomPlaybookPath(6,10,teacher))),
         el('li',{},a('Start your first idea',classroomPlaybookPath(6,7,teacher))),
         el('li',{},a('Start Basket Build',classroomPath(6,basketVisit,teacher))),

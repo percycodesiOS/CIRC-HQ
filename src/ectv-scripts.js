@@ -76,15 +76,15 @@ setInterval(() => refreshScriptDates(), 60_000);
   const anchorBtn = document.getElementById('btn-view-anchor');
   const producerBtn = document.getElementById('btn-view-producer');
   const note = document.getElementById('ectv-view-note');
-  if (!anchorBtn || !producerBtn) return;
+  if (!document.body || !anchorBtn || !producerBtn || anchorBtn === status || note === status) return;
 
   function applyViewMode(mode, persist) {
     const isProducer = mode === 'producer';
-    document.body.classList.toggle('ectv-anchor-view', !isProducer);
-    anchorBtn.classList.toggle('is-active', !isProducer);
-    producerBtn.classList.toggle('is-active', isProducer);
-    anchorBtn.setAttribute('aria-pressed', String(!isProducer));
-    producerBtn.setAttribute('aria-pressed', String(isProducer));
+    document.body?.classList?.toggle('ectv-anchor-view', !isProducer);
+    anchorBtn?.classList?.toggle('is-active', !isProducer);
+    producerBtn?.classList?.toggle('is-active', isProducer);
+    anchorBtn?.setAttribute?.('aria-pressed', String(!isProducer));
+    producerBtn?.setAttribute?.('aria-pressed', String(isProducer));
     if (note) {
       note.textContent = isProducer
         ? 'Producer / Teacher View is ON: yellow camera, ATEM, and setup cues are visible.'
@@ -103,6 +103,6 @@ setInterval(() => refreshScriptDates(), 60_000);
   } catch {}
   applyViewMode(initial, false);
 
-  anchorBtn.addEventListener('click', () => applyViewMode('anchor', true));
-  producerBtn.addEventListener('click', () => applyViewMode('producer', true));
+  anchorBtn?.addEventListener?.('click', () => applyViewMode('anchor', true));
+  producerBtn?.addEventListener?.('click', () => applyViewMode('producer', true));
 })();

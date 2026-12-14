@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13161d">
+  <title>CIRC HQ | Grade 6 CIRC Tank - Build Day 1</title>
+  <link rel="icon" href="assets/icons/sv-interlock.png">
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171c26;
+      --surface-2: #1f2735;
+      --line: #2d3b50;
+      --text: #f3f7fc;
+      --muted: #b5c4d8;
+      --blue: #4cc2f5;
+      --blue-deep: #146ca4;
+      --gold: #f5cf46;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 90% 0%, rgba(76, 194, 245, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    a { color: var(--blue); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 19, 26, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--line);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .brand img { width: 32px; height: auto; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: #fff;
+      font: 700 14px/1.2 inherit;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--blue); background: #263246; }
+    .btn.primary { background: var(--blue-deep); border-color: var(--blue); }
+    .btn.gold { background: var(--gold); border-color: #ffe58a; color: #111827; }
+    main { max-width: 1080px; margin: 20px auto 54px; padding: 0 16px; }
+    .hero {
+      background: linear-gradient(135deg, #151b26, #1b2434);
+      border: 2px solid var(--blue);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    }
+    .kicker {
+      display: inline-block;
+      background: rgba(76, 194, 245, 0.16);
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.1; color: #fff; }
+    .hero p.lead { margin: 0; font-size: clamp(17px, 2.2vw, 21px); color: #dce9f7; max-width: 820px; }
+    .timer-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #0d1118;
+      border: 1.5px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .timer-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      cursor: pointer;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font: 700 13px/1.2 inherit;
+    }
+    .preset-btn.is-active, .preset-btn:hover { border-color: var(--blue); color: #fff; background: #14324c; }
+    .timer-readout { display: flex; align-items: center; gap: 10px; }
+    #timer-display {
+      font-size: 28px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      min-width: 88px;
+      text-align: center;
+    }
+    .teacher-panel {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #1c1a10;
+      border: 2px solid var(--gold);
+      color: #fef3c7;
+    }
+    .teacher-panel[hidden] { display: none; }
+    .teacher-panel h2 { margin: 0 0 8px; font-size: 18px; color: var(--gold); }
+    .teacher-panel ul { margin: 6px 0 12px; padding-left: 20px; }
+    .teacher-panel li { margin: 4px 0; }
+    .steps { display: grid; gap: 18px; margin-top: 22px; }
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-left: 8px solid var(--blue);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .step-card.green { border-left-color: var(--green); }
+    .step-card.gold { border-left-color: var(--gold); }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .step-card.green .step-badge { color: #4ade80; }
+    .step-card.gold .step-badge { color: var(--gold); }
+    .step-time {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+    }
+    .step-card h2 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 29px); color: #fff; line-height: 1.15; }
+    .step-list { margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.55; color: #e8f1fb; }
+    .step-list li { margin: 7px 0; }
+    .step-list strong { color: #fff; }
+    .frame-box {
+      margin-top: 12px;
+      background: #0d121a;
+      border: 1.5px dashed var(--blue);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+    .safety-box {
+      margin-top: 12px;
+      background: #2b1418;
+      border: 1.5px solid var(--red);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 16px;
+      color: #fecaca;
+    }
+    .visual {
+      background: #0c1017;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .visual svg { width: 100%; height: auto; max-height: 210px; display: block; }
+    .visual figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
+    @media (max-width: 780px) {
+      .step-card { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .timer-bar, .teacher-panel { display: none !important; }
+      body { background: #fff; color: #111; }
+      .hero, .step-card { background: #fff; color: #111; border-color: #111; box-shadow: none; break-inside: avoid; }
+      .hero h1, .hero p.lead, .step-card h2, .step-list, .step-list strong { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" data-chooser-return href="classroom.html?playbook=a&amp;grade=6">
+        <img src="assets/icons/sv-interlock-transparent.png" alt="">
+        <span>CIRC HQ &middot; Grade 6 CIRC Tank</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" id="toggle-teacher" class="btn gold" aria-expanded="false">Teacher Check</button>
+        <button type="button" onclick="window.print()" class="btn">Print Sheet</button>
+        <a class="btn primary" data-chooser-return href="classroom.html?playbook=a&amp;grade=6">Back to CIRC HQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="kicker">Grade 6 &middot; Day 5 Build Launch</span>
+      <h1>CIRC Tank: Time to Build!</h1>
+      <p class="lead">You brainstormed last week. Today is simple: <strong>pick ONE idea</strong>, draw a <strong>3-label sketch</strong>, get Mr. Macek's <strong>green light</strong>, and build <strong>Version 1</strong>.</p>
+
+      <div class="timer-bar" aria-label="Class step timer">
+        <div class="timer-presets">
+          <button type="button" class="preset-btn is-active" data-min="3">Step 1: Pick (3m)</button>
+          <button type="button" class="preset-btn" data-min="5">Step 2: Sketch (5m)</button>
+          <button type="button" class="preset-btn" data-min="20">Step 4: Build V1 (20m)</button>
+          <button type="button" class="preset-btn" data-min="5">Step 5: Test &amp; Pack (5m)</button>
+        </div>
+        <div class="timer-readout">
+          <output id="timer-display">03:00</output>
+          <button type="button" id="timer-start" class="btn primary">Start</button>
+          <button type="button" id="timer-reset" class="btn">Reset</button>
+        </div>
+      </div>
+
+      <aside id="teacher-panel" class="teacher-panel" hidden>
+        <h2>Mr. Macek's 15-Second Green-Light Check</h2>
+        <ul>
+          <li><strong>1. One clear job:</strong> Can they point to the working part in 1 sentence?</li>
+          <li><strong>2. Real first material:</strong> Cardboard + tape, craft supplies, Makey Makey, or Tinkercad base shape ready today?</li>
+          <li><strong>3. Zero perfection trap:</strong> Remind them Version 1 should be ugly and fast so they can test it before decorating.</li>
+        </ul>
+        <button type="button" id="copy-teams-post" class="btn gold">Copy Teams Post for Grade 6</button>
+        <span id="copy-status" style="margin-left:10px;font-size:14px;"></span>
+      </aside>
+    </section>
+
+    <div class="steps">
+      <!-- STEP 1 -->
+      <section class="step-card" id="step-1">
+        <div>
+          <div class="step-badge">Step 1 <span class="step-time">3 Minutes</span></div>
+          <h2>Pick ONE Idea</h2>
+          <ol class="step-list">
+            <li>Pull out your brainstorm from last week.</li>
+            <li>Circle <strong>ONE</strong> idea you are building today.</li>
+            <li>Say or write your 1-sentence job:</li>
+          </ol>
+          <div class="frame-box">"Our project helps <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> by <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>."</div>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Three brainstorm bubbles narrowed down to one circled winning idea.">
+            <rect x="10" y="14" width="110" height="44" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="65" y="41" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="700">Idea A</text>
+            <rect x="10" y="72" width="110" height="44" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="65" y="99" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="700">Idea B</text>
+            <rect x="10" y="130" width="110" height="44" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="65" y="157" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="700">Idea C</text>
+            <path d="M132 95 L182 95" stroke="#4cc2f5" stroke-width="5" stroke-linecap="round"/>
+            <path d="M172 84 L186 95 L172 106" fill="none" stroke="#4cc2f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="198" y="42" width="150" height="106" rx="18" fill="#12314a" stroke="#f5cf46" stroke-width="4"/>
+            <text x="273" y="84" text-anchor="middle" fill="#f5cf46" font-size="15" font-weight="900">OUR PICK!</text>
+            <text x="273" y="110" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">1 Clear Job</text>
+            <text x="273" y="132" text-anchor="middle" fill="#bae6fd" font-size="13">Start here today</text>
+          </svg>
+          <figcaption>Stop brainstorming. Circle ONE idea and lock it in.</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-card" id="step-2">
+        <div>
+          <div class="step-badge">Step 2 <span class="step-time">5 Minutes</span></div>
+          <h2>Draw a 3-Label Sketch</h2>
+          <ol class="step-list">
+            <li>Draw <strong>ONE fast box sketch</strong> on paper (doesn't need to look fancy!).</li>
+            <li>Add <strong>3 arrows</strong>:
+              <br><strong>1.</strong> The working part
+              <br><strong>2.</strong> Main material (cardboard, tape, 3D print, etc.)
+              <br><strong>3.</strong> Where the user holds or uses it
+            </li>
+          </ol>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Simple rectangular sketch with 3 labeled arrows showing working part, material, and where the user uses it.">
+            <rect x="70" y="68" width="145" height="72" rx="10" fill="#172538" stroke="#4cc2f5" stroke-width="3.5"/>
+            <rect x="70" y="68" width="145" height="16" rx="4" fill="#f5cf46"/>
+            <line x1="95" y1="112" x2="188" y2="112" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+            <!-- Arrow 1 -->
+            <line x1="205" y1="68" x2="242" y2="38" stroke="#f5cf46" stroke-width="2.5"/>
+            <text x="247" y="42" fill="#f5cf46" font-size="13" font-weight="800">1. Working part</text>
+            <!-- Arrow 2 -->
+            <line x1="215" y1="104" x2="244" y2="96" stroke="#4cc2f5" stroke-width="2.5"/>
+            <text x="249" y="100" fill="#4cc2f5" font-size="13" font-weight="800">2. Material</text>
+            <!-- Arrow 3 -->
+            <line x1="175" y1="140" x2="225" y2="164" stroke="#4ade80" stroke-width="2.5"/>
+            <text x="230" y="168" fill="#4ade80" font-size="13" font-weight="800">3. User spot</text>
+            <text x="142" y="172" text-anchor="middle" fill="#94a3b8" font-size="12">Example: desk tray</text>
+          </svg>
+          <figcaption>Simple boxes + 3 labels = ready to build.</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step-card green" id="step-3">
+        <div>
+          <div class="step-badge">Step 3 <span class="step-time">2 Minutes</span></div>
+          <h2>Get Mr. Macek's Green Light</h2>
+          <ol class="step-list">
+            <li>Hold up your 3-label sketch so Mr. Macek can see it.</li>
+            <li>Tell him in <strong>10 seconds</strong> what you are building first.</li>
+            <li>Wait for a quick <strong>thumbs-up</strong> before grabbing supplies or opening Tinkercad.</li>
+          </ol>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Green light circle with checkmark showing teacher approval before grabbing supplies.">
+            <rect x="132" y="14" width="96" height="162" rx="22" fill="#111827" stroke="#334155" stroke-width="3"/>
+            <circle cx="180" cy="48" r="18" fill="#3f1d21"/>
+            <circle cx="180" cy="95" r="18" fill="#3f3314"/>
+            <circle cx="180" cy="142" r="22" fill="#22c55e" stroke="#86efac" stroke-width="3"/>
+            <path d="M170 142 L177 149 L192 134" fill="none" stroke="#052e16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="250" y="140" fill="#4ade80" font-size="16" font-weight="900">GO BUILD!</text>
+            <text x="250" y="160" fill="#cbd5e1" font-size="13">After quick check</text>
+          </svg>
+          <figcaption>15-second thumbs-up = grab materials and go.</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step-card" id="step-4">
+        <div>
+          <div class="step-badge">Step 4 <span class="step-time">20 Minutes</span></div>
+          <h2>Build Version 1 (Fast &amp; Ugly!)</h2>
+          <ol class="step-list">
+            <li>Build the <strong>working part FIRST</strong> with cardboard and tape (or your base shape in Tinkercad).</li>
+            <li><strong>Skip decorating today!</strong> Make sure it works before making it pretty.</li>
+            <li>Split jobs so <strong>every teammate</strong> builds, cuts, tapes, or tests.</li>
+          </ol>
+          <div class="safety-box"><strong>Safety Rule:</strong> Cardboard cutters, ChompSaw, and hot glue are ONLY for open stations with Mr. Macek's permission. Tape works great at your table!</div>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Comparison showing a rough working prototype is better than a decorated model that does not work.">
+            <rect x="12" y="24" width="154" height="142" rx="14" fill="#271419" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="89" y="54" text-anchor="middle" fill="#fca5a5" font-size="15" font-weight="900">NOT TODAY</text>
+            <rect x="48" y="72" width="82" height="54" rx="8" fill="#a855f7" stroke="#f472b6" stroke-width="3"/>
+            <text x="89" y="103" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Fancy Paint</text>
+            <text x="89" y="150" text-anchor="middle" fill="#fecaca" font-size="13">Pretty, doesn't work</text>
+
+            <rect x="194" y="24" width="154" height="142" rx="14" fill="#0d291d" stroke="#22c55e" stroke-width="3"/>
+            <text x="271" y="54" text-anchor="middle" fill="#4ade80" font-size="15" font-weight="900">YES! BUILD THIS</text>
+            <rect x="228" y="72" width="86" height="54" rx="6" fill="#b4834e" stroke="#f5cf46" stroke-width="3"/>
+            <rect x="255" y="66" width="32" height="12" fill="#e2e8f0" opacity="0.85"/>
+            <text x="271" y="103" text-anchor="middle" fill="#1c1917" font-size="12" font-weight="900">Rough V1</text>
+            <text x="271" y="150" text-anchor="middle" fill="#bbf7d0" font-size="13">Ugly, DOES THE JOB!</text>
+          </svg>
+          <figcaption>Version 1 = cardboard + tape + working job. Decorate later!</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step-card gold" id="step-5">
+        <div>
+          <div class="step-badge">Step 5 <span class="step-time">5 Minutes</span></div>
+          <h2>1-Test Check &amp; Pack Up</h2>
+          <ol class="step-list">
+            <li>Try your Version 1 <strong>ONCE</strong> on the table.</li>
+            <li>Write 2 quick lines on your sketch:
+              <br><strong>+ Worked:</strong> ________________
+              <br><strong>Fix next time:</strong> ________________
+            </li>
+            <li>Put your <strong>name &amp; class</strong> on your project, place it in your class bin, and clean your table.</li>
+          </ol>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Quick exit card with one checkmark for what worked, one note for what to fix next time, and a class storage bin.">
+            <rect x="16" y="22" width="190" height="146" rx="14" fill="#172030" stroke="#f5cf46" stroke-width="2.5"/>
+            <text x="34" y="54" fill="#4ade80" font-size="15" font-weight="900">&#10003; 1 Thing That Worked</text>
+            <line x1="34" y1="74" x2="186" y2="74" stroke="#475569" stroke-width="2"/>
+            <text x="34" y="114" fill="#f5cf46" font-size="15" font-weight="900">&#9881; 1 Thing to Fix Next</text>
+            <line x1="34" y1="134" x2="186" y2="134" stroke="#475569" stroke-width="2"/>
+            <rect x="226" y="56" width="116" height="96" rx="12" fill="#1e293b" stroke="#4cc2f5" stroke-width="3"/>
+            <rect x="242" y="84" width="84" height="36" rx="6" fill="#0f172a" stroke="#4cc2f5" stroke-width="1.5"/>
+            <text x="284" y="106" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CLASS BIN</text>
+            <text x="284" y="140" text-anchor="middle" fill="#94a3b8" font-size="12">Name + Class</text>
+          </svg>
+          <figcaption>1 test, 2 notes, into your class bin = ready for next visit!</figcaption>
+        </figure>
+      </section>
+    </div>
+  </main>
+
+  <script src="src/chooser-return.js" defer></script>
+  <script>
+    (() => {
+      const display = document.getElementById('timer-display');
+      const startBtn = document.getElementById('timer-start');
+      const resetBtn = document.getElementById('timer-reset');
+      const presets = [...document.querySelectorAll('.preset-btn')];
+      let baseSec = 180;
+      let leftSec = baseSec;
+      let timer = null;
+
+      function paint() {
+        const m = String(Math.floor(leftSec / 60)).padStart(2, '0');
+        const s = String(leftSec % 60).padStart(2, '0');
+        display.textContent = m + ':' + s;
+      }
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        startBtn.textContent = 'Start';
+      }
+      presets.forEach(btn => {
+        btn.addEventListener('click', () => {
+          stop();
+          presets.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          baseSec = Number(btn.dataset.min) * 60;
+          leftSec = baseSec;
+          paint();
+        });
+      });
+      startBtn.addEventListener('click', () => {
+        if (timer) { stop(); return; }
+        if (leftSec <= 0) leftSec = baseSec;
+        startBtn.textContent = 'Pause';
+        timer = setInterval(() => {
+          leftSec--;
+          paint();
+          if (leftSec <= 0) {
+            stop();
+            display.textContent = 'TIME!';
+          }
+        }, 1000);
+      });
+      resetBtn.addEventListener('click', () => { stop(); leftSec = baseSec; paint(); });
+
+      const tBtn = document.getElementById('toggle-teacher');
+      const tPanel = document.getElementById('teacher-panel');
+      tBtn.addEventListener('click', () => {
+        const open = tPanel.hidden;
+        tPanel.hidden = !open;
+        tBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const copyBtn = document.getElementById('copy-teams-post');
+      const copyStatus = document.getElementById('copy-status');
+      copyBtn.addEventListener('click', async () => {
+        const msg = "Grade 6 CIRC Tank (Day 5 - Build Day 1!)\n\nToday we move from brainstorming to building Version 1:\n1. Pick ONE idea from last week.\n2. Draw a quick 3-label sketch.\n3. Get Mr. Macek's green light.\n4. Build Version 1 (fast and ugly - working part first!).\n5. Run 1 quick test and pack into your class bin.\n\nOpen today's guide: https://percycodesios.github.io/CIRC-HQ/circ-tank.html";
+        try {
+          await navigator.clipboard.writeText(msg);
+          copyStatus.textContent = 'Copied! Paste right into your Grade 6 CIRC channel in Teams.';
+        } catch {
+          copyStatus.textContent = 'Could not copy automatically. Link: https://percycodesios.github.io/CIRC-HQ/circ-tank.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
