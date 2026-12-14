@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#102b50">
-<title>ECTV - Today's scripts</title><link rel="icon" href="assets/icons/sv-interlock.png"><link rel="stylesheet" href="ectv-scripts.css?v=20261213-anchor"><script src="src/ectv-scripts.js?v=20261213-anchor" defer></script></head>
+<title>ECTV - Today's scripts</title><link rel="icon" href="assets/icons/sv-interlock.png"><link rel="stylesheet" href="ectv-scripts.css?v=20261214-liveboard"><script src="src/ectv-scripts.js?v=20261214-liveboard" defer></script></head>
 <body class="ectv-anchor-view"><header class="reading-header"><a href="ectv.html"><img src="assets/ectv/ECTV-Logo-Transparent.png" alt="ECTV"></a><div><h1>Today's scripts</h1><p>Open your day. Find your job. You're ready.</p></div></header>
 <main><p id="script-date-status" role="status">Script dates: October 12, 2026-June 4, 2027.</p><a id="today-jump" class="today-jump" hidden>Open today's script</a>
 <div id="ectv-view-bar" class="ectv-view-bar" role="region" aria-label="Script reading mode">
@@ -9,6 +9,58 @@
     <button type="button" id="btn-view-producer" class="ectv-view-btn" data-view-mode="producer" aria-pressed="false">Producer / Teacher View (Show Yellow Cues)</button>
   </div>
   <p id="ectv-view-note" class="ectv-view-note">Anchor View is ON: all yellow producer notes are hidden so anchors only read their spoken lines.</p>
+</div>
+<section id="ectv-live-board" class="ectv-live-board" data-ectv-readability="producer" aria-label="Producer live show board">
+  <h2>Producer Live Show Board (Hidden in Anchor View)</h2>
+  <div class="ectv-live-grid">
+    <div class="ectv-live-panel">
+      <h3>How Many Bows: Live Dollars Raised</h3>
+      <div class="ectv-live-row">
+        <label>Dollars raised ($)<input id="live-bows-dollars" type="number" min="0" step="1" placeholder="e.g. 125"></label>
+        <label>Guesses (optional)<input id="live-bows-guesses" type="number" min="0" step="1" placeholder="e.g. 160"></label>
+      </div>
+      <div class="ectv-live-row">
+        <button type="button" id="live-bows-save">Update Script Total</button>
+        <button type="button" id="live-bows-clear" class="is-secondary">Clear</button>
+      </div>
+      <p id="live-bows-status" class="ectv-live-status">Enter today's running total from the Bows Excel sheet to update every anchor script automatically.</p>
+    </div>
+    <div class="ectv-live-panel">
+      <h3>SV3 Store Student Shout-Out (No Awkward Silence!)</h3>
+      <div class="ectv-live-row">
+        <label>Homeroom Teacher<input id="live-shout-teacher" type="text" placeholder="e.g. Mrs. Kamicker"></label>
+        <label>Student First + Initial<input id="live-shout-student" type="text" placeholder="e.g. Grayson W."></label>
+      </div>
+      <div class="ectv-live-row">
+        <label>Student Choice (pick 10s before air)
+          <select id="live-shout-mode">
+            <option value="move">1. Signature Move (Zero Talking Needed)</option>
+            <option value="question">2. 1-Word Lightning Question</option>
+            <option value="cheer">3. Co-Anchor "Go Raiders!" Cheer</option>
+          </select>
+        </label>
+        <label id="live-shout-question-wrap" hidden>Lightning Question
+          <select id="live-shout-question">
+            <option value="Pizza or tacos?">Pizza or tacos?</option>
+            <option value="Dogs or cats?">Dogs or cats?</option>
+            <option value="What is your favorite video game?">Favorite video game?</option>
+            <option value="Winter or summer?">Winter or summer?</option>
+          </select>
+        </label>
+      </div>
+      <div class="ectv-live-row">
+        <button type="button" id="live-shout-save">Show Shout-Out Card</button>
+        <button type="button" id="live-shout-clear" class="is-secondary">Clear After Show</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="ectv-live-shoutout-banner" class="ectv-shoutout-live" hidden>
+  <p class="ectv-shoutout-head">ANCHOR 1 · SV3 STORE STUDENT SHOUT-OUT</p>
+  <div class="ectv-shoutout-body" data-ectv-readability="spoken">
+    <p id="ectv-live-shoutout-line" style="margin:0;"></p>
+    <p id="ectv-live-shoutout-tip" class="ectv-shoutout-tip" data-ectv-readability="producer"></p>
+  </div>
 </div>
 <div id="ectv-reading-script" style="width:100%;box-sizing:border-box;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;background:#fffaf1;padding:clamp(14px,3vw,28px);color:#102b50;line-height:1.5;">
 <div class="script-intro"><p><a href="ectv.html">Back to ECTV</a></p>
@@ -4547,7 +4599,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Turn in your original yearbook cover art today. Results are planned for January fourth.</div>
@@ -4559,6 +4611,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Our optional Holiday Cheer week starts tomorrow. You can wear blue or white for Winter Wonderland.</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>
@@ -4659,7 +4716,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">On Friday, fifth-grade band is scheduled to play during arrival. You can bring spare change for local food banks if you’d like.</div>
@@ -4667,6 +4724,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Happy Winter Wonderland Day! Blue and white are today’s colors. Tomorrow is Pajama Day. School-appropriate pajamas or comfy clothes are welcome. Joining in is up to you.</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>
@@ -4767,7 +4829,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Listen for fifth-grade band at arrival tomorrow for Deck the Halls with Music. If you like, drop spare change into an instrument case to help local food banks.</div>
@@ -4775,6 +4837,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Happy Pajama Day! Tomorrow is Comfy, Cozy Day. You can join in with a favorite sweater or sweatshirt.</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>
@@ -4875,7 +4942,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Check the performance before air. If it was canceled, skip the band line. Don’t announce an outcome without confirmation.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
@@ -4884,6 +4951,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Happy Comfy, Cozy Day! Monday is Don’t Be a Grinch Day. Wear green, dress as the Grinch or surprise someone with a kind act. It’s your choice!</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>
@@ -4989,7 +5061,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Tomorrow we leave one hour early. Parent pickup is at 2:15 and buses leave at 2:25. There’s no activity bus. Check your ride home tonight.</div>
@@ -4997,6 +5069,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Today is Don’t Be a Grinch Day. Green is optional. Kindness goes with everything! Tomorrow is Tree Topper Day. You can wear a hat or headband.</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>
@@ -5097,7 +5174,7 @@
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Thank you. You may be seated.</div>
 </div>
-<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER:</strong> Stay on anchors. Anchor 1 reads the announcements.</mark></p>
+<p style="padding: 0; background: transparent; color: #302a00; font-size: 16px; line-height: 1.5; background-color: transparent; border: 0; border-left: 0; border-radius: 0; margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Keep mics live! Punch <strong>ATEM 2 (Slide Tray)</strong> for any school flyer or announcement graphic while Anchor 1 and Anchor 2 read, then punch back to <strong>ATEM 1 (Cameras)</strong> when done.</mark></p>
 <div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">
@@ -5108,6 +5185,11 @@
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2</p>
 <div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken">Happy Tree Topper Day! A hat or headband is optional. Can you spot two that match?</div>
+</div>
+<p style="margin: 12px 0;" data-ectv-readability="producer"><mark style="background: #fff176; color: #302a00; padding: 1px 3px; font-size: 16px; line-height: 1.5;" data-ectv-cue="true"><strong>PRODUCER / BOARD CUE:</strong> Punch <strong>ATEM 2 -> Bows Update (U)</strong> (or Bows Flyer <strong>B</strong>) while Anchor 1 reads the running total below. If you have an <strong>SV3 Winning Row graphic (G)</strong> or an <strong>SV3 Store Student Shout-Out</strong> today, run it right here before Lunch, then cut back to <strong>ATEM 1</strong>.</mark></p>
+<div style="margin: 18px 0; border: 2px solid #1768a2; border-left: 12px solid #1768a2; border-radius: 10px; background: #ffffff;">
+<p style="margin: 0; padding: 8px 14px; background: #1768a2; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 1 · HOW MANY BOWS UPDATE</p>
+<div style="padding: 14px 16px; font-size: 30px; line-height: 1.6; color: #152939;" data-ectv-readability="spoken" data-ectv-bows-spoken="true">Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.</div>
 </div>
 <div style="margin: 18px 0; border: 2px solid #26704d; border-left: 12px solid #26704d; border-radius: 10px; background: #ffffff;">
 <p style="margin: 0; padding: 8px 14px; background: #26704d; color: #ffffff; font-size: 20px; font-weight: bold;">ANCHOR 2 · LUNCH</p>

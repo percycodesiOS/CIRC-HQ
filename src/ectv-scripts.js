@@ -106,3 +106,132 @@ setInterval(() => refreshScriptDates(), 60_000);
   anchorBtn?.addEventListener?.('click', () => applyViewMode('anchor', true));
   producerBtn?.addEventListener?.('click', () => applyViewMode('producer', true));
 })();
+
+// Producer Live Show Board: Bows raised dollar readout + SV3 Store Student Shout-Out card (local browser storage only; zero student PII in repo).
+(() => {
+  const BOWS_KEY = 'ectv-bows-live-v1';
+  const SHOUT_KEY = 'ectv-shoutout-live-v1';
+  const board = document.getElementById('ectv-live-board');
+  if (!document.body || !board || board === status) return;
+
+  const dollarsIn = document.getElementById('live-bows-dollars');
+  const guessesIn = document.getElementById('live-bows-guesses');
+  const bowsSave = document.getElementById('live-bows-save');
+  const bowsClear = document.getElementById('live-bows-clear');
+  const bowsStatus = document.getElementById('live-bows-status');
+
+  const teacherIn = document.getElementById('live-shout-teacher');
+  const studentIn = document.getElementById('live-shout-student');
+  const modeIn = document.getElementById('live-shout-mode');
+  const questionIn = document.getElementById('live-shout-question');
+  const questionWrap = document.getElementById('live-shout-question-wrap');
+  const shoutSave = document.getElementById('live-shout-save');
+  const shoutClear = document.getElementById('live-shout-clear');
+  const shoutCard = document.getElementById('ectv-live-shoutout-banner');
+  const shoutLine = document.getElementById('ectv-live-shoutout-line');
+  const shoutTip = document.getElementById('ectv-live-shoutout-tip');
+
+  function formatMoney(raw) {
+    const num = Number(String(raw || '').replace(/[^0-9.]/g, ''));
+    if (!Number.isFinite(num) || num <= 0) return '';
+    return Number.isInteger(num) ? '$' + num.toLocaleString('en-US') : '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function applyBows(data) {
+    const money = formatMoney(data && data.dollars);
+    const guesses = Number(String((data && data.guesses) || '').replace(/[^0-9]/g, ''));
+    const guessPart = Number.isFinite(guesses) && guesses > 0 ? ` with ${guesses.toLocaleString('en-US')} guesses entered` : '';
+    const spoken = money
+      ? `How Many Bows update! So far, Ehrman Crest has raised ${money}${guessPart}! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.`
+      : `Don't forget our How Many Bows contest! Bring $1 for one guess or $5 for seven guesses for a chance to win a Grinch plushie and a free bundtlet.`;
+    document.querySelectorAll('[data-ectv-bows-spoken="true"]').forEach(el => {
+      el.textContent = spoken;
+    });
+    if (bowsStatus) {
+      bowsStatus.textContent = money
+        ? `Live on script: ${money}${guessPart}. Punch ATEM 2 (U) to show the Bows graphic while anchors read.`
+        : 'Enter today\'s running total from the Bows Excel sheet to update every anchor script automatically.';
+    }
+  }
+
+  function applyShoutout(data) {
+    const teacher = (data && data.teacher || '').trim();
+    const student = (data && data.student || '').trim();
+    const mode = (data && data.mode) || 'move';
+    const question = (data && data.question) || 'Pizza or tacos?';
+    if (questionWrap) questionWrap.hidden = mode !== 'question';
+    if (!shoutCard || !shoutLine) return;
+    if (!student) {
+      shoutCard.hidden = true;
+      return;
+    }
+    const room = teacher ? `From ${teacher}'s homeroom, it's ${student}! ` : `Welcome to ${student}! `;
+    let ending = '';
+    let tip = '';
+    if (mode === 'move') {
+      ending = `${student}, thank you for your purchase of a shout-out! Hit us with your signature move on camera!`;
+      tip = 'PRODUCER: No talking needed for the student. Hold Camera 1 for 3 seconds while they do a peace sign, flex, dab, or thumbs-up, then cheer!';
+    } else if (mode === 'question') {
+      ending = `${student}, thank you for your purchase of a shout-out! Quick 1-word question before you go: ${question}`;
+      tip = 'PRODUCER: Hold Camera 1 and mic for a quick 1-word answer, then Anchor 2 says "Awesome choice, thanks for stopping by!"';
+    } else {
+      ending = `${student}, thank you for your purchase of a shout-out! Help us out: on three, give us a big "Go Raiders!" One, two, three... GO RAIDERS!`;
+      tip = 'PRODUCER: Anchors and guest shout "Go Raiders!" together on three so nobody feels put on the spot alone.';
+    }
+    shoutLine.textContent = room + ending;
+    if (shoutTip) shoutTip.textContent = tip;
+    shoutCard.hidden = false;
+  }
+
+  try {
+    const savedBows = JSON.parse(localStorage.getItem(BOWS_KEY) || 'null');
+    if (savedBows) {
+      if (dollarsIn) dollarsIn.value = savedBows.dollars || '';
+      if (guessesIn) guessesIn.value = savedBows.guesses || '';
+    }
+    applyBows(savedBows);
+  } catch { applyBows(null); }
+
+  try {
+    const savedShout = JSON.parse(localStorage.getItem(SHOUT_KEY) || 'null');
+    if (savedShout) {
+      if (teacherIn) teacherIn.value = savedShout.teacher || '';
+      if (studentIn) studentIn.value = savedShout.student || '';
+      if (modeIn) modeIn.value = savedShout.mode || 'move';
+      if (questionIn) questionIn.value = savedShout.question || 'Pizza or tacos?';
+    }
+    applyShoutout(savedShout);
+  } catch { applyShoutout(null); }
+
+  bowsSave?.addEventListener?.('click', () => {
+    const payload = { dollars: dollarsIn?.value || '', guesses: guessesIn?.value || '' };
+    try { localStorage.setItem(BOWS_KEY, JSON.stringify(payload)); } catch {}
+    applyBows(payload);
+  });
+  bowsClear?.addEventListener?.('click', () => {
+    if (dollarsIn) dollarsIn.value = '';
+    if (guessesIn) guessesIn.value = '';
+    try { localStorage.removeItem(BOWS_KEY); } catch {}
+    applyBows(null);
+  });
+
+  modeIn?.addEventListener?.('change', () => {
+    if (questionWrap) questionWrap.hidden = modeIn.value !== 'question';
+  });
+  shoutSave?.addEventListener?.('click', () => {
+    const payload = {
+      teacher: teacherIn?.value || '',
+      student: studentIn?.value || '',
+      mode: modeIn?.value || 'move',
+      question: questionIn?.value || 'Pizza or tacos?'
+    };
+    try { localStorage.setItem(SHOUT_KEY, JSON.stringify(payload)); } catch {}
+    applyShoutout(payload);
+  });
+  shoutClear?.addEventListener?.('click', () => {
+    if (teacherIn) teacherIn.value = '';
+    if (studentIn) studentIn.value = '';
+    try { localStorage.removeItem(SHOUT_KEY); } catch {}
+    applyShoutout(null);
+  });
+})();
