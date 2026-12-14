@@ -69,3 +69,40 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 refreshScriptDates();
 // An overnight studio tab updates within a minute of midnight, including daylight-saving changes.
 setInterval(() => refreshScriptDates(), 60_000);
+
+// Anchor View (kids, spoken lines only) vs Producer / Teacher View (shows yellow cues).
+(() => {
+  const STORAGE_KEY = 'ectv-script-view-mode';
+  const anchorBtn = document.getElementById('btn-view-anchor');
+  const producerBtn = document.getElementById('btn-view-producer');
+  const note = document.getElementById('ectv-view-note');
+  if (!anchorBtn || !producerBtn) return;
+
+  function applyViewMode(mode, persist) {
+    const isProducer = mode === 'producer';
+    document.body.classList.toggle('ectv-anchor-view', !isProducer);
+    anchorBtn.classList.toggle('is-active', !isProducer);
+    producerBtn.classList.toggle('is-active', isProducer);
+    anchorBtn.setAttribute('aria-pressed', String(!isProducer));
+    producerBtn.setAttribute('aria-pressed', String(isProducer));
+    if (note) {
+      note.textContent = isProducer
+        ? 'Producer / Teacher View is ON: yellow camera, ATEM, and setup cues are visible.'
+        : 'Anchor View is ON: all yellow producer notes are hidden so anchors only read their spoken lines.';
+    }
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, isProducer ? 'producer' : 'anchor'); } catch {}
+    }
+  }
+
+  let initial = 'anchor';
+  try {
+    const param = new URLSearchParams(window.location.search).get('view');
+    if (param === 'producer' || param === 'anchor') initial = param;
+    else if (localStorage.getItem(STORAGE_KEY) === 'producer') initial = 'producer';
+  } catch {}
+  applyViewMode(initial, false);
+
+  anchorBtn.addEventListener('click', () => applyViewMode('anchor', true));
+  producerBtn.addEventListener('click', () => applyViewMode('producer', true));
+})();
