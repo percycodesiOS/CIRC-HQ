@@ -1,18 +1,18 @@
 :root {
-  --circ-charcoal: #0b0f17;
-  --circ-surface: #121a28;
-  --circ-navy: #0b0f17;
-  --circ-navy-light: #18253a;
+  --circ-charcoal: #2a3444;
+  --circ-surface: #334054;
+  --circ-navy: #2a3444;
+  --circ-navy-light: #38465c;
   --circ-blue: #146ca4;
-  --circ-columbia: #4cc2f5;
-  --circ-cyan: #22d3ee;
-  --circ-sky: #4cc2f5;
-  --circ-cream: #f4f8fc;
-  --circ-orange: #4cc2f5;
-  --circ-gold: #22d3ee;
-  --circ-rust: #0e6b9c;
-  --circ-ink: #0b0f17;
-  --circ-stripe: linear-gradient(90deg, #146ca4 0%, #4cc2f5 55%, #22d3ee 100%);
+  --circ-columbia: #38b6f0;
+  --circ-cyan: #38b6f0;
+  --circ-sky: #60cef8;
+  --circ-cream: #f6f8fc;
+  --circ-orange: #f97316;
+  --circ-gold: #facc15;
+  --circ-rust: #c2410c;
+  --circ-ink: #1e293b;
+  --circ-stripe: linear-gradient(90deg, #146ca4 0%, #38b6f0 36%, #facc15 68%, #f97316 100%);
 }
 
 .circ-emblem-icon {

@@ -213,9 +213,11 @@ test("emblem SVG and lessons page contain no em dashes, en dashes, or unsafe ext
     assert.doesNotMatch(content, /[\u2013\u2014]/u, `${rel} must not contain em or en dashes`);
   }
   const emblem = await readFile(path.join(ROOT, "assets/icons/circ-emblem.svg"), "utf8");
-  assert.match(emblem, /#0b0f17/i);
-  assert.match(emblem, /#4cc2f5/i);
-  assert.match(emblem, /#22d3ee/i);
+  assert.match(emblem, /#273142/i);
+  assert.match(emblem, /#38b6f0/i);
+  assert.match(emblem, /#facc15/i);
+  assert.match(emblem, /#fb923c/i);
+  assert.match(emblem, /#146ca4/i);
 
   for (const page of ["index.html", "classroom.html", "student.html", "lessons.html"]) {
     const html = await readFile(path.join(ROOT, page), "utf8");
