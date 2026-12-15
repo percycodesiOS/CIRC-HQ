@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CIRC Emblem: Create, Innovate, Research, Collaborate">
+  <title>CIRC Emblem: Create, Innovate, Research, Collaborate</title>
+  <defs>
+    <linearGradient id="circ-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131c2e"/>
+      <stop offset="100%" stop-color="#0b0f17"/>
+    </linearGradient>
+    <linearGradient id="circ-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4cc2f5"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="circ-spark-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd8fa"/>
+      <stop offset="55%" stop-color="#4cc2f5"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="circ-spark-b" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#146ca4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#circ-bg)" stroke="url(#circ-ring)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#4cc2f5" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M32 9v3M55 32h-3M32 55v-3M9 32h3" stroke="#4cc2f5" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="19" cy="19" r="1.9" fill="#22d3ee" fill-opacity="0.8"/>
+  <circle cx="45" cy="19" r="1.9" fill="#4cc2f5" fill-opacity="0.8"/>
+  <circle cx="45" cy="45" r="1.9" fill="#22d3ee" fill-opacity="0.8"/>
+  <circle cx="19" cy="45" r="1.9" fill="#4cc2f5" fill-opacity="0.8"/>
+  <path d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z" fill="url(#circ-spark-a)"/>
+  <path d="M32 10 L36.5 27.5 L32 32 Z M54 32 L36.5 36.5 L32 32 Z M32 54 L27.5 36.5 L32 32 Z M10 32 L27.5 27.5 L32 32 Z" fill="url(#circ-spark-b)" fill-opacity="0.45"/>
+  <circle cx="32" cy="32" r="4.5" fill="#0b0f17" stroke="#22d3ee" stroke-width="2"/>
+</svg>

@@ -108,6 +108,8 @@ summary:focus-visible {
 .resource-hub .header-inner { min-height: 64px; padding: 8px 16px; gap: 12px; }
 .student-side .circ-brand-icon,
 .resource-hub .circ-brand-icon { flex-basis: 52px; width: 52px; }
+.student-side .circ-emblem-icon,
+.resource-hub .circ-emblem-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; }
 .student-side .brand-lockup strong,
 .resource-hub .brand-lockup strong { font-family: var(--display); font-size: 1.3rem; font-weight: 700; color: var(--blue); letter-spacing: 0; }
 .student-side .brand-lockup strong + span,

@@ -71,14 +71,39 @@
   .brand small { color: var(--circ-sky); font-family: "Nunito Sans", system-ui, sans-serif; }
   .brand-mark {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
   .brand .brand-mark img {
     display: block;
     width: 45px;
     height: auto;
   }
+  .brand .brand-mark img.circ-emblem-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(34, 211, 238, 0.22);
+  }
+  .topbar nav { align-items: center; flex-wrap: wrap; }
   .topbar nav a { color: #fff; }
   .topbar nav a:hover { color: var(--circ-sky); }
+  .topbar nav a.checklist-nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(76, 194, 245, 0.6);
+    background: rgba(20, 108, 164, 0.28);
+    color: #e6f6ff;
+    text-decoration: none;
+  }
+  .topbar nav a.checklist-nav:hover {
+    background: var(--circ-columbia, #4cc2f5);
+    color: var(--circ-ink, #0b0f17);
+  }
   .topbar a:focus-visible { outline-color: var(--circ-sky); }
   main { padding-top: 20px; }
 
@@ -154,6 +179,7 @@
     :root { --page-gutter: 16px; }
     .topbar { align-items: center; }
     .brand .brand-mark img { width: 36px; }
+    .brand .brand-mark img.circ-emblem-icon { width: 34px; height: 34px; }
     .year-entry-fields .lesson-action { width: 100%; }
   }
 }

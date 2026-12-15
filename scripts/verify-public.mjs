@@ -26,6 +26,7 @@ const ALLOWED_UNTRACKED = new Set([
   "assets/teaching/wright-finished.webp",
   "src/operation.js",
   "classroom.html",
+  "circ-tank.html",
   "classroom-guide.html",
   "classroom.css",
   "src/classroom.js",
@@ -105,6 +106,7 @@ const ALLOWED_UNTRACKED = new Set([
   "assets/icons/books.svg",
   "assets/icons/calendar-dots.svg",
   "assets/icons/chalkboard-teacher.svg",
+  "assets/icons/circ-emblem.svg",
   "assets/icons/circ-mark.svg",
   "assets/icons/cloud-lightning.svg",
   "assets/icons/cloud-rain.svg",
@@ -157,6 +159,9 @@ const ALLOWED_UNTRACKED = new Set([
   "tests/step-timer.test.mjs",
   "tests/security.test.mjs",
   "student.html",
+  "lessons.html",
+  "lessons.css",
+  "src/lessons-checklist.js",
   "src/student.js",
   "src/model/playbooks.js",
   "src/model/playbook-lessons.js",
@@ -175,6 +180,7 @@ const ALLOWED_UNTRACKED = new Set([
   "tests/playbooks.test.mjs",
   "tests/student-page.test.mjs",
   "tests/dated-updates.test.mjs",
+  "tests/lessons-checklist.test.mjs",
   "tests/teacher-home.test.mjs"
 ]);
 const FORBIDDEN_CANDIDATE_ROOTS = new Set([
@@ -216,6 +222,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "assets/teaching/wright-finished.webp",
   "src/operation.js",
   "classroom.html",
+  "circ-tank.html",
   "classroom-guide.html",
   "classroom.css",
   "src/classroom.js",
@@ -283,6 +290,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "assets/icons/books.svg",
   "assets/icons/calendar-dots.svg",
   "assets/icons/chalkboard-teacher.svg",
+  "assets/icons/circ-emblem.svg",
   "assets/icons/circ-mark.svg",
   "assets/icons/cloud-lightning.svg",
   "assets/icons/cloud-rain.svg",
@@ -315,6 +323,8 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "fid.html",
   "firebase-config.js",
   "index.html",
+  "lessons.css",
+  "lessons.html",
   "mission-control.html",
   "network-lab.css",
   "real-or-fake.html",
@@ -327,6 +337,7 @@ const EXPECTED_PUBLIC_MANIFEST = Object.freeze([
   "network-lab.html",
   "src/app.js",
   "src/ectv-scripts.js",
+  "src/lessons-checklist.js",
   "src/model/access.js",
   "src/model/admin-plan.js",
   "src/model/announcements.js",
@@ -478,6 +489,7 @@ const REVIEWED_CANDIDATE_MANIFEST = new Set([
   "tests/playbooks.test.mjs",
   "tests/student-page.test.mjs",
   "tests/dated-updates.test.mjs",
+  "tests/lessons-checklist.test.mjs",
   "tests/teacher-home.test.mjs",
   "scripts/build-handouts.mjs",
   "scripts/build-playbook-guides.py",
@@ -1176,6 +1188,8 @@ function isPublicRuntimePath(relativePath) {
     relativePath === "classroom-start.css" ||
     (relativePath.startsWith("assets/playbook/") && relativePath.endsWith(".svg")) ||
     relativePath === "index.html" ||
+    relativePath === "lessons.html" ||
+    relativePath === "lessons.css" ||
     relativePath === "mission-control.html" ||
     (relativePath.startsWith("assets/icons/") && relativePath.endsWith(".svg")) ||
     (relativePath.startsWith("src/") && relativePath.endsWith(".js"));

@@ -45,6 +45,37 @@ h1, h2, h3, h4,
   box-shadow: 0 6px 20px rgba(18, 38, 73, 0.06);
 }
 .circ-brand-icon { flex: none; width: 45px; height: 50px; }
+.brand-lockup { gap: 10px; }
+.brand-lockup .circ-emblem-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.22);
+}
+.lessons-checklist-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(76, 194, 245, 0.55);
+  background: rgba(18, 26, 40, 0.92);
+  color: #e6f6ff;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.lessons-checklist-link:is(:hover, :focus-visible) {
+  background: var(--circ-columbia, #4cc2f5);
+  border-color: var(--circ-cyan, #22d3ee);
+  color: var(--circ-ink, #0b0f17);
+}
 .brand-lockup strong { font-size: 1.55rem; color: #fff; }
 .brand-lockup strong + span {
   font-family: "Nunito Sans", system-ui, sans-serif;
@@ -76,6 +107,8 @@ h1, h2, h3, h4,
 @media (max-width: 620px) {
   .primary-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .circ-brand-icon { width: 36px; height: 40px; }
+  .brand-lockup .circ-emblem-icon { width: 36px; height: 36px; }
+  .lessons-checklist-link { width: 100%; }
 }
 @media (max-width: 430px) {
   .primary-nav button,
@@ -227,8 +260,8 @@ img.welcome-maker { display: none !important; }
 
 /* Activity screen: navy gradient command bar, Fredoka timers, step cards */
 .runner-command-bar {
-  background: linear-gradient(120deg, #0f2350 0%, #134a9e 58%, #175fb5 125%);
-  box-shadow: 0 12px 30px rgba(15, 35, 80, 0.30);
+  background: linear-gradient(120deg, #0b0f17 0%, #102b50 58%, #146ca4 125%);
+  box-shadow: 0 12px 30px rgba(11, 15, 23, 0.34);
 }
 .runner-command-bar .runner-timer-value { color: #fff; }
 .runner-command-step { font-family: "Fredoka", system-ui, sans-serif; }
@@ -244,7 +277,7 @@ img.welcome-maker { display: none !important; }
 /* Higher-specificity fixes after the first visual check */
 .experience-runner .runner-command-bar,
 .runner-command-bar {
-  background: linear-gradient(120deg, #0f2350 0%, #134a9e 58%, #175fb5 125%) !important;
+  background: linear-gradient(120deg, #0b0f17 0%, #102b50 58%, #146ca4 125%) !important;
   border: 0 !important;
   border-radius: 0 0 22px 22px;
 }

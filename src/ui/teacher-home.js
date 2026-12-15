@@ -253,6 +253,7 @@ function buildTeachingRecord(h, journal, actions) {
 function quickLinks(h, actions) {
   const link = (text, onClick) => h("button", { className: "secondary-action th-link", text, attributes: { type: "button" }, onClick });
   return h("nav", { className: "th-links", attributes: { "aria-label": "Teacher shortcuts" } }, [
+    h("a", { className: "secondary-action th-link", text: "All Lessons Checklist", attributes: { href: "lessons.html" } }),
     link("Schedule", actions.openSchedulePage),
     ...PLAYBOOKS.map(item => link(`${item.name} (${item.year})`, () => actions.openPlaybook?.(item.id))),
     h("a", { className: "secondary-action th-link", text: "Handouts and guides", attributes: { href: "resources.html", target: "_blank", rel: "noopener" } }),

@@ -1,14 +1,26 @@
 :root {
-  --circ-navy: #102b50;
-  --circ-navy-light: #274b78;
-  --circ-blue: #175fb5;
-  --circ-sky: #a6eaff;
-  --circ-cream: #fffaf1;
-  --circ-orange: #ff4f22;
-  --circ-gold: #ffcb45;
-  --circ-rust: #a33115;
-  --circ-ink: #101c2d;
-  --circ-stripe: linear-gradient(90deg, var(--circ-orange) 0 72%, var(--circ-gold) 72%);
+  --circ-charcoal: #0b0f17;
+  --circ-surface: #121a28;
+  --circ-navy: #0b0f17;
+  --circ-navy-light: #18253a;
+  --circ-blue: #146ca4;
+  --circ-columbia: #4cc2f5;
+  --circ-cyan: #22d3ee;
+  --circ-sky: #4cc2f5;
+  --circ-cream: #f4f8fc;
+  --circ-orange: #4cc2f5;
+  --circ-gold: #22d3ee;
+  --circ-rust: #0e6b9c;
+  --circ-ink: #0b0f17;
+  --circ-stripe: linear-gradient(90deg, #146ca4 0%, #4cc2f5 55%, #22d3ee 100%);
+}
+
+.circ-emblem-icon {
+  flex: none;
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
 }
 
 @font-face {
