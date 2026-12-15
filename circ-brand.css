@@ -3,15 +3,33 @@
   --circ-surface: #334054;
   --circ-navy: #2a3444;
   --circ-navy-light: #38465c;
+  --circ-header-bg: linear-gradient(135deg, #2a3444 0%, #38465c 100%);
   --circ-blue: #146ca4;
+  --circ-blue-soft: #eaf6fe;
   --circ-columbia: #38b6f0;
   --circ-cyan: #38b6f0;
   --circ-sky: #60cef8;
-  --circ-cream: #f6f8fc;
+  --circ-cream: #f4f7fb;
+  --circ-surface-card: #ffffff;
+  --circ-surface-2: #f8fafc;
+  --circ-border: #d9e2ec;
+  --circ-border-strong: #93c5e6;
   --circ-orange: #f97316;
+  --circ-orange-light: #fb923c;
+  --circ-orange-deep: #ea580c;
+  --circ-orange-soft: #fff7ed;
+  --circ-orange-ink: #9a3412;
   --circ-gold: #facc15;
+  --circ-yellow-soft: #fef3c7;
+  --circ-yellow-ink: #854d0e;
   --circ-rust: #c2410c;
-  --circ-ink: #1e293b;
+  --circ-ink: #1f2937;
+  --circ-cta-ink: #18202c;
+  --circ-muted: #4b5563;
+  --circ-done: #10b981;
+  --circ-done-deep: #047857;
+  --circ-done-soft: #ecfdf5;
+  --circ-done-border: #6ee7b7;
   --circ-stripe: linear-gradient(90deg, #146ca4 0%, #38b6f0 36%, #facc15 68%, #f97316 100%);
 }
 

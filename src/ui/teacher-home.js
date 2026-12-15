@@ -96,14 +96,97 @@ function obligationRow(h, item, { emphasis = false } = {}) {
   ]);
 }
 
+const SIMPLE_DONE_STORAGE_KEY = "circ_simple_done_v1";
+
+function readSimpleDoneState(storage) {
+  const empty = { g5: new Set(), g6: new Set() };
+  if (!storage || typeof storage.getItem !== "function") return empty;
+  try {
+    const raw = storage.getItem(SIMPLE_DONE_STORAGE_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return empty;
+    const toSet = list => new Set(
+      (Array.isArray(list) ? list : [])
+        .map(Number)
+        .filter(n => Number.isInteger(n) && n >= 1)
+    );
+    return { g5: toSet(parsed.g5), g6: toSet(parsed.g6) };
+  } catch {
+    return empty;
+  }
+}
+
+function quickLaunchSummary(grade, doneSet, meetings) {
+  const total = meetings.length || 32;
+  const firstOpen = meetings.find(item => !doneSet.has(item.number)) ?? null;
+  const targetMeeting = firstOpen ? firstOpen.number : total;
+  const resolved = resolveMeeting("a", targetMeeting, { grade });
+  const lessonTitle = resolved?.lesson?.title ?? (firstOpen ? meetingTitle(firstOpen) : `Lesson ${targetMeeting}`);
+  return {
+    grade,
+    number: targetMeeting,
+    total,
+    allDone: !firstOpen,
+    title: lessonTitle,
+    href: `classroom.html?playbook=a&grade=${grade}&meeting=${targetMeeting}`
+  };
+}
+
+export function buildQuickLaunchCard({ documentRef, storage = globalThis.localStorage } = {}) {
+  const h = createBuilder(documentRef);
+  const meetings = listMeetings("a");
+  const doneState = readSimpleDoneState(storage);
+  const grades = [
+    quickLaunchSummary(5, doneState.g5, meetings),
+    quickLaunchSummary(6, doneState.g6, meetings)
+  ];
+  return h("section", { className: "th-quick-launch", attributes: { "aria-labelledby": "th-quick-launch-title" } }, [
+    h("div", { className: "th-ql-head" }, [
+      h("div", { className: "th-ql-badges" }, [
+        h("span", { className: "th-ql-pill", text: "UP NEXT · PLAYBOOK A" }),
+        h("span", { className: "th-ql-meta", text: "No Class Upload Needed" })
+      ]),
+      h("h2", { text: "Today's Quick Launch", attributes: { id: "th-quick-launch-title" } }),
+      h("p", { className: "th-ql-sub", text: "Jump straight into Grade 5 or Grade 6 with one click. Synced to your All Lessons Checklist on this browser." })
+    ]),
+    h("div", { className: "th-ql-grades" }, grades.map(item => h("article", { className: `th-ql-grade is-grade-${item.grade}` }, [
+      h("div", { className: "th-ql-grade-top" }, [
+        h("span", { className: "th-ql-grade-label", text: `Grade ${item.grade}` }),
+        h("span", { className: "th-ql-code", text: item.allDone ? "All 32 Done" : `A${item.number} · Lesson ${item.number} of ${item.total}` })
+      ]),
+      h("h3", { text: item.title }),
+      h("a", {
+        className: "th-ql-grade-btn",
+        text: `Open Grade ${item.grade} Lesson in Classroom`,
+        attributes: { href: item.href }
+      })
+    ]))),
+    h("div", { className: "th-ql-actions" }, [
+      h("a", {
+        className: "th-ql-checklist-btn",
+        text: "Open All 32 Lessons Checklist",
+        attributes: { href: "lessons.html" }
+      }),
+      h("a", {
+        className: "th-ql-student-btn",
+        text: "Student View",
+        attributes: { href: "student.html" }
+      })
+    ])
+  ]);
+}
+
 // input: { agenda, cycleDay, dated, classCard, runner, hasPlan }
 // actions: { openSchedule, openScheduleImport, openDatedUpdates, openPlaybook(id), openRunner(), openStudentSide }
-export function buildTeacherHome(input, actions = {}, { documentRef } = {}) {
+export function buildTeacherHome(input, actions = {}, { documentRef, storage = globalThis.localStorage } = {}) {
   const h = createBuilder(documentRef);
   const button = (text, className, onClick, attributes = {}) => h("button", { className, text, attributes: { type: "button", ...attributes }, onClick });
+  const quickLaunch = buildQuickLaunchCard({ documentRef, storage });
 
   if (!input.hasPlan) {
     return h("section", { className: "th-home th-empty", attributes: { "aria-labelledby": "th-empty-title" } }, [
+      quickLaunch,
       h("div", { className: "th-card th-empty-card" }, [
         h("p", { className: "eyebrow", text: "Teacher side" }),
         h("h2", { text: "Add your schedule once", attributes: { id: "th-empty-title" } }),
@@ -192,6 +275,7 @@ export function buildTeacherHome(input, actions = {}, { documentRef } = {}) {
   ]);
 
   return h("section", { className: "th-home", attributes: { "aria-label": "Teacher home" } }, [
+    quickLaunch,
     h("header", { className: "th-welcome" }, [
       h("div", {}, [h("p", { className: "eyebrow", text: "CIRC HQ / Teacher workspace" }), h("h2", { text: "Ready for the next class." }), h("p", { text: "1. Prepare the lesson. 2. Teach the steps. 3. Check the work. 4. Save where this class starts next time." })]),
       h("span", { className: "th-day-badge", text: input.cycleDay ? `Cycle Day ${input.cycleDay}` : "Your teaching day" })

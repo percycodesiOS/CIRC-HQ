@@ -5,7 +5,7 @@ import { renderApp } from "../src/app.js";
 import { CLASS_JOURNAL_STORAGE_KEY, CLASS_PROGRESS_STORAGE_KEY, appendClassJournal, classPlace, exportClassJournal, guessGrade, importClassJournal, loadClassJournal, loadClassProgress, saveClassPlace } from "../src/model/class-progress.js";
 import { exportTeachingRecord, previewTeachingRecord, restoreTeachingRecord } from "../src/model/class-progress.js";
 import { DATED_UPDATES_STORAGE_KEY } from "../src/model/dated-updates.js";
-import { buildTeacherAgenda, buildTeacherHome, stateMessage } from "../src/ui/teacher-home.js";
+import { buildQuickLaunchCard, buildTeacherAgenda, buildTeacherHome, stateMessage } from "../src/ui/teacher-home.js";
 
 class Node {
   constructor(tagName) {
@@ -750,4 +750,29 @@ test("station week starts the special lesson without advancing saved annual prog
     assert.equal(annualLink.getAttribute("href"), "classroom.html?playbook=a&meeting=14&grade=6");
     assert.equal(storage.getItem(key), held);
   } finally { app.destroy(); }
+});
+
+test("Teacher Today Quick Launch reads Grade 5 and Grade 6 Up Next from circ_simple_done_v1 and falls back to Lesson 1", () => {
+  const emptyStorage = memoryStorage();
+  const fallbackCard = buildQuickLaunchCard({ documentRef, storage: emptyStorage });
+  const fallbackLinks = findAll(fallbackCard, node => node.tagName === "a").map(node => [textOf(node), node.getAttribute("href")]);
+  assert.deepEqual(fallbackLinks, [
+    ["Open Grade 5 Lesson in Classroom", "classroom.html?playbook=a&grade=5&meeting=1"],
+    ["Open Grade 6 Lesson in Classroom", "classroom.html?playbook=a&grade=6&meeting=1"],
+    ["Open All 32 Lessons Checklist", "lessons.html"],
+    ["Student View", "student.html"]
+  ]);
+
+  const savedStorage = memoryStorage();
+  savedStorage.setItem("circ_simple_done_v1", JSON.stringify({ version: 1, g5: [1, 2, 3, 4, 5, 6, 7, 8, 9], g6: [1, 2] }));
+  const syncedCard = buildQuickLaunchCard({ documentRef, storage: savedStorage });
+  const syncedLinks = findAll(syncedCard, node => node.tagName === "a").map(node => [textOf(node), node.getAttribute("href")]);
+  assert.deepEqual(syncedLinks, [
+    ["Open Grade 5 Lesson in Classroom", "classroom.html?playbook=a&grade=5&meeting=10"],
+    ["Open Grade 6 Lesson in Classroom", "classroom.html?playbook=a&grade=6&meeting=3"],
+    ["Open All 32 Lessons Checklist", "lessons.html"],
+    ["Student View", "student.html"]
+  ]);
+  assert.match(textOf(syncedCard), /A10 · Lesson 10 of 32/);
+  assert.match(textOf(syncedCard), /A3 · Lesson 3 of 32/);
 });

@@ -136,7 +136,8 @@ test("the student page imports no storage, schedule, cloud or teacher record mod
   const html = await readFile(path.join(ROOT, "student.html"), "utf8");
   assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]), ["src/student.js?v=20261204-class-links"]);
   assert.doesNotMatch(html, /app\.js|firebase/);
-  assert.match(html, /<link rel="stylesheet" href="student\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="circ-brand\.css\?v=20261215-studio">/);
+  assert.match(html, /<link rel="stylesheet" href="student\.css\?v=20261215-studio">/);
   assert.equal(html.match(/https?:\/\/[^\s"'<>]+/gi), null, "the student page makes no third-party request");
   const css = await readFile(path.join(ROOT, "student.css"), "utf8");
   assert.equal(css.match(/https?:\/\/[^\s"'<>)]+/gi), null, "student.css loads fonts from this site only");

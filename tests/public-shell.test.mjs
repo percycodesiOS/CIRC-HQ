@@ -98,15 +98,15 @@ test("public entrypoints are byte-identical local shells with only reviewed them
   assert.match(html, /<link[^>]+href="app\.css\?v=20261201-illustrated-2"/);
   assert.match(html, /<link[^>]+rel="icon"[^>]+type="image\/png"[^>]+href="assets\/icons\/sv-interlock.png"/);
   assert.doesNotMatch(html, /favicon\.(?:ico|svg)/i);
-  assert.match(html, /<script[^>]+type="module"[^>]+src="src\/app\.js\?v=20261208-circ-rooms"/);
+  assert.match(html, /<script[^>]+type="module"[^>]+src="src\/app\.js\?v=20261215-studio"/);
   assert.doesNotMatch(html, /<x-dc|<sc-if|<sc-for|support\.js|text\/x-dc/i);
   assert.deepEqual(html.match(/https?:\/\/[^\s"'<>]+/gi), [
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
     "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
   ]);
-  assert.match(html, /<link rel="stylesheet" href="circ-brand\.css\?v=20261201-brand">/);
-  assert.match(html, /<link rel="stylesheet" href="theme\.css\?v=20261201-brand">/);
+  assert.match(html, /<link rel="stylesheet" href="circ-brand\.css\?v=20261215-studio">/);
+  assert.match(html, /<link rel="stylesheet" href="theme\.css\?v=20261215-studio">/);
   assert.match(html, /<img class="circ-brand-icon" src="assets\/icons\/sv-interlock-transparent\.png"/);
 });
 

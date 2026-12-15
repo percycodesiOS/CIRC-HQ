@@ -98,7 +98,7 @@ import {
 } from "./model/dated-updates.js";
 import { buildCurrentWeekEntry, buildLessonCard, buildLessonFigure, buildPlaybookBrowser, buildSupplementalLibrary } from "./ui/playbook-view.js";
 import { finishedVisualFor, stepVisualsFor } from "./model/step-visuals.js";
-import { buildTeacherAgenda, buildTeacherHome, formatSeconds } from "./ui/teacher-home.js";
+import { buildQuickLaunchCard, buildTeacherAgenda, buildTeacherHome, formatSeconds } from "./ui/teacher-home.js";
 import { buildDatedUpdatesPanel } from "./ui/dated-updates-panel.js";
 
 export { runnerStepIconFile };
@@ -356,6 +356,7 @@ function welcomeRoute(actions) {
       ]) : null,
       actions.welcomeEntrance === "teacher"
         ? element("div", { className: "welcome-teacher-actions" }, [
+            buildQuickLaunchCard({ documentRef: document }),
             buildCurrentWeekEntry(weekLesson, { audience: "teacher", documentRef: document, onStart: actions.openPreview }),
             weekLesson ? element("p", { text: "Start the station lesson without setting up a schedule. This preview stays on screen only; reloading resets its timers." }) : null,
             element("div", { className: "welcome-actions" }, [setup, sync, preview]),
