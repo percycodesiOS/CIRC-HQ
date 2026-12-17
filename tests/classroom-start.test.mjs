@@ -15,6 +15,8 @@ test('school entry chooses grades and preserves explicit annual, supplemental an
   assert.equal(classroomEntryIntent('?grade=5&visit=4'),null);
   assert.equal(classroomEntryIntent('?table=1'),null);
   assert.equal(classroomEntryIntent('?project=tic-tac-toe'),null);
+  assert.equal(classroomEntryIntent('?hub=project2&grade=6'),null);
+  assert.equal(classroomEntryIntent('?hub=powerpoint&grade=5'),null);
   assert.equal(classroomEntryIntent('?grade=6&lesson=tank-materials&homeroom=private').target,'student.html?lesson=tank-materials&grade=6');
   assert.equal(classroomEntryIntent('?grade=5&playbook=a&meeting=99').meeting,undefined);
 });
@@ -76,6 +78,25 @@ test('grade and class UI keeps places separate, saves on request, and retains ed
     await go('classroom.html?playbook=b&meeting=10&option=on-track#step=3');
     await Promise.all([page.waitForURL(/meeting=10&grade=6&option=on-track#step=3/),page.click('[data-grade="6"]')]);
     assert.equal(new URL(page.url()).searchParams.has('ctx'),false);
+    // Verify Project #2 Run & Easy Papers hub in both Student and Teacher views.
+    await go('classroom.html?hub=project2&grade=6');
+    await page.waitForSelector('[role="tablist"]');
+    assert.equal(await page.locator('[role="tab"]').count(), 4);
+    assert.equal(await page.locator('#hub-tab-project2').getAttribute('aria-selected'), 'true');
+    assert.ok(await page.locator('#hub-panel-project2 a[href="circ-tank.html"]').count());
+    await page.click('#hub-tab-powerpoint');
+    assert.equal(await page.locator('#hub-tab-powerpoint').getAttribute('aria-selected'), 'true');
+    assert.match(page.url(), /hub=powerpoint&grade=6/);
+    await page.click('#hub-tab-essay');
+    assert.equal(await page.locator('#hub-tab-essay').getAttribute('aria-selected'), 'true');
+    await page.click('#hub-tab-presentation');
+    assert.equal(await page.locator('.hub-pitch-readout').innerText(), '0:45');
+    await page.click('button:has-text("60s Pitch")');
+    assert.equal(await page.locator('.hub-pitch-readout').innerText(), '1:00');
+    await go('classroom-guide.html?hub=powerpoint&grade=5');
+    await page.waitForSelector('#hub-panel-powerpoint .hub-teacher-box');
+    assert.match(await page.locator('#hub-panel-powerpoint .hub-teacher-box').innerText(), /Teacher Walkthrough/);
+    assert.ok(await page.locator('#hub-panel-powerpoint a[href*="KidWind-Power-Company-Presentation.pptx"]').count());
     assert.deepEqual(notices,[]);
   } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 });

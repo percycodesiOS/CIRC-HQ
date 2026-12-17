@@ -9,7 +9,7 @@ export function classroomEntryIntent(search = '', hash = '') {
   const grade = ['5', '6'].includes(params.get('grade')) ? Number(params.get('grade')) : null;
   const supplement = parseStudentLink(params.toString()).lesson;
   if (supplement) return {target:buildStudentLink({lesson:supplement,grade}, 'student.html')};
-  if (params.has('project') || (!params.has('playbook') && params.has('visit'))) return null;
+  if (params.has('hub') || params.has('project') || (!params.has('playbook') && params.has('visit'))) return null;
   const playbook = getPlaybook(params.get('playbook'))?.id ?? 'a';
   const meeting = Number(params.get('meeting'));
   const table = params.get('table') === '1';
@@ -136,6 +136,19 @@ export function renderClassroomStart({root, h, teacher, intent, navigate = path 
       el('div',{className:'room-grid'},lbl('Grade '+grade+' classes',roomList),open),summary,add);
     const panel = teacher ? teacherPanel() : null;
     if (panel) shell.append(panel.view);
+    const hubBase = teacher ? 'classroom-guide.html' : 'classroom.html';
+    const hubCard = el('section',{className:'start-panel project-hub-quick','aria-labelledby':'project-hub-quick-title'},
+      el('p',{className:'eyebrow'},teacher ? 'Teacher walkthrough & 1-page papers' : 'Finished Project 1? Need an easy paper?'),
+      el('h2',{id:'project-hub-quick-title'},'Project #2 Run & Easy Papers'),
+      el('p',{className:'start-hub-desc'},teacher
+        ? 'Give finished students a second project run in 30 seconds, or project and print the 1-page PowerPoint, Essay, and Presentation walkthroughs.'
+        : 'Done with Project 1? Start a second project run here, or use the easy 1-page layout for your PowerPoint, Short Essay, or Presentation.'),
+      el('div',{className:'project-hub-grid'},
+        a('Start Project #2 Run', hubBase+'?hub=project2&grade='+grade),
+        a('PowerPoint (4 Slides)', hubBase+'?hub=powerpoint&grade='+grade),
+        a('Short Essay (4 Boxes)', hubBase+'?hub=essay&grade='+grade),
+        a('Presentation (45s Pitch)', hubBase+'?hub=presentation&grade='+grade)));
+    shell.append(hubCard);
     const extras = el('details',{className:'start-disclosure'},el('summary',{},'Class resources'),
       grade === 5 ? el('section',{'aria-label':'Grade 5 KidWind binder'},el('h3',{},'Grade 5 KidWind'),
         el('p',{},KIDWIND_EVENT),el('ul',{},KIDWIND_BINDER.filter(item=>teacher || !item.teacherOnly).map(item=>el('li',{},a(item.label,item.url))))) : null,

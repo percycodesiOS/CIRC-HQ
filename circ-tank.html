@@ -230,6 +230,7 @@
       </a>
       <div class="nav-actions">
         <button type="button" id="toggle-teacher" class="btn gold" aria-expanded="false">Teacher Check</button>
+        <a class="btn" data-hub-link="project2" href="classroom.html?hub=project2&amp;grade=6">Papers &amp; Project #2</a>
         <button type="button" onclick="window.print()" class="btn">Print Sheet</button>
         <a class="btn primary" data-chooser-return href="classroom.html?playbook=a&amp;grade=6">Back to CIRC HQ</a>
       </div>
@@ -419,6 +420,42 @@
           <figcaption>1 test, 2 notes, into your class bin = ready for next visit!</figcaption>
         </figure>
       </section>
+
+      <!-- NEXT: PROJECT #2 RUN & EASY PAPERS -->
+      <section class="step-card green" id="project-2-next">
+        <div>
+          <div class="step-badge">Finished Project 1? <span class="step-time">Next Step</span></div>
+          <h2>Start Project #2 Run &amp; Easy Papers</h2>
+          <ol class="step-list">
+            <li>Show Mr. Macek your working <strong>Project 1</strong> for your green light.</li>
+            <li>Open the <strong>Easy 1-Page Papers</strong> for your PowerPoint, Short Essay, or 45-Second Pitch.</li>
+            <li>Ready to build again? Launch <strong>Project #2 Run</strong> (Version 2 Upgrade, New Build, or Showcase) with zero extra login!</li>
+          </ol>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <a class="btn gold" data-hub-link="project2" href="classroom.html?hub=project2&amp;grade=6">Start Project #2 Run</a>
+            <a class="btn primary" data-hub-link="powerpoint" href="classroom.html?hub=powerpoint&amp;grade=6">PowerPoint (4 Slides)</a>
+            <a class="btn primary" data-hub-link="essay" href="classroom.html?hub=essay&amp;grade=6">Short Essay (4 Boxes)</a>
+            <a class="btn primary" data-hub-link="presentation" href="classroom.html?hub=presentation&amp;grade=6">Presentation (45s Pitch)</a>
+          </div>
+        </div>
+        <figure class="visual">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Three clean paths after Project 1: Project 2 upgrade or fresh build, 4-slide PowerPoint, 4-box essay, and 45-second presentation.">
+            <rect x="14" y="20" width="146" height="66" rx="12" fill="#0d291d" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="87" y="49" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="900">PROJECT #2 RUN</text>
+            <text x="87" y="70" text-anchor="middle" fill="#dcfce7" font-size="12">V2 Upgrade or New Build</text>
+            <rect x="196" y="20" width="150" height="66" rx="12" fill="#12314a" stroke="#4cc2f5" stroke-width="2.5"/>
+            <text x="271" y="49" text-anchor="middle" fill="#4cc2f5" font-size="14" font-weight="900">POWERPOINT</text>
+            <text x="271" y="70" text-anchor="middle" fill="#e0f2fe" font-size="12">4 Visual Slides</text>
+            <rect x="14" y="106" width="146" height="66" rx="12" fill="#1b2434" stroke="#f5cf46" stroke-width="2.5"/>
+            <text x="87" y="135" text-anchor="middle" fill="#f5cf46" font-size="14" font-weight="900">SHORT ESSAY</text>
+            <text x="87" y="156" text-anchor="middle" fill="#fef9c3" font-size="12">4 Easy Sentence Boxes</text>
+            <rect x="196" y="106" width="150" height="66" rx="12" fill="#231c2e" stroke="#fb923c" stroke-width="2.5"/>
+            <text x="271" y="135" text-anchor="middle" fill="#fdba74" font-size="14" font-weight="900">PRESENTATION</text>
+            <text x="271" y="156" text-anchor="middle" fill="#ffedd5" font-size="12">45-Second Pitch Card</text>
+          </svg>
+          <figcaption>One clean layout for students, teachers, and 1-page printouts.</figcaption>
+        </figure>
+      </section>
     </div>
   </main>
 
@@ -475,6 +512,12 @@
         tBtn.setAttribute('aria-expanded', String(open));
       });
 
+      const fromGuide = new URLSearchParams(location.search).get('from') === 'guide';
+      if (fromGuide) {
+        document.querySelectorAll('a[data-hub-link]').forEach(link => {
+          link.href = 'classroom-guide.html?hub=' + encodeURIComponent(link.dataset.hubLink) + '&grade=6';
+        });
+      }
       const copyBtn = document.getElementById('copy-teams-post');
       const copyStatus = document.getElementById('copy-status');
       copyBtn.addEventListener('click', async () => {
